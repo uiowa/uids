@@ -7,6 +7,26 @@ Notable changes to UIDS, grouped by release, newest first. The format follows
 When a change alters a rendered value, list the old value and the new one. A design
 system built from UIDS should be able to catch up using this file alone.
 
+## Unreleased (temporary title)
+
+### Added
+
+- Footer `site_name` and `site_url` props. `site_name` renders the site name below the
+  logo as `<div class="site-name">`; `site_url` wraps the name in a link. The default
+  slot now follows the site name. Markup that put a `.site-name` in the default slot
+  should pass `site_name` instead.
+
+### Changed
+
+- A linked footer site name (`.footer .site-name a`) keeps the site name's heavy weight
+  (900). It was 400, from the footer's link styles.
+
+### Removed
+
+- The footer's `parent_site_title` prop and `parent_site_title` slot. The prop only
+  toggled the slot and never rendered its own text. Put a `.parent-site-name` in the
+  default slot instead; the footer keeps its `.parent-site-name` styles.
+
 ## [5.0.0-alpha.2](https://github.com/uiowa/uids/compare/v5.0.0-alpha.1...v5.0.0-alpha.2)
 
 ### Added

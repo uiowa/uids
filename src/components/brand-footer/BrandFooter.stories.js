@@ -42,9 +42,9 @@ const socialNav = `
 
 // Define default args that will be shared across all stories
 const defaultArgs = {
-  default: 'Brand Manual',
+  site_name: '',
+  site_url: '',
   healthcare: false,
-  parent_site_title: 'Office of Strategic Communication',
   contact_info: contactInfo + socialNav
 };
 
@@ -53,17 +53,17 @@ export default {
   component: UidsIowaFooter,
   args: defaultArgs, // Set default args at the component level
   argTypes: {
-    default: {
+    site_name: {
       control: { type: 'text' },
       name: 'Site name'
+    },
+    site_url: {
+      control: { type: 'text' },
+      name: 'Site URL'
     },
     healthcare: {
       control: { type: 'boolean' },
       name: 'Healthcare'
-    },
-    parent_site_title: {
-      control: { type: 'text' },
-      name: 'Parent site name'
     },
     contact_info: {
       control: { type: 'text' },
@@ -86,8 +86,7 @@ const Template = (args) => ({
     return { args }
   },
   template: `
-    <uids-iowa-footer :healthcare="args.healthcare">
-      <div v-html="args.default"></div>
+    <uids-iowa-footer :site_name="args.site_name" :site_url="args.site_url" :healthcare="args.healthcare">
       <div class="footer__links footer__links--icon" v-html="args.contact_info"></div>
     </uids-iowa-footer>
   `,
@@ -96,22 +95,10 @@ const Template = (args) => ({
 export const Default = Template.bind({});
 Default.args = {};
 
-const SiteTitleTemplate = (args) => ({
-  components: { UidsIowaFooter },
-  setup() {
-    return { args }
-  },
-  template: `
-    <uids-iowa-footer :healthcare="args.healthcare">
-      <div class="site-name">{{ args.default }}</div>
-      <div class="footer__links footer__links--icon" v-html="args.contact_info" ></div>
-    </uids-iowa-footer>
-  `
-})
-
-export const WithSiteTitle = SiteTitleTemplate.bind({})
+export const WithSiteTitle = Template.bind({});
 WithSiteTitle.args = {
-  ...Default.args
+  site_name: 'Brand Manual',
+  site_url: 'https://brand.uiowa.edu',
 };
 
 const ParentSiteTitleTemplate = (args) => ({
@@ -120,15 +107,21 @@ const ParentSiteTitleTemplate = (args) => ({
     return { args }
   },
   template: `
-    <uids-iowa-footer :healthcare="args.healthcare">
-      <div class="site-name">{{ args.default }}</div>
-      <div class="parent-site-name">{{ args.parent_site_title  }}</div>
-      <div class="footer__links footer__links--icon" v-html="args.contact_info" ></div>
+    <uids-iowa-footer :site_name="args.site_name" :site_url="args.site_url" :healthcare="args.healthcare">
+      <div class="parent-site-name">{{ args.parent_site_title }}</div>
+      <div class="footer__links footer__links--icon" v-html="args.contact_info"></div>
     </uids-iowa-footer>
   `
 })
 
-  export const WithParentSiteTitle = ParentSiteTitleTemplate.bind({})
-  WithParentSiteTitle.args = {
-    ...Default.args
-  };
+export const WithParentSiteTitle = ParentSiteTitleTemplate.bind({});
+WithParentSiteTitle.args = {
+  ...WithSiteTitle.args,
+  parent_site_title: 'Office of Strategic Communication',
+};
+WithParentSiteTitle.argTypes = {
+  parent_site_title: {
+    control: { type: 'text' },
+    name: 'Parent site name (slot content)'
+  },
+};
