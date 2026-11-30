@@ -183,8 +183,7 @@ const Template = {
           </div>
         </div>
 
-        <uids-iowa-footer :healthcare="false">
-          <div class="site-name">College of Liberal Arts and Sciences</div>
+        <uids-iowa-footer :healthcare="false" site_name="College of Liberal Arts and Sciences">
           <div class="footer__links footer__links--icon">
             <p>
               000 Building Name<br>

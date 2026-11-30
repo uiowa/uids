@@ -7,7 +7,17 @@ export default {
   name: 'uids-iowa-footer',
   components: { UidsLogo },
   props: {
-    parent_site_title: {
+    /**
+     * The site name, shown below the logo.
+     */
+    site_name: {
+      type: String,
+      default: '',
+    },
+    /**
+     * URL that the site name links to.
+     */
+    site_url: {
       type: String,
       default: '',
     },
@@ -46,11 +56,12 @@ export default {
     <div class="footer__container footer__container--flex">
       <div class="footer__links footer__links--contact">
         <uids-logo :healthcare="healthcare" :url="logoUrl(healthcare)" context="footer"></uids-logo>
-        <!-- @slot Default slot shows content next to the logo. -->
-        <slot></slot>
-        <div v-if="parent_site_title">
-          <slot name="parent_site_title"></slot>
+        <div v-if="site_name" class="site-name">
+          <a v-if="site_url" :href="site_url">{{ site_name }}</a>
+          <template v-else>{{ site_name }}</template>
         </div>
+        <!-- @slot Default slot shows content below the site name. -->
+        <slot></slot>
           <slot name="contact_info"></slot>
         <div class="socket">
           <ul class="socket__menu">
