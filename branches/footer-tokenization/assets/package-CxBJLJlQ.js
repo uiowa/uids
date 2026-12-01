@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-Bv7PuuL_.js";var t,n=e((()=>{t=`5.0.0-alpha.2`}));export{t as n,n as t};
