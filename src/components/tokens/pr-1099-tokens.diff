@@ -1,5 +1,5 @@
 base 14f2773115ae029d6e7987346716756fce1c07bd
-head 9b7f5988d9137a086e9a821156fb6c0f6cea3140
+head 8ee9ec7e5492f766f7677d920074d926f7b2d35e
 diff --git a/src/scss/abstracts/_variables.scss b/src/scss/abstracts/_variables.scss
 index b479e563e8..2614234086 100755
 --- a/src/scss/abstracts/_variables.scss
@@ -63,15 +63,16 @@ index d402457478..541876edb3 100755
  
 diff --git a/src/scss/base/_type-roles.scss b/src/scss/base/_type-roles.scss
 new file mode 100644
-index 0000000000..793ba89299
+index 0000000000..57ec5b0ee0
 --- /dev/null
 +++ b/src/scss/base/_type-roles.scss
-@@ -0,0 +1,200 @@
+@@ -0,0 +1,205 @@
 +// The type roles as classes; src/tokens/README.md says how to use them.
 +
-+// Each hierarchy sets the body size the roles multiply, its two gaps, and the line heights that differ by hierarchy.
++// Each hierarchy sets the body size the roles multiply, its three gaps, and the line heights that differ by hierarchy.
 +.type-scale--x-small {
 +  --uiowa-type-base: var(--uiowa-typography-body-x-small-font-size);
++  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-compact));
 +  --uiowa-type-space-related: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-related));
 +  --uiowa-type-space-break: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-break));
 +  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-x-small-line-height);
@@ -80,6 +81,7 @@ index 0000000000..793ba89299
 +
 +.type-scale--small {
 +  --uiowa-type-base: var(--uiowa-typography-body-small-font-size);
++  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-small-font-size) * var(--uiowa-typography-scale-compact));
 +  --uiowa-type-space-related: calc(var(--uiowa-typography-body-small-font-size) * var(--uiowa-typography-scale-related));
 +  --uiowa-type-space-break: calc(var(--uiowa-typography-body-small-font-size) * var(--uiowa-typography-scale-break));
 +  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-small-line-height);
@@ -90,6 +92,7 @@ index 0000000000..793ba89299
 +:where(:root),
 +.type-scale--medium {
 +  --uiowa-type-base: var(--uiowa-typography-body-medium-font-size);
++  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-medium-font-size) * var(--uiowa-typography-scale-compact));
 +  --uiowa-type-space-related: calc(var(--uiowa-typography-body-medium-font-size) * var(--uiowa-typography-scale-related));
 +  --uiowa-type-space-break: calc(var(--uiowa-typography-body-medium-font-size) * var(--uiowa-typography-scale-break));
 +  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
@@ -98,6 +101,7 @@ index 0000000000..793ba89299
 +
 +.type-scale--large {
 +  --uiowa-type-base: var(--uiowa-typography-body-large-font-size);
++  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-large-font-size) * var(--uiowa-typography-scale-compact));
 +  --uiowa-type-space-related: calc(var(--uiowa-typography-body-large-font-size) * var(--uiowa-typography-scale-related));
 +  --uiowa-type-space-break: calc(var(--uiowa-typography-body-large-font-size) * var(--uiowa-typography-scale-break));
 +  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
@@ -106,6 +110,7 @@ index 0000000000..793ba89299
 +
 +.type-scale--x-large {
 +  --uiowa-type-base: var(--uiowa-typography-body-x-large-font-size);
++  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-compact));
 +  --uiowa-type-space-related: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-related));
 +  --uiowa-type-space-break: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-break));
 +  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
@@ -280,7 +285,7 @@ index 968c4a942e..9948d0b94b 100644
  @forward 'base/paragraph';
  @forward 'layout/grid';
 diff --git a/src/tokens/README.md b/src/tokens/README.md
-index f6ec823964..1431782af3 100644
+index f6ec823964..9adc5c014a 100644
 --- a/src/tokens/README.md
 +++ b/src/tokens/README.md
 @@ -40,3 +40,76 @@ Adds responsive scaling to a typography token. The generator resolves the token'
@@ -295,7 +300,7 @@ index f6ec823964..1431782af3 100644
 +hierarchy. The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
 +spacing, and a `multiple`, so a role's size in a hierarchy is that hierarchy's body size times the multiple. A
 +hierarchy group inside a role holds only what differs in that hierarchy. The gaps are the body size times
-+`typography.scale.related` and `.break`. Use one hierarchy's styles together. Each body size's description lists
++`typography.scale.compact`, `.related` and `.break`. Use one hierarchy's styles together. Each body size's description lists
 +its formats. `typography.headline-6x` and `headline-8x` are bigger steps of the Headline. The Labels are one set
 +for every hierarchy, `large`, `medium` and `small`, measured from Body Medium and written as plain sizes, so they
 +don't follow it if it changes.
@@ -420,10 +425,10 @@ index 0d9b9bdc57..a8f7725f17 100644
      },
      "letter-spacing": {
 diff --git a/src/tokens/semantic/typography.json b/src/tokens/semantic/typography.json
-index 92506c4b49..9c1dfe8b7d 100644
+index 92506c4b49..72f09287bf 100644
 --- a/src/tokens/semantic/typography.json
 +++ b/src/tokens/semantic/typography.json
-@@ -145,21 +145,167 @@
+@@ -145,21 +145,168 @@
          }
        }
      },
@@ -493,6 +498,7 @@ index 92506c4b49..9c1dfe8b7d 100644
 +    "scale": {
 +      "$type": "number",
 +      "$description": "Multipliers of the body size for the space between text: in each hierarchy, a gap is the body size times one of these.",
++      "compact": { "$value": 1, "$description": "Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule. A Headline, Subhead or Subhead 2 can take it." },
 +      "related": { "$value": 1.5, "$description": "Between closely related elements, such as a heading and its text." },
 +      "break": { "$value": 2, "$description": "Below display type, and between distinct sections or content groups." }
 +    },
