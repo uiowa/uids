@@ -25,7 +25,7 @@ system built from UIDS should be able to catch up using this file alone.
 | Colors | `color.border.strong`, `color.border.strong-inverse`; `color.alpha.black-150`, `black-200`, `black-425`, `white-425`; `color.accent.blue` |
 | Data visualization | `color.data-visualization.categorical.1` to `.12`, assigned in numerical order, each pointing at a palette color; the palette gains `color.green-light`, `purple`, `cyan`, `olive`, `rose`, `gray-warm`, and `gray-cool` for them |
 | Logo | `logo.minWidth` (85px) |
-| Type scale | `typography.scale.related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these |
+| Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these |
 | Highlight | `typography.highlight.headline.padding` (0.1) and `.leading` (0.05); `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
 | Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `x-small` and `small`, Subhead 2's in `large` and `x-large`); `typography.body`, the Body role's values and the five body sizes `x-small`, `small`, `medium`, `large` and `x-large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
 | Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.79`, `.89`, `.104`, `.119`, `.150`, `.225`; `typography.line-height.090`, `.100`, `.110`, `.120`, `.150` |
@@ -51,9 +51,9 @@ Condensed, Subhead Zilla Slab, and Subhead 2, Body, Small Print and Label Roboto
 (`typography.headline.multiple` is 4), with a hierarchy group only where a value differs, so the 43 styles take
 64 tokens, Labels included. The Labels' sizes
 are written as plain sizes. Body text gets bigger or smaller only by picking
-another hierarchy. Text is spaced with the hierarchy's two gaps, its body size times `typography.scale.related` and `.break`, measured from baseline to cap height: Related between things that belong together, Break between groups. The gap
-under a title is half the title; a heading is a Related step above its own text, but an item
-heading, the title of an item in a list, card or schedule, sits on its own text with no gap; and repeating
+another hierarchy. Text is spaced with the hierarchy's three gaps, its body size times `typography.scale.compact`, `.related` and `.break`, measured from baseline to cap height: Related between things that belong together, Break between groups, and Compact between a heading and its own text where a component sets them tight. The gap
+under a title is half the title; a heading is a Related step above its own text, or a Compact step where a
+component sets it tight, such as the title of an item in a list, card or schedule; and repeating
 sections are a Break apart. Subhead 2 is Regular by default (`fontWeight`); its
 `fontWeightEmphasis`, Medium, is an option for a line the designer wants to stand out, such as the date
 that leads a details group. A highlight on chosen headline words is a box from cap height to baseline plus 0.1× the headline size on all four sides, with 0.05× more leading per line; the subhead's band runs from 0.32× the subhead size above the baseline to 0.16× below it, 0.08× past the text.

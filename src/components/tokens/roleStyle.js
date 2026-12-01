@@ -66,5 +66,5 @@ export function roleDeclarations(family, size) {
 export const roleStyle = (family, size) => Object.fromEntries(Object.entries(roleDeclarations(family, size)).map(([name, value]) => [camel(name), value]));
 /** The same declarations as CSS text. */
 export const roleCss = (family, size) => Object.entries(roleDeclarations(family, size)).map(([name, value]) => `${name}:${value}`).join(';');
-/** A text gap, related or break, in a hierarchy: its body size times the gap's multiplier. */
+/** A text gap, compact, related or break, in a hierarchy: its body size times the gap's multiplier. */
 export const gapSize = (size, gap) => `calc(var(--uiowa-typography-body-${size}-font-size) * var(--uiowa-typography-scale-${gap}))`;

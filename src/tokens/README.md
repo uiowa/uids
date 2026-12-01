@@ -48,7 +48,7 @@ The roles are base + multiples. Body X-Small, Small, Medium, Large and X-Large
 hierarchy. The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
 spacing, and a `multiple`, so a role's size in a hierarchy is that hierarchy's body size times the multiple. A
 hierarchy group inside a role holds only what differs in that hierarchy. The gaps are the body size times
-`typography.scale.related` and `.break`. Use one hierarchy's styles together. Each body size's description lists
+`typography.scale.compact`, `.related` and `.break`. Use one hierarchy's styles together. Each body size's description lists
 its formats. `typography.headline-6x` and `headline-8x` are bigger steps of the Headline. The Labels are one set
 for every hierarchy, `large`, `medium` and `small`, measured from Body Medium and written as plain sizes, so they
 don't follow it if it changes.

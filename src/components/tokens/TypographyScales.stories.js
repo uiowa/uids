@@ -601,7 +601,7 @@ export const ScalesCompared = {
         </p>
         <ul class="m3c__list">
           <li>The Headline is 4× the body, once per design, with 6× and 8× steps for a bigger statement.</li>
-          <li>The Subhead is 2×, Subhead 2 and the Eyebrow 1.5×, Body 1× and Small print 0.75×. The gaps between text are multiples too: Related 1.5× and Break 2×.</li>
+          <li>The Subhead is 2×, Subhead 2 and the Eyebrow 1.5×, Body 1× and Small print 0.75×. The gaps between text are multiples too: Compact 1×, Related 1.5× and Break 2×.</li>
           <li>The Labels, for controls and captions, are one fixed set in every hierarchy.</li>
           <li>Three faces, each with a job: Special Gothic Condensed for the Headline and Eyebrow, Zilla Slab for the Subhead, and Roboto for the rest.</li>
           <li>One class on a design or a section switches its hierarchy, such as <code>type-scale--large</code>. The nearest class wins, and a design uses one hierarchy's roles.</li>

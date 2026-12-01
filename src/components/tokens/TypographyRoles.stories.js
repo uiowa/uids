@@ -94,10 +94,11 @@ const fieldSpec = (field, hierarchy, step = 4) => SPECS[field === 'title' ? titl
 // Document outline page.
 const HEADINGS = DOCUMENT_OUTLINE;
 // What the story CSS reads from a hierarchy: its body size, its headline at the step (the gap under a title
-// is half of it) and its two text gaps.
+// is half of it) and its three text gaps.
 const hierarchyVars = (hierarchy, step = 4) => ({
   '--tr-body': `var(--uiowa-typography-body-${hierarchy}-font-size)`,
   '--tr-title': headlineSize(hierarchy, step),
+  '--tr-compact': gapSize(hierarchy, 'compact'),
   '--tr-related': gapSize(hierarchy, 'related'),
   '--tr-break': gapSize(hierarchy, 'break'),
 });
@@ -264,7 +265,7 @@ const FORMAT_ROWS = BODY_SIZES.map((size) => {
     subhead: px(roleIn('subhead', size)),
     details: px(roleIn('subhead-2', size)),
     small: px(roleIn('small-print', size)),
-    gaps: `${round(body * 1.5)} · ${round(body * 2)}`,
+    gaps: `${round(body)} · ${round(body * 1.5)} · ${round(body * 2)}`,
   };
 });
 
@@ -289,7 +290,7 @@ export const Formats = {
           Subhead and keeps its body size. Nothing else moves the body text.
         </p>
         <table class="tr__table tr__table--formats">
-          <thead><tr><th>Hierarchy</th><th>Body</th><th>Formats</th><th>Headline 4× · 6× · 8×</th><th>Subhead 2×</th><th>Subhead 2 and Eyebrow 1.5×</th><th>Small print 0.75×</th><th>Related 1.5× · Break 2×</th></tr></thead>
+          <thead><tr><th>Hierarchy</th><th>Body</th><th>Formats</th><th>Headline 4× · 6× · 8×</th><th>Subhead 2×</th><th>Subhead 2 and Eyebrow 1.5×</th><th>Small print 0.75×</th><th>Compact 1× · Related 1.5× · Break 2×</th></tr></thead>
           <tbody>
             <tr v-for="r in rows" :key="r.size" :class="{ 'tr__row--default': r.size === 'medium' }">
               <td><strong>{{ r.label }}<span v-if="r.size === 'medium'" class="tr__tag">Default</span></strong></td>
@@ -339,9 +340,9 @@ const PIECE_CSS = linesOf([
   '  margin-block-start: var(--uiowa-type-space-related);',
   '}',
   '',
-  '/* Compact, for a layout of many short groups: the subhead meets its text with no gap, and the groups stay a Break',
-  '   apart. Add .piece--compact to the article, and this rule after the one above:',
-  '   .piece--compact .piece__text { margin-block-start: 0; } */',
+  '/* Compact, for a layout of many short groups: the subhead sits a Compact step, 1× body, above its text, and the',
+  '   groups stay a Break apart. Add .piece--compact to the article, and this rule after the one above:',
+  '   .piece--compact .piece__text { margin-block-start: var(--uiowa-type-space-compact); } */',
 ].join('\n'));
 
 export const Hierarchy = {
@@ -736,6 +737,7 @@ const StepPick = {
 };
 // The gap labels Spacing paints, for a body size.
 const gapLabels = (body) => ({
+  '--gap-compact': `"Compact · 1× · ${round(body)}px"`,
   '--gap-related': `"Related · 1.5× · ${round(body * 1.5)}px"`,
   '--gap-break': `"Break · 2× · ${round(body * 2)}px"`,
   '--gap-list': `"One reading size · 1× · ${round(body)}px"`,
@@ -893,17 +895,16 @@ const lpCss = `
   .lp__stack > .lp__lead + *, .lp__stack > .lp__go, .lp__entries > * + *, .lp__stack + .lp__entries, .lp__entries + .lp__small { margin-top: var(--tr-break); }
   .lp__stack > .lp__list { margin-top: var(--tr-body); }
   .lp__grid--two > .lp__entries { margin-top: 0; }
-  /* A compact heading, the title of an item in a list, card or schedule, sits on its own text: no gap, the
-     two facing edges untrimmed. The items are a Break apart. */
-  .lp .lp__stack > .lp__h { text-box: trim-start cap alphabetic; }
-  .lp .lp__stack > .lp__h + * { margin-top: 0; text-box: trim-end cap alphabetic; }
+  /* A compact heading, the title of an item in a list, card or schedule, sits a Compact step, 1× body, above its
+     own text. The items are a Break apart. */
+  .lp .lp__stack > .lp__h + * { margin-top: var(--tr-compact); }
   /* Spacing, shown: each gap painted on the element below it, its height the margin and its label the rule. */
   .lp .lp__stack > * + * { --gap-h: var(--tr-related); --gap-label: var(--gap-related); }
   .lp__stack > .lp__hl + * { --gap-h: max(calc(var(--lp-hl) * 0.5), var(--tr-break)); --gap-label: var(--gap-hl); }
   .lp__stack > .lp__t + * { --gap-h: max(calc(var(--tr-title) * 0.5), var(--tr-break)); --gap-label: var(--gap-hl); }
   .lp__stack > .lp__lead + *, .lp__stack > .lp__go, .lp__entries > * + *, .lp__entries + .lp__small { --gap-h: var(--tr-break); --gap-label: var(--gap-break); }
   .lp__stack > .lp__list { --gap-h: var(--tr-body); --gap-label: var(--gap-list); }
-  .lp .lp__stack > .lp__h + * { --gap-h: 0px; --gap-label: none; }
+  .lp .lp__stack > .lp__h + * { --gap-h: var(--tr-compact); --gap-label: var(--gap-compact); }
   .lp--gaps :is(.lp__stack > *, .lp__entries > *, .lp__entries + .lp__small) { position: relative; }
   /* Spacing, shown: the gap above an element is filled with a solid blue band exactly its height, from the
      element's left edge to its right, naming the rule and the size; the role tags move to the right meanwhile. */
@@ -1475,18 +1476,17 @@ const dayCss = `
   /* The designs. Every block is trimmed to its cap height and baseline, so each gap is exactly --gap-h, the size
      its rule sets; Spacing paints it with --gap-label. */
   .myd .myd__design section > * { margin: 0; }
-  /* :where() keeps this rule at an element's weight, so the schedule's h3 rules below still override it. */
+  /* :where() keeps the eyebrow class from raising this rule's weight. */
   .myd .myd__design section :is(h1, h2, h3, p, ul, :where(.type-eyebrow)) { text-box: trim-both cap alphabetic; }
   .myd .myd__design section > * + * { margin-top: var(--gap-h); }
   .myd .myd__design ul { padding: 0; list-style: none; }  .myd .myd__design li { position: relative; margin: 0; padding-left: 1.15em; }
   .myd .myd__design li::before { content: "•"; position: absolute; left: 0; }
   /* The schedule: Related under the heading, a Break before an item and before the small print, one reading size
-     before a list, and each item heading on its own text, their facing edges untrimmed. */
+     before a list, and Compact under each item heading. */
   .myd .myd__s section > * + * { --gap-h: var(--uiowa-type-space-related); --gap-label: var(--gap-related); }
   .myd .myd__s section > :is(p, ul) + h3, .myd .myd__s section > * + .type-small-print { --gap-h: var(--uiowa-type-space-break); --gap-label: var(--gap-break); }
   .myd .myd__s section > p + ul { --gap-h: var(--uiowa-type-base); --gap-label: var(--gap-list); }
-  .myd .myd__s section > h3 { text-box: trim-start cap alphabetic; }
-  .myd .myd__s section > h3 + * { --gap-h: 0px; --gap-label: none; text-box: trim-end cap alphabetic; }
+  .myd .myd__s section > h3 + * { --gap-h: var(--uiowa-type-space-compact); --gap-label: var(--gap-compact); }
   /* The Banner: Related, half the headline under it but never less than Break, and a Break under the Subhead and
      above the buttons. */
   .myd .myd__b section > * + * { --gap-h: var(--uiowa-type-space-related); --gap-label: var(--gap-related); }

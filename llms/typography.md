@@ -38,6 +38,7 @@ Special Gothic Condensed is Google's Special Gothic at width 75, weight 600.
 - Subhead 2: Details and short headings (h3 to h6): a date and place, a card's title.
 - Intro: The text under a page's title (h1) that introduces the page: Subhead 2 at its regular weight, at the Subhead's size. Its class is `element--intro`; `element--light-intro` and `element--bold-intro` are deprecated names for it. A banner's or poster's lead-in is the Subhead.
 - Small print: Credits, dates and fine print under body text.
+- Compact space: Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule. A Headline, Subhead or Subhead 2 can take it.
 - Related space: Between closely related elements, such as a heading and its text.
 - Break space: Below display type, and between distinct sections or content groups.
 
@@ -57,7 +58,7 @@ For programs, program flyers, mini flyers, brochures and Word documents. Body si
 | Body | `type-body` | Roboto | 400 | 12.67px (9.5pt) | 1.5 (19px, 14.25pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 9.5px (7.13pt) | 1.5 (14.25px, 10.69pt) | 0 |
 
-Space between text: related 19px (14.25pt); break 25.33px (19pt). The hierarchy class sets them as `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 12.67px (9.5pt); related 19px (14.25pt); break 25.33px (19pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
 
 ## Small hierarchy
 
@@ -75,7 +76,7 @@ For letters, forms and covers. Body size 16px (12pt). Hierarchy class `type-scal
 | Body | `type-body` | Roboto | 400 | 16px (12pt) | 1.5 (24px, 18pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 12px (9pt) | 1.5 (18px, 13.5pt) | 0 |
 
-Space between text: related 24px (18pt); break 32px (24pt). The hierarchy class sets them as `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 16px (12pt); related 24px (18pt); break 32px (24pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
 
 ## Medium hierarchy
 
@@ -93,7 +94,7 @@ For web pages and applications, video, the letter-size flyer and poster. Body si
 | Body | `type-body` | Roboto | 400 | 19px (14.25pt) | 1.5 (28.5px, 21.38pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 14.25px (10.69pt) | 1.5 (21.38px, 16.03pt) | 0 |
 
-Space between text: related 28.5px (21.38pt); break 38px (28.5pt). The hierarchy class sets them as `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 19px (14.25pt); related 28.5px (21.38pt); break 38px (28.5pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
 
 ## Large hierarchy
 
@@ -111,7 +112,7 @@ For the digital ad, web banner and 11 × 17 poster. Body size 24px (18pt). Hiera
 | Body | `type-body` | Roboto | 400 | 24px (18pt) | 1.5 (36px, 27pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 18px (13.5pt) | 1.5 (27px, 20.25pt) | 0 |
 
-Space between text: related 36px (27pt); break 48px (36pt). The hierarchy class sets them as `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 24px (18pt); related 36px (27pt); break 48px (36pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
 
 ## X-Large hierarchy
 
@@ -129,7 +130,7 @@ For displays and slides read at a distance. Body size 36px (27pt). Hierarchy cla
 | Body | `type-body` | Roboto | 400 | 36px (27pt) | 1.5 (54px, 40.5pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 27px (20.25pt) | 1.5 (40.5px, 30.38pt) | 0 |
 
-Space between text: related 54px (40.5pt); break 72px (54pt). The hierarchy class sets them as `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 36px (27pt); related 54px (40.5pt); break 72px (54pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
 
 ## Label
 

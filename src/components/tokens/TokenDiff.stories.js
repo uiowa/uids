@@ -104,10 +104,12 @@ const DIFF_NOTES = {
     },
     {
       at: '+    "scale": {',
-      note: `<p><strong>New: the two gaps</strong>, as multipliers of the body size: <code>related</code>, 1.5, between
-        closely related elements, and <code>break</code>, 2, between sections. In each hierarchy a gap is its body size
-        times one of these, so no gap needs a token per hierarchy. The hierarchy classes set them as
-        <code>--uiowa-type-space-related</code> and <code>--uiowa-type-space-break</code>.</p>`,
+      note: `<p><strong>New: the three gaps</strong>, as multipliers of the body size: <code>compact</code>, 1, between
+        a heading and its own text where a component sets them tight, <code>related</code>, 1.5, between closely
+        related elements, and <code>break</code>, 2, between sections. In each hierarchy a gap is its body size times
+        one of these, so no gap needs a token per hierarchy. The hierarchy classes set them as
+        <code>--uiowa-type-space-compact</code>, <code>--uiowa-type-space-related</code> and
+        <code>--uiowa-type-space-break</code>.</p>`,
     },
     {
       at: '+    "highlight": {',
@@ -222,7 +224,7 @@ const DIFF_NOTES = {
     {
       at: '+.type-scale--x-small {',
       note: `<p><strong>One class per hierarchy</strong>, <code>.type-scale--x-small</code> to
-        <code>.type-scale--x-large</code>. Each sets <code>--uiowa-type-base</code> to its body size, the two gaps from
+        <code>.type-scale--x-large</code>. Each sets <code>--uiowa-type-base</code> to its body size, the three gaps from
         it, and the two line heights that switch: the hierarchy's own where the token file has one, else the
         role's.</p>
         <p>Medium's selector also gets <code>:where(:root)</code>, so a page with no hierarchy class gets Medium.

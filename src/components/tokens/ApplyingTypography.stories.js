@@ -96,8 +96,8 @@ const rolesPanel = (size) => {
 const ROLE_PANELS = ['medium', ...HIERARCHIES.filter((size) => size !== 'medium')]
   .map((size) => ({ title: SIZE_NAMES[size], open: size === 'medium', content: rolesPanel(size) }));
 
-// The two gaps: each is a multiple of the body size, set by the hierarchy class as a custom property.
-const GAP_ROWS = ['related', 'break'].map((gap) => ({
+// The three gaps: each is a multiple of the body size, set by the hierarchy class as a custom property.
+const GAP_ROWS = ['compact', 'related', 'break'].map((gap) => ({
   name: capitalize(gap),
   property: `--uiowa-type-space-${gap}`,
   token: `typography.scale.${gap}`,
@@ -251,7 +251,7 @@ export const ApplyingTypography = {
         </p>
 
         <h2>Space</h2>
-        <p>The hierarchy class also sets two gaps, each a multiple of its body size:</p>
+        <p>The hierarchy class also sets three gaps, each a multiple of its body size:</p>
         <div class="at__scroll" tabindex="0" role="region" aria-label="Gaps">
         <table class="type-small-print">
           <thead>
