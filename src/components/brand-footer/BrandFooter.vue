@@ -21,10 +21,6 @@ export default {
       type: String,
       default: '',
     },
-    contact_info: {
-      type: String,
-      default: '',
-    },
     healthcare: {
       type: Boolean,
       default: false,
@@ -62,7 +58,6 @@ export default {
         </div>
         <!-- @slot Default slot shows content below the site name. -->
         <slot></slot>
-          <slot name="contact_info"></slot>
         <div class="socket">
           <ul class="socket__menu">
             <li>© {{ getYear }} The University of Iowa</li>

@@ -1,0 +1,54 @@
+// Story-only styles for the brand footer examples. Imported by
+// BrandFooter.stories.js only; not compiled into dist or part of UIDS.
+//
+// Once a story loads, these styles stay on the page for every story
+// viewed after it, so every rule is nested under `.sb-brand-footer-stories`,
+// the wrapper that the BrandFooter.stories.js decorator puts around each
+// brand footer story.
+@use '../../scss/abstracts/variables';
+@use '../../scss/abstracts/utilities';
+
+.sb-brand-footer-stories {
+  // === Contact information === //
+  // FooterContactExample.js. Matches the removed `.footer__links--icon` styles.
+  &__contact {
+    margin-bottom: variables.$lg;
+  }
+
+  // Social icons sit side by side.
+  &__social {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    line-height: 2;
+
+    @include utilities.breakpoint(md) {
+      line-height: 1;
+    }
+
+    li {
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+    }
+
+    a {
+      color: var(--uiowa-color-text-inverse);
+      font-size: 1.1rem;
+      font-weight: variables.$font-weight-light;
+      text-decoration: none;
+    }
+
+    i {
+      color: var(--uiowa-color-text-inverse);
+      font-size: var(--uiowa-typography-font-size-160);
+      @include utilities.margin($right: variables.$md);
+    }
+  }
+
+  &__link-text {
+    @include utilities.element-invisible;
+  }
+}

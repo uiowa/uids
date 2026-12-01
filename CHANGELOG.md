@@ -26,6 +26,13 @@ system built from UIDS should be able to catch up using this file alone.
 - The footer's `parent_site_title` prop and `parent_site_title` slot. The prop only
   toggled the slot and never rendered its own text. Put a `.parent-site-name` in the
   default slot instead; the footer keeps its `.parent-site-name` styles.
+- The footer's `contact_info` prop and `contact_info` slot. Put contact information in
+  the default slot, which follows the site name.
+- The footer's `.footer__links--icon` styles: a flex row of `.menu` items with 2 line
+  height (1 at md), inverse-colored links and icons, icons at
+  `--uiowa-typography-font-size-160` with a 1rem right margin, and a visually hidden
+  `.link-text`. Social links in the footer need their own styles. The footer's social
+  list no longer uses `.menu`, so `menu.css` no longer turns it into a vertical menu.
 
 ## [5.0.0-alpha.2](https://github.com/uiowa/uids/compare/v5.0.0-alpha.1...v5.0.0-alpha.2)
 
