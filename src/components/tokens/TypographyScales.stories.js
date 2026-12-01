@@ -49,7 +49,7 @@ const SYSTEMS = [
   {
     key: 'decanter', name: 'Stanford Decanter', context: 'a desktop at the default base', body: 19, face: 'Source Sans 3', stack: "'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif",
     note: 'Six heading levels on one modular scale, the h1 at step 5, all in em of a base that one of five classes sets on the root or a region. Steps are powers of 1.15 on phones, 1.2 on tablets and 1.25 on desktops. Shown on a desktop, 992 to 1499px, at the default base, 19px, with its named text styles; type-7 is the step it suggests for a hero headline.',
-    why: 'The closest to UIDS in how a piece gets its base: one class sets it for a site, a region or a component, and the type follows in em. But the five bases sit within a few pixels of each other, 18 to 21px on desktops, so they tune a site’s reading size rather than change format, and the steps between the roles change with the screen width.',
+    why: 'The closest to UIDS in how a design gets its base: one class sets it for a site, a region or a component, and the type follows in em. But the five bases sit within a few pixels of each other, 18 to 21px on desktops, so they tune a site’s reading size rather than change format, and the steps between the roles change with the screen width.',
     styles: {
       display: [['type-7 · hero headline', decanterPx(7), lh(decanterPx(7), 1.2), 700], ['splash-text · type-6', decanterPx(6), lh(decanterPx(6), 1.2), 700]],
       title: [['h1 · type-5', decanterPx(5), lh(decanterPx(5), 1.2), 700]],
@@ -102,7 +102,7 @@ const SYSTEMS = [
   {
     key: 'm3', name: 'Material 3', context: 'its one scale', body: 16, face: 'Roboto', stack: 'var(--uiowa-typography-font-family-roboto)',
     note: 'Fifteen styles, five roles in three sizes, on a 16px body (Body Large). Large, Medium and Small are sizes an element picks, not contexts. From the M3 type scale image on developer.android.com; the Compose source differs slightly.',
-    why: 'Each element picks its own style from one set of fixed sizes, so nothing holds a piece to a set hierarchy. A role’s Large, Medium and Small are sizing options for whoever builds the page, and how they’re put together is left to them.',
+    why: 'Each element picks its own style from one set of fixed sizes, so nothing holds a design to a set hierarchy. A role’s Large, Medium and Small are sizing options for whoever builds the page, and how they’re put together is left to them.',
     styles: {
       display: [['Display Large', 57, 64, 400], ['Display Medium', 45, 52, 400], ['Display Small', 36, 44, 400]],
       title: [['Headline Large', 32, 40, 400], ['Headline Medium', 28, 36, 400], ['Headline Small', 24, 32, 400]],
@@ -116,7 +116,7 @@ const SYSTEMS = [
   {
     key: 'apple', name: 'Apple', context: 'Dynamic Type at Large, the default size category', body: 17, face: 'SF Pro', stack: '-apple-system, system-ui, sans-serif',
     note: 'Eleven text styles, in points. The reader picks one of twelve size categories on the device and every style moves with it; Large is the default. Controls use Body and Headline.',
-    why: 'Its one setting belongs to the reader, not the piece: every style follows the text size the reader picks on the device, and the proportions shift with it. The Large Title is 2.2 times the body at xSmall and 1.7 times at xxxLarge.',
+    why: 'Its one setting belongs to the reader, not the design: every style follows the text size the reader picks on the device, and the proportions shift with it. The Large Title is 2.2 times the body at xSmall and 1.7 times at xxxLarge.',
     styles: {
       title: [['Large Title', 34, 41, 400]],
       section: [['Title 1', 28, 34, 400], ['Title 2', 22, 28, 400], ['Title 3', 20, 25, 400]],
@@ -129,7 +129,7 @@ const SYSTEMS = [
   {
     key: 'fluent', name: 'Fluent 2', context: 'the web ramp', body: 14, face: 'Segoe UI', stack: "'Segoe UI', system-ui, sans-serif",
     note: 'One ramp per platform, the web ramp shown: Body 1 at 14px up to Display at 68px, Semibold above the body. Windows, macOS, iOS and Android each have their own ramp.',
-    why: 'Each element picks from one ladder of fixed sizes, as in Material 3. Its one switch is the platform, with a ramp each for the web, Windows, macOS, iOS and Android, so nothing changes with a piece’s format.',
+    why: 'Each element picks from one ladder of fixed sizes, as in Material 3. Its one switch is the platform, with a ramp each for the web, Windows, macOS, iOS and Android, so nothing changes with a design’s format.',
     styles: {
       display: [['Display', 68, 92, 600], ['Large Title', 40, 52, 600]],
       title: [['Title 1', 32, 40, 600]],
@@ -156,7 +156,7 @@ const SYSTEMS = [
   {
     key: 'govuk', name: 'GOV.UK', context: 'the large-screen scale', body: 19, face: 'GDS Transport', stack: "'GDS Transport', Arial, sans-serif",
     note: 'Seven points, 80 to 16, each with a small-screen size below 640px that the browser applies. Body and heading-s share 19px; 80 and 27 are for exceptional circumstances.',
-    why: 'Its one switch is the screen width: below 640px each point takes a smaller size. Otherwise every element picks from the same seven points, so nothing changes with a piece’s format.',
+    why: 'Its one switch is the screen width: below 640px each point takes a smaller size. Otherwise every element picks from the same seven points, so nothing changes with a design’s format.',
     styles: {
       display: [['80, exceptional', 80, 80, 700]],
       title: [['48 · heading-xl', 48, 50, 700]],
@@ -170,7 +170,7 @@ const SYSTEMS = [
   {
     key: 'uswds', name: 'USWDS', context: 'the default theme sizes', body: 16, face: 'Public Sans', stack: "'Public Sans', system-ui, sans-serif",
     note: 'Nine theme sizes set once in the project’s settings, 3xs 13px to 3xl 48px, drawn from 21 system sizes. The defaults: body sm 16px, lead lg 22px, h1 2xl 40px down to h6 3xs 13px, headings at line height 1.15 and body at 1.62.',
-    why: 'Its sizes are set once for the whole project, in its settings, and every element then picks from that one ladder, so nothing changes with a piece’s format.',
+    why: 'Its sizes are set once for the whole project, in its settings, and every element then picks from that one ladder, so nothing changes with a design’s format.',
     styles: {
       title: [['h1 · 2xl', 40, lh(40, 1.15), 700]],
       section: [['h2 · xl', 32, lh(32, 1.15), 700], ['h3 · lg', 22, lh(22, 1.15), 700]],
@@ -183,7 +183,7 @@ const SYSTEMS = [
   {
     key: 'carbon', name: 'Carbon', context: 'the expressive set, for web pages', body: 16, face: 'IBM Plex Sans', stack: "'IBM Plex Sans', system-ui, sans-serif",
     note: 'Two type sets: Expressive on a 16px body for editorial and web pages, its headings and display sizes fluid (shown at their base), and Productive on a 14px body with fixed headings for product pages. One set per task or region.',
-    why: 'The closest in idea, a set picked by context. But Carbon draws its two sets separately, each with its own labels, and an element still picks its style by name; UIDS works out its five sets from one formula and switches a piece with one class.',
+    why: 'The closest in idea, a set picked by context. But Carbon draws its two sets separately, each with its own labels, and an element still picks its style by name; UIDS works out its five sets from one formula and switches a design with one class.',
     styles: {
       display: [['fluid-display-04', 92, 102, 300], ['fluid-display-03', 60, 70, 300], ['fluid-display-01', 54, 64, 300]],
       title: [['fluid-heading-06', 42, 50, 600], ['fluid-heading-05', 42, 50, 300]],
@@ -212,7 +212,7 @@ const SYSTEMS = [
   {
     key: 'spectrum', name: 'Spectrum 2', context: 'its desktop scale', body: 16, face: 'Adobe Clean Spectrum VF', stack: "'Adobe Clean Spectrum VF', system-ui, sans-serif",
     note: 'Heading is for the broadest idea, such as the main page title; Title for cards, panels and file names; Detail for supporting context; Component for the text in controls. Each family comes in up to eight sizes, all of them the base times a power of 1.125: 14px on its desktop scale, 17px on its mobile scale. Shown: every Heading size, paired with the rows by size, and the other families at their default size; ratios are of Body M, 16px.',
-    why: 'Its sizes are built like UIDS’s, one base times a fixed number for each size (a power of 1.125), so moving the base moves every size. But its switch is for the device, a desktop scale on 14px and a mobile scale on 17px: its React library picks the mobile one on a touch screen by itself, and its Web Components take a scale attribute on a wrapper. Each element still picks a family and one of up to eight sizes by name, so nothing changes with a piece’s format.',
+    why: 'Its sizes are built like UIDS’s, one base times a fixed number for each size (a power of 1.125), so moving the base moves every size. But its switch is for the device, a desktop scale on 14px and a mobile scale on 17px: its React library picks the mobile one on a touch screen by itself, and its Web Components take a scale attribute on a wrapper. Each element still picks a family and one of up to eight sizes by name, so nothing changes with a design’s format.',
     styles: {
       display: [['Heading XXXXL', 73, 84, 800], ['Heading XXXL', 58, 66, 800], ['Heading XXL', 45, 52, 800]],
       title: [['Heading XL', 36, 42, 800], ['Heading L', 28, 32, 800]],
@@ -267,7 +267,7 @@ const RESEARCH = [
       { label: "Type fundamentals", url: 'https://design.gitlab.com/product-foundations/type-fundamentals/' },
     ],
     what: 'A 14px body and eight sizes, 100 to 800. Level 1, one per page, runs 24 to 30px with the screen width, 1.7 to 2.1× the body, and a display option for it runs 28 to 36px. Headings are weight 600.',
-    like: ['Its level 1 heading is one per page, as the Headline is once per piece.'],
+    like: ['Its level 1 heading is one per page, as the Headline is once per design.'],
     unlike: ['A product ladder with no switch for format: each element picks one of eight sizes, and the screen width moves the top four.', 'Its page title stays near twice the body, where the Headline is 4×.'],
   },
   {
@@ -279,7 +279,7 @@ const RESEARCH = [
     ],
     what: 'Eleven text styles in points. The reader picks one of twelve size categories on the device, Large by default, and every style moves with it.',
     like: ['One setting moves every style at once, as one class moves every UIDS role.'],
-    unlike: ['The setting belongs to the reader, not the piece.', 'The proportions shift with it: the Large Title is 2.2× the body at xSmall and 1.7× at xxxLarge, where a UIDS multiple holds.'],
+    unlike: ['The setting belongs to the reader, not the design.', 'The proportions shift with it: the Large Title is 2.2× the body at xSmall and 1.7× at xxxLarge, where a UIDS multiple holds.'],
   },
   {
     key: 'atlassian',
@@ -326,7 +326,7 @@ const RESEARCH = [
     ],
     what: 'Two type sets: Expressive, on a 16px body with fluid headings, for editorial and web pages, and Productive, on a 14px body with fixed headings, for product pages. One set per task or region.',
     like: ['The closest in idea: a whole set picked by context. UIDS has five, picked by format: Medium for web pages and applications, Large for ads, banners and posters, and X-Small, Small and X-Large for programs, letters and displays.'],
-    unlike: ['Carbon draws each set separately, with its own labels, and an element picks its style by name. UIDS works out all five sets from one formula, keeps one set of Labels, and switches a piece with one class.'],
+    unlike: ['Carbon draws each set separately, with its own labels, and an element picks its style by name. UIDS works out all five sets from one formula, keeps one set of Labels, and switches a design with one class.'],
   },
   {
     key: 'every-layout',
@@ -349,7 +349,7 @@ const RESEARCH = [
     ],
     what: 'One type ramp per platform. The web ramp runs from Body 1 at 14px to Display at 68px, Semibold above the body; Windows, macOS, iOS and Android have their own.',
     like: ['Named styles from the body up to display sizes, as the UIDS roles run from Small print to the Headline’s 8× step.'],
-    unlike: ['Its one switch is the platform, and each element picks from one ladder of fixed sizes, so nothing changes with a piece’s format.'],
+    unlike: ['Its one switch is the platform, and each element picks from one ladder of fixed sizes, so nothing changes with a design’s format.'],
   },
   {
     key: 'govuk',
@@ -373,7 +373,7 @@ const RESEARCH = [
     ],
     what: 'Fifteen styles, five roles (Display, Headline, Title, Body and Label) in Large, Medium and Small, on a 16px body.',
     like: ['Named roles, including Labels for controls.'],
-    unlike: ['Large, Medium and Small are sizes an element picks, not contexts, so nothing holds a piece to one set.'],
+    unlike: ['Large, Medium and Small are sizes an element picks, not contexts, so nothing holds a design to one set.'],
   },
   {
     key: 'primer',
@@ -435,7 +435,7 @@ const RESEARCH = [
     ],
     what: 'Nine theme sizes set once in a project’s settings, from a 16px body to a 40px h1. usa-prose gives the bare headings, paragraphs and lists in CMS or Markdown content USWDS’s default styles.',
     like: ['usa-prose is the model for type-rich-text: one class on the container, and no classes on what’s inside.', 'Its outline is fixed in one scale.'],
-    unlike: ['Its sizes are set once per project, with no switch per piece, and usa-prose has no size variants.', 'Its h5 and h6 drop below the body size.'],
+    unlike: ['Its sizes are set once per project, with no switch per design, and usa-prose has no size variants.', 'Its h5 and h6 drop below the body size.'],
   },
 ];
 
@@ -595,16 +595,16 @@ export const ScalesCompared = {
         <h1 class="m3c__title">Design system research</h1>
         <h2 class="m3c__h2">What UIDS is</h2>
         <p class="m3c__lede">
-          <b>One formula, picked by format.</b> A piece's format picks its hierarchy, and the hierarchy sets its body size:
+          <b>One formula, picked by format.</b> A design's format picks its hierarchy, and the hierarchy sets its body size:
           X-Small 12.67px, Small 16px, Medium 19px, Large 24px or X-Large 36px. Medium, for web pages and applications, is
           the default. Every role is a fixed multiple of that body size, in every hierarchy.
         </p>
         <ul class="m3c__list">
-          <li>The Headline is 4× the body, once per piece, with 6× and 8× steps for a bigger statement.</li>
+          <li>The Headline is 4× the body, once per design, with 6× and 8× steps for a bigger statement.</li>
           <li>The Subhead is 2×, Subhead 2 and the Eyebrow 1.5×, Body 1× and Small print 0.75×. The gaps between text are multiples too: Related 1.5× and Break 2×.</li>
           <li>The Labels, for controls and captions, are one fixed set in every hierarchy.</li>
           <li>Three faces, each with a job: Special Gothic Condensed for the Headline and Eyebrow, Zilla Slab for the Subhead, and Roboto for the rest.</li>
-          <li>One class on a piece or a section switches its hierarchy, such as <code>type-scale--large</code>. The nearest class wins, and a piece uses one hierarchy's roles.</li>
+          <li>One class on a design or a section switches its hierarchy, such as <code>type-scale--large</code>. The nearest class wins, and a design uses one hierarchy's roles.</li>
           <li>Where an author picks only a heading level, as in rich text, <code>type-rich-text</code> sets the document outline in that hierarchy: the h1 the Headline, the h2 the Subhead, h3 to h6 Subhead 2 at its emphasis weight, and text in Body.</li>
           <li>The hierarchies are named for formats, from a program to a slide, so one set of tokens serves print and screens.</li>
         </ul>
@@ -649,7 +649,7 @@ export const ScalesCompared = {
         <p class="m3c__lede">
           <b>Working with the other hierarchies.</b> Pick by format, as the Formats page lists: X-Small and Small for
           print documents, Large and X-Large for posters, digital signs and slides; screens stay on Medium. In code a
-          template takes its hierarchy with one class, such as <code>.type-scale--small</code>, on the piece or on a
+          design takes its hierarchy with one class, such as <code>.type-scale--small</code>, on the design or on a
           section of it; the nearest class wins. The comparison opens
           on Medium; the toggle adds the other four. The ratio beside each style is of that system's body size, each
           UIDS multiple names the body size it is measured from, and the badge names the hierarchy the style belongs to.

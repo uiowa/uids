@@ -72,8 +72,8 @@ const codes = (list) => list.map((text) => `<code class="at__class">${escapeHtml
 const rolesPanel = (size) => {
   const name = SIZE_NAMES[size];
   const hierarchyClass = size === 'medium'
-    ? '<code>type-scale--medium</code>, the default, which a piece doesn’t need'
-    : `<code>type-scale--${size}</code> on the piece`;
+    ? '<code>type-scale--medium</code>, the default, which a design doesn’t need'
+    : `<code>type-scale--${size}</code> on the design`;
   const rows = roleGroups(size).map((group) => [
     `<tr class="at__group"><th colspan="6" scope="colgroup">${escapeHtml(group.name)}</th></tr>`,
     ...group.rows.map((row, i) => {
@@ -207,16 +207,16 @@ export const ApplyingTypography = {
         <div class="type-eyebrow">Typography</div>
         <h1>Applying typography</h1>
         <p>
-          Pick a hierarchy for the piece, then a role for each piece of text. This page covers the roles, how to set
+          Pick a hierarchy for the design, then a role for each kind of text. This page covers the roles, how to set
           them in code, and the rules for rich text, body text and weights.
         </p>
 
         <h2>Hierarchies and roles</h2>
         <p>
-          A piece's format picks its hierarchy, as the
+          A design's format picks its hierarchy, as the
           <a href="../?path=/story/tokens-typography--formats" target="_top">Formats</a> page lists, and the hierarchy
           sets the body size. Every other role is a multiple of the body, so use one hierarchy's roles together. In
-          code, the hierarchy is a class on the piece and each role is a class on its text. Medium, for web pages and
+          code, the hierarchy is a class on the design and each role is a class on its text. Medium, for web pages and
           applications, is the default and needs no class.
         </p>
         <div class="at__scroll" tabindex="0" role="region" aria-label="Hierarchies">
@@ -316,7 +316,7 @@ export const ApplyingTypography = {
         <p>
           Hierarchy comes from the steps between roles, each a multiple of the body: Headline 4×, Subhead 2×, Subhead 2
           and Eyebrow 1.5×, Body 1×, Small print 0.75×. The faces add to it: Special Gothic Condensed for the Headline and
-          Eyebrow, Zilla Slab for the Subhead, Roboto for the rest. Within a piece the body size stays put. For a bigger
+          Eyebrow, Zilla Slab for the Subhead, Roboto for the rest. Within a design the body size stays put. For a bigger
           statement, step the Headline to 6× or 8×; for density, drop roles rather than shrink the text.
         </p>
       </div>

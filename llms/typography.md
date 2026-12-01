@@ -4,10 +4,10 @@ The type styles of UIDS, the University of Iowa Design System, with every size w
 
 ## How to use it
 
-1. Find the piece's format under Formats. Its row names the piece's hierarchy: X-Small, Small, Medium, Large or X-Large.
-2. Use that hierarchy's styles together, from its section below. Don't mix styles from two hierarchies in one piece.
+1. Find the design's format under Formats. Its row names the design's hierarchy: X-Small, Small, Medium, Large or X-Large.
+2. Use that hierarchy's styles together, from its section below. Don't mix styles from two hierarchies in one design.
 3. The Label styles are one set for every hierarchy.
-4. In CSS, use UIDS's classes rather than the numbers: the hierarchy's class on the piece, and each style's class, from the Class column, on its text. Medium is the default, so its pieces need no hierarchy class. An X-Small piece, for example, is `class="type-scale--x-small"` and its headline `class="type-headline"`. Subhead 2's emphasis weight is the class `type-subhead-2--emphasis`, on the element or on a span for part of a line; a `strong` or `b` inside Subhead 2 takes it too. UIDS's stylesheets uids.css and uids-core.css have the classes.
+4. In CSS, use UIDS's classes rather than the numbers: the hierarchy's class on the design, and each style's class, from the Class column, on its text. Medium is the default, so its designs need no hierarchy class. An X-Small design, for example, is `class="type-scale--x-small"` and its headline `class="type-headline"`. Subhead 2's emphasis weight is the class `type-subhead-2--emphasis`, on the element or on a span for part of a line; a `strong` or `b` inside Subhead 2 takes it too. UIDS's stylesheets uids.css and uids-core.css have the classes.
 5. In rich text, where an author picks only a heading level, put the content inside `class="type-rich-text"`. Its h1 to h6 then take the styles under Rich text, below, and its paragraphs and lists take Body, with no classes.
 
 Sizes are in px, at a 16px root, and in pt (1pt = 4/3px). A line height is a multiple of the font size; the px and pt after it are the same height.
@@ -31,7 +31,7 @@ Special Gothic Condensed is Google's Special Gothic at width 75, weight 600.
 ## What each style is for
 
 - Eyebrow: The label above a title: it names the composition (a series, a unit, an event type); the component sets it in uppercase. The Banner pre-title is an eyebrow; the Card pre-title, a contextual tag, is a Label.
-- Headline: The title: page titles (h1), banners and posters, once per piece.
+- Headline: The title: page titles (h1), banners and posters, once per design.
 - Headline 6×: The headline for a bigger statement: 6× its hierarchy's body size.
 - Headline 8×: The headline for a bigger statement: 8× its hierarchy's body size.
 - Subhead: The lead-in under a title, and section heads (h2).
@@ -79,7 +79,7 @@ Space between text: related 24px (18pt); break 32px (24pt). The hierarchy class 
 
 ## Medium hierarchy
 
-For web pages and applications, video, the letter-size flyer and poster. Body size 19px (14.25pt). Hierarchy class `type-scale--medium`, the default, which a piece doesn't need.
+For web pages and applications, video, the letter-size flyer and poster. Body size 19px (14.25pt). Hierarchy class `type-scale--medium`, the default, which a design doesn't need.
 
 | Style | Class | Font | Weight | Size | Line height | Letter spacing |
 | --- | --- | --- | --- | --- | --- | --- |

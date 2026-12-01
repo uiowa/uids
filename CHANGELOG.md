@@ -40,7 +40,7 @@ Condensed, set in uppercase by the component. They sit beside today's heading, i
 component uses them yet. Of today's classes, only the two intro classes take them: see Changed. UIDS's CSS does not load Special Gothic
 Condensed: it is Google's Special Gothic at width 75, weight 600, which Storybook loads with
 `https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap`. Body X-Small, Small, Medium, Large and X-Large are the five body sizes, 12.67px, 16px, 19px, 24px and 36px (9.5,
-12, 14.25, 18 and 27pt), and each names a hierarchy that every template, screen or print, chooses from:
+12, 14.25, 18 and 27pt), and each names a hierarchy that every design chooses from:
 the X-Small, Small, Medium, Large or X-Large of every other family is a multiple of the body size
 of the same name, so a hierarchy's styles are used together and the math is done. X-Small is
 for programs, program flyers, mini flyers, brochures and Word documents, Small for letters, forms
@@ -59,7 +59,7 @@ sections are a Break apart. Subhead 2 is Regular by default (`fontWeight`); its
 that leads a details group. A highlight on chosen headline words is a box from cap height to baseline plus 0.1× the headline size on all four sides, with 0.05× more leading per line; the subhead's band runs from 0.32× the subhead size above the baseline to 0.16× below it, 0.08× past the text.
 
 - The typography roles as classes. A hierarchy class, `.type-scale--x-small` through `.type-scale--x-large`,
-  on a piece, a section or a component sets the body size, the gaps (`--uiowa-type-space-related` and
+  on a design, a section or a component sets the body size, the gaps (`--uiowa-type-space-related` and
   `--uiowa-type-space-break`) and the values that hierarchy overrides; Medium's also sit on `:root`, so Medium
   is the default and needs no class, and the nearest hierarchy class wins. A role class, `.type-headline`
   through `.type-small-print`, is its role's family, weight, size, line height and letter spacing, the size

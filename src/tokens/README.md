@@ -53,7 +53,7 @@ its formats. `typography.headline-6x` and `headline-8x` are bigger steps of the 
 for every hierarchy, `large`, `medium` and `small`, measured from Body Medium and written as plain sizes, so they
 don't follow it if it changes.
 
-The classes that apply the roles are in `src/scss/base/_type-roles.scss`. A hierarchy class on a piece, a section or a
+The classes that apply the roles are in `src/scss/base/_type-roles.scss`. A hierarchy class on a design, a section or a
 component sets the body size every role inside it multiplies. Medium is the default, so a web page needs none:
 
 ```html

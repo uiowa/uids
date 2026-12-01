@@ -9,7 +9,7 @@ import { CodeBlock, codeCss, linesOf } from './codeView';
  * The typography roles, as the token files define them: one scale. Six families (Headline, Eyebrow, Subhead,
  * Subhead 2, Body, Small print) in X-Small, Small, Medium, Large and X-Large, and Label. Body X-Small, Small,
  * Medium, Large and X-Large are the five body sizes, 12.67, 16, 19, 24 and 36px (9.5, 12, 14.25, 18 and 27pt), and each names a hierarchy that
- * every template, screen or print, chooses from: the family sizes of the same name, each a multiple of that
+ * every design chooses from: the family sizes of the same name, each a multiple of that
  * body size. Label is one set for every hierarchy. Six pages: Formats (the hierarchy each format takes, Medium
  * first), Hierarchy (one hierarchy at actual size, with its spacing, every size in the five, and each style with its
  * classes), Highlight (the box and the band), Landing Page (an event page on one hierarchy, with its headings' roles
@@ -251,7 +251,7 @@ const HierarchyPick = {
     </fieldset>`,
 };
 
-// Formats: the hierarchy a piece takes, by its format, Medium first. Each cell is a token's px.
+// Formats: the hierarchy a design takes, by its format, Medium first. Each cell is a token's px.
 const FORMAT_ROWS = BODY_SIZES.map((size) => {
   const body = SPECS[`body-${size}`].px;
   const px = (key) => round(SPECS[key].px);
@@ -278,12 +278,13 @@ export const Formats = {
         <div class="tr__eyebrow">Typography roles</div>
         <h1 class="tr__title">Formats</h1>
         <p class="tr__lede">
-          <b>One formula, five hierarchies, and the format picks one.</b> Every piece, screen or print, takes one
-          hierarchy, named by its body size, and every role, headline step and gap in the piece comes from it.
+          <b>One formula, five hierarchies, and the format picks one.</b> Every design uses one hierarchy, and its
+          format picks which: a web page or a letter-size flyer takes Medium, an 11 × 17 poster takes Large. Every
+          role, headline step and gap in the design comes from it.
           Medium is the default: web pages and applications. The other four are print and display formats.
         </p>
         <p class="tr__lede">
-          Within a piece the reading size never changes. Emphasis steps the Headline, 4× by default and 6× or 8×
+          Within a design the reading size never changes. Emphasis steps the Headline, 4× by default and 6× or 8×
           for a bigger statement, section by section on a page. Density drops roles: a dense list starts at its
           Subhead and keeps its body size. Nothing else moves the body text.
         </p>
@@ -296,7 +297,7 @@ export const Formats = {
             </tr>
           </tbody>
         </table>
-        <small class="tr__cap">Sizes in px from the token files: <code>typography.body.*</code> and the multiple on each role. A piece picks one row and uses it whole. The pages that follow open on Medium, with the other formats on a toggle.</small>
+        <small class="tr__cap">Sizes in px from the token files: <code>typography.body.*</code> and the multiple on each role. A design picks one row and uses it whole. The pages that follow open on Medium, with the other formats on a toggle.</small>
       </div>
     `,
   }),
@@ -402,7 +403,7 @@ export const Hierarchy = {
           <b>One scale, five hierarchies.</b> A hierarchy is a set of styles from the scale, each a multiple
           of its body size: 1× for body text, 1.5× for Subhead 2 and the eyebrow, 2× for the subhead, 4× for
           the headline, and 0.75× for small print. Body X-Small, Small, Medium, Large and X-Large name the
-          five, and every template, screen or print chooses one by its format, as
+          five, and every design chooses one by its format, as
           <a href="../?path=/story/tokens-typography--formats" target="_top">Formats</a> lists. Picking a body
           size picks every other size; the table has done the math. It is the only way to change the
           size of body text. The headline is the one other setting: 4× by default, and 6× or 8× for a bigger
@@ -1008,7 +1009,7 @@ export const LandingPage = {
             the rest at 4×, and the news and events list with none, starting at its Subhead: 4× is the system's
             default step, and the rest is one way to spend the two bigger steps, not a rule. Each section also has a
             Hierarchy switch, the page's or Large, to see that section on the bigger reading size; the rule stays one
-            hierarchy per piece, so the switch is a comparison. Under a section's
+            hierarchy per design, so the switch is a comparison. Under a section's
             heading sit a Subhead 2 lead-in and item headings in Subhead 2's emphasis weight, Roboto Medium. Each item heading sits on
             its own text, and the items are a Break apart. Spacing paints every gap with its rule and size. The
             content sits in the standard container, <code>layout.container.max.standard</code>, 1310px, with the
