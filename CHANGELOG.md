@@ -81,11 +81,11 @@ Affects alert backgrounds, form fields and toggles with an error, and `mark.dele
 | `color.red` | Danger | `#C0392B` | `#CA3C2D` |
 | `color.green-light` | Data visualization 4 | `#43A06D` | `#429C6B` |
 | `color.purple` | Data visualization 5 | `#9586C6` | `#9182C1` |
-| `color.cyan` | Data visualization 8 | `#249CB0` | `#2398AC` |
-| `color.olive` | Data visualization 9 | `#7D9847` | `#7A9445` |
-| `color.rose` | Data visualization 10 | `#F0667D` | `#E36076` |
-| `color.gray-warm` | Data visualization 11 | `#998D7E` | `#958A7B` |
-| `color.gray-cool` | Data visualization 12 | `#8D8F90` | `#8A8B8C` |
+| `color.gray-cool` | Data visualization 7 | `#8D8F90` | `#8A8B8C` |
+| `color.olive` | Data visualization 8 | `#7D9847` | `#7A9445` |
+| `color.cyan` | Data visualization 9 | `#249CB0` | `#2398AC` |
+| `color.gray-warm` | Data visualization 10 | `#998D7E` | `#958A7B` |
+| `color.rose` | Data visualization 12 | `#F0667D` | `#E36076` |
 
 Each now reaches 3:1 as a mark on white, `color.neutral.100`, black, and
 `color.neutral.800`. Success and danger are lighter: they still reach 4.5:1 as text on
@@ -95,7 +95,19 @@ alert icon there.
 
 Affects `.badge--green`, `.badge--orange`, the `.alert--success` and `.alert--danger`
 icons, the form's required marks and error outlines, and
-`color.data-visualization.categorical.4`, `.5`, and `.8` to `.12`.
+`color.data-visualization.categorical.4`, `.5`, and `.7` to `.12`.
+
+Data visualization colors 7 to 12 are in a new order. A chart with seven or more series
+draws the seventh series onward in a different color.
+
+| Token | Was | Now |
+| --- | --- | --- |
+| `color.data-visualization.categorical.7` | `color.teal` | `color.gray-cool` |
+| `color.data-visualization.categorical.8` | `color.cyan` | `color.olive` |
+| `color.data-visualization.categorical.9` | `color.olive` | `color.cyan` |
+| `color.data-visualization.categorical.10` | `color.rose` | `color.gray-warm` |
+| `color.data-visualization.categorical.11` | `color.gray-warm` | `color.teal` |
+| `color.data-visualization.categorical.12` | `color.gray-cool` | `color.rose` |
 
 #### Grays
 
