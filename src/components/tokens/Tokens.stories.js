@@ -76,7 +76,6 @@ function group(name, declared) {
   if (n.startsWith('motion-duration-')) return 'duration semantic';
   if (n.startsWith('easing-')) return 'easing';
   if (n.startsWith('form-height-')) return 'form height';
-  if (n === 'logo-min-width') return 'logo';
   return 'other';
 }
 
@@ -287,20 +286,6 @@ export const SpaceAndLayout = {
               <td><code class="tk__note">{{ primitiveOf(t.declared) }}</code></td>
               <td><code>{{ t.value }}</code></td>
               <td><span class="tk__box" :style="{ height: 'var(' + t.name + ')' }"></span></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h2>Logo minimum</h2>
-        <p class="tk__note">The narrowest the logo may appear on screen. The bar is that wide.</p>
-        <h3>Semantic</h3>
-        <table>
-          <thead><tr><th>Token</th><th>Value</th><th>Width</th></tr></thead>
-          <tbody>
-            <tr v-for="t in tokens.filter(t => t.group === 'logo')" :key="t.name">
-              <td><code>{{ t.name }}</code></td>
-              <td><code>{{ t.value }}</code></td>
-              <td><span class="tk__bar" :style="{ width: 'var(' + t.name + ')' }"></span></td>
             </tr>
           </tbody>
         </table>

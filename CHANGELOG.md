@@ -92,6 +92,8 @@ system built from UIDS should be able to catch up using this file alone.
   styles. No replacement in the brand bar.
 - `layout.breakpoint.standard` and its Sass variable `$uiowa-layout-breakpoint-standard`.
   Use `breakpoint.standard` (`$uiowa-breakpoint-standard`), also 1350px.
+- The `logo.minWidth` token (`--uiowa-logo-min-width`, 85px) and its section on the
+  Storybook Tokens page. No UIDS style used it. No replacement.
 
 ## [5.0.0-alpha.1](https://github.com/uiowa/uids/compare/v5.0.0-alpha.0...v5.0.0-alpha.1)
 
