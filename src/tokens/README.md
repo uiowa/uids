@@ -20,8 +20,12 @@ different CSS-pixel widths.
 
 ## Generate
 
-Style Dictionary compiles the token files into `src/scss/abstracts/_tokens-generated.scss`.
-Do not edit that generated file. When changing `src/tokens/**`, run:
+Style Dictionary compiles the primitive and semantic tokens into
+`src/scss/abstracts/_tokens-generated.scss`, which `uids-core.scss` and `tokens.scss`
+use. Each file in `components/` compiles to its own partial,
+`src/scss/abstracts/tokens/_{component}.scss`, which only that component's SCSS uses
+(see [Component tokens](#component-tokens)). Do not edit these generated files. When
+changing `src/tokens/**`, run:
 
 ```
 yarn build:tokens
@@ -36,6 +40,22 @@ build so release artifacts include the generated Sass and CSS.
 `src/tokens/components/` holds one file per component. A component token names a
 decision that belongs to that component and that a theme or variant could change. It
 always references another token; it never carries its own value.
+
+Each file holds a single top-level group named after the file: `brand-bar.json`
+defines `brand-bar`. Its tokens, with their breakpoint and variant overrides, compile
+to `src/scss/abstracts/tokens/_brand-bar.scss`, not to the core tokens file. The
+component's SCSS uses that partial, plus the partial of any other component whose
+tokens it uses:
+
+```scss
+@use '../abstracts/tokens/brand-bar';
+@use '../abstracts/tokens/logo';
+```
+
+So `dist/components/brand-bar.css` carries the brand bar's tokens, and `dist/tokens.css`
+and `dist/uids-core.css` carry none. Sass writes a used module once per compilation, so
+`dist/uids.css` declares each component's tokens once. A component token may reference
+core tokens only, not another component's tokens.
 
 Which tier a component token references depends on what a mode or theme would change:
 

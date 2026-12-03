@@ -37,6 +37,13 @@ system built from UIDS should be able to catch up using this file alone.
   `.{component}--{variant}`, and `edu.uiowa.responsive` re-points a token at a
   breakpoint. `edu.uiowa.fluid` also applies to a standalone `font-size` token and takes
   token references for its viewports. See `src/tokens/README.md`.
+- Component tokens ship with their component, not with the core tokens. Each file in
+  `src/tokens/components/` compiles to its own Sass partial,
+  `src/scss/abstracts/tokens/_{component}.scss`, which the component's SCSS uses. The
+  `brand-bar.*` and `logo.*` tokens are in `dist/components/brand-bar.css` (which also
+  uses the logo's) and `dist/components/logo.css`, and once in `dist/uids.css`. They are
+  not in `dist/tokens.css` or `dist/uids-core.css`. To use a component's tokens, load
+  its CSS alongside `uids-core.css`.
 
 ### Changed
 

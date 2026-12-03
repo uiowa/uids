@@ -4,13 +4,20 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as sass from 'sass';
 import StyleDictionary from 'style-dictionary';
 import { describe, expect, it } from 'vitest';
-import config, { breakpointRem, fluidFontSize, variantSelector } from '../style-dictionary.config.js';
+import config, {
+  breakpointRem, componentPartial, componentTokenFiles, fluidFontSize, variantSelector,
+} from '../style-dictionary.config.js';
 import * as resolve from '../src/tokens/resolve.js';
 import { tokenRows } from '../src/components/tokens/componentTokens.js';
 
 const repository = join(dirname(fileURLToPath(import.meta.url)), '..');
+const abstracts = join(repository, 'src/scss/abstracts');
+const coreTokens = () => readFileSync(join(abstracts, '_tokens-generated.scss'), 'utf8');
+const componentTokens = (component) => readFileSync(join(abstracts, componentPartial(component)), 'utf8');
+const declaredNames = (css) => [...css.matchAll(/^\s*(--uiowa-[a-z0-9-]+):/gm)].map(([, name]) => name);
 
 const fluid = {
   minViewport: { value: 600, unit: 'px' },
@@ -130,16 +137,62 @@ it('keeps sRGB hex fallbacks consistent with their components', () => {
 // expanded and transformed typography properties, references emitted as var(), and
 // the absence of the former shortened typography name.
 it('emits canonical names, fluid typography, and token references', () => {
-  const output = readFileSync(join(repository, 'src/scss/abstracts/_tokens-generated.scss'), 'utf8');
+  const output = coreTokens();
 
   expect(output).toContain('--uiowa-typography-font-size-120: 1.2rem;');
   expect(output).toContain('--uiowa-typography-heading-h1-font-size: clamp(2.3rem, calc(1.6967vw + 1.6637rem), 3.0529rem);');
-  // A token re-pointed at breakpoints through edu.uiowa.responsive.
-  expect(output).toContain('--uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-165);');
-  expect(output).toContain('@media (min-width: 61.25rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-195);');
-  expect(output).toContain('@media (min-width: 84.375rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-220);');
   expect(output).toContain('--uiowa-color-link-default: var(--uiowa-color-blue-dark);');
   expect(output).not.toContain('--uiowa-font-size-120:');
+});
+
+// Component tokens are written to one partial per component, which that component's
+// SCSS @uses, so a consumer composing UIDS gets each component's tokens with its CSS.
+describe('component token partials', () => {
+  it.each(componentTokenFiles)('%s.json has one top-level group named after the file', (component) => {
+    const source = JSON.parse(readFileSync(join(repository, `src/tokens/components/${component}.json`), 'utf8'));
+    expect(Object.keys(source).filter((key) => !key.startsWith('$'))).toEqual([component]);
+  });
+
+  it.each(componentTokenFiles)('core leaves out the %s tokens', (component) => {
+    expect(coreTokens()).not.toContain(`--uiowa-${component}-`);
+  });
+
+  it.each(componentTokenFiles)('_%s.scss declares only its own tokens', (component) => {
+    const names = declaredNames(componentTokens(component));
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) expect(name.startsWith(`--uiowa-${component}-`), name).toBe(true);
+  });
+
+  // The partial points at core tokens it doesn't write. A reference to another
+  // component's token would need that partial @used too, so only core counts.
+  it.each(componentTokenFiles)('_%s.scss references only tokens core or itself declares', (component) => {
+    const css = componentTokens(component);
+    const declared = new Set([...declaredNames(coreTokens()), ...declaredNames(css)]);
+    for (const [, name] of css.matchAll(/var\((--uiowa-[a-z0-9-]+)\)/g)) {
+      expect(declared.has(name), `${name} is not declared in core or _${component}.scss`).toBe(true);
+    }
+  });
+
+  it('writes breakpoint and variant overrides to the component partial', () => {
+    const output = componentTokens('brand-bar');
+    const core = coreTokens();
+
+    expect(output).toContain('--uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-165);');
+    expect(output).toContain('@media (min-width: 61.25rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-195);');
+    expect(output).toContain('@media (min-width: 84.375rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-220);');
+    expect(output).toContain('.iowa-bar--narrow {\n  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-120);\n}');
+    expect(core).not.toContain('.iowa-bar--narrow');
+  });
+
+  // A component's CSS compiled on its own carries its tokens, and the logo's, which the
+  // brand bar uses, but not core's.
+  it('compiles brand-bar.scss with its own and the logo tokens', () => {
+    const { css } = sass.compile(join(repository, 'src/scss/components/brand-bar.scss'), { logger: sass.Logger.silent });
+
+    expect(css).toContain('--uiowa-brand-bar-background:');
+    expect(css).toContain('--uiowa-logo-background:');
+    expect(css).not.toContain('--uiowa-color-background-gold:');
+  });
 });
 
 describe('breakpointRem', () => {
@@ -159,7 +212,7 @@ describe('breakpointRem', () => {
 });
 
 it('writes breakpoints to Sass in rem and durations as CSS times', () => {
-  const tokens = readFileSync(join(repository, 'src/scss/abstracts/_tokens-generated.scss'), 'utf8');
+  const tokens = coreTokens();
   const breakpoints = readFileSync(join(repository, 'src/scss/abstracts/_breakpoints-generated.scss'), 'utf8');
 
   expect(breakpoints).toContain('$uiowa-breakpoint-1350: 84.375rem;');
@@ -459,14 +512,13 @@ describe('src/tokens/resolve.js', () => {
 // The component Tokens pages build their rows from the source files; the build writes the
 // CSS. Every name, reference and selector a page shows must be one the CSS declares.
 describe('component token pages', () => {
-  const css = readFileSync(join(repository, 'src/scss/abstracts/_tokens-generated.scss'), 'utf8');
   const componentsDirectory = join(repository, 'src/tokens/components');
-  const files = readdirSync(componentsDirectory).filter((file) => file.endsWith('.json'));
-  const rowsOf = (file) => tokenRows(JSON.parse(readFileSync(join(componentsDirectory, file), 'utf8')));
+  const rowsOf = (component) => tokenRows(JSON.parse(readFileSync(join(componentsDirectory, `${component}.json`), 'utf8')));
   const declaration = (name, ref) => (ref ? `${name}: var(${ref});` : `${name}:`);
 
-  it.each(files)('%s matches the generated CSS', (file) => {
-    const rows = rowsOf(file);
+  it.each(componentTokenFiles)('%s.json matches the generated CSS', (component) => {
+    const css = componentTokens(component);
+    const rows = rowsOf(component);
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
       expect(css).toContain(declaration(row.name, row.ref));
@@ -475,12 +527,12 @@ describe('component token pages', () => {
   });
 
   it('lists brand bar breakpoints narrowest first and names the variant selector', () => {
-    const fontSize = rowsOf('brand-bar.json').find((row) => row.name === '--uiowa-brand-bar-site-name-font-size');
+    const fontSize = rowsOf('brand-bar').find((row) => row.name === '--uiowa-brand-bar-site-name-font-size');
     expect(fontSize.overrides.map((override) => override.px ?? override.label)).toEqual([
       980,
       1350,
       '.iowa-bar--narrow (narrow variant)',
     ]);
-    expect(css).toContain('.iowa-bar--narrow {');
+    expect(componentTokens('brand-bar')).toContain('.iowa-bar--narrow {');
   });
 });

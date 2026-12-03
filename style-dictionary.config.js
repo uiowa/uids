@@ -1,8 +1,16 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
 import { breakpointPixels, referencePath, variantSelector as selectorFor } from './src/tokens/resolve.js';
 
 const REM_IN_PIXELS = 16;
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const SCSS_BUILD_PATH = 'src/scss/abstracts/';
+const COMPONENT_TOKENS_DIRECTORY = join(ROOT, 'src/tokens/components');
+// Each component's tokens go to their own partial here, which the component's SCSS
+// @uses, so the component's CSS carries its tokens and core carries none of them.
+const COMPONENT_PARTIALS_DIRECTORY = 'tokens';
 const FLUID_EXTENSION = 'edu.uiowa.fluid';
 const RESPONSIVE_EXTENSION = 'edu.uiowa.responsive';
 const VARIANT_EXTENSION = 'edu.uiowa.variant';
@@ -87,6 +95,25 @@ export const isFluidFontSize = (token) => token.$type === 'dimension'
   && Boolean(token.$extensions?.[FLUID_EXTENSION]);
 
 export const isBreakpoint = (token) => token.path[0] === 'breakpoint';
+
+/** The component token files, by name: `brand-bar` for `components/brand-bar.json`. */
+export const componentTokenFiles = readdirSync(COMPONENT_TOKENS_DIRECTORY)
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => basename(file, '.json'))
+  .sort();
+
+/** The partial a component's tokens are written to, relative to the SCSS build path. */
+export const componentPartial = (component) => `${COMPONENT_PARTIALS_DIRECTORY}/_${component}.scss`;
+
+// The component a token's source file belongs to, or undefined for core tokens. Matched
+// by file rather than by the token's top-level key, since the file decides the partial.
+const componentOf = (token) => (
+  token.filePath && dirname(resolve(token.filePath)) === COMPONENT_TOKENS_DIRECTORY
+    ? basename(token.filePath, '.json')
+    : undefined
+);
+
+export const isComponentToken = (token) => componentOf(token) !== undefined;
 
 export function breakpointRem(token) {
   const value = token.$value;
@@ -189,7 +216,10 @@ export async function cssResponsive(args) {
   // Read each token file fresh per build; the cache only saves re-reading it per token.
   sourceFiles.clear();
   const { dictionary } = args;
-  const byPath = new Map(dictionary.allTokens.map((token) => [token.path.join('.'), token]));
+  // A filtered file, such as a component partial, still references tokens it does not
+  // write, so look references and breakpoints up among every token.
+  const allTokens = dictionary.unfilteredAllTokens ?? dictionary.allTokens;
+  const byPath = new Map(allTokens.map((token) => [token.path.join('.'), token]));
   const originalValue = (token) => token?.original?.$value ?? token?.$value;
 
   const referenceToVar = (value) => {
@@ -221,6 +251,11 @@ export async function cssResponsive(args) {
     ...args,
     dictionary: {
       ...dictionary,
+      // css/variables resolves references against `tokens` and warns about each one it
+      // only finds among the unfiltered tokens. A component partial deliberately
+      // references core tokens it doesn't write, so give it the full tree; `allTokens`
+      // still limits what is written.
+      tokens: dictionary.unfilteredTokens ?? dictionary.tokens,
       allTokens: dictionary.allTokens.filter((token) => !isBreakpoint(token)).map(withMemberReference),
     },
   });
@@ -254,6 +289,9 @@ export async function cssResponsive(args) {
   return [base.trimEnd(), media, variants].filter(Boolean).join('\n\n').concat('\n');
 }
 
+// A fluid font size must emit its clamp(), not the token it starts from.
+const cssResponsiveOptions = { outputReferences: (token) => !isFluidFontSize(token) };
+
 export default {
   usesDtcg: true,
   source: ['src/tokens/**/*.json'],
@@ -284,26 +322,48 @@ export default {
         transform: breakpointRem,
       },
     },
+    actions: {
+      // Style Dictionary never deletes output, so remove the partial of a component
+      // whose token file is gone.
+      'uids/prune-component-partials': {
+        do: (dictionary, platform) => {
+          const directory = join(ROOT, platform.buildPath, COMPONENT_PARTIALS_DIRECTORY);
+          if (!existsSync(directory)) return;
+          const written = new Set(platform.files.map((file) => file.destination));
+          for (const file of readdirSync(directory)) {
+            if (!written.has(`${COMPONENT_PARTIALS_DIRECTORY}/${file}`)) rmSync(join(directory, file));
+          }
+        },
+        undo: () => {},
+      },
+    },
   },
   platforms: {
     scss: {
       transformGroup: 'css',
       transforms: ['uids/fluid-font-size', 'uids/duration-css'],
       prefix: 'uiowa',
-      buildPath: 'src/scss/abstracts/',
+      buildPath: SCSS_BUILD_PATH,
       files: [
         {
           destination: '_tokens-generated.scss',
           format: 'uids/css-responsive',
-          // A fluid font size must emit its clamp(), not the token it starts from.
-          options: { outputReferences: (token) => !isFluidFontSize(token) },
+          filter: (token) => !isComponentToken(token),
+          options: cssResponsiveOptions,
         },
+        ...componentTokenFiles.map((component) => ({
+          destination: componentPartial(component),
+          format: 'uids/css-responsive',
+          filter: (token) => componentOf(token) === component,
+          options: cssResponsiveOptions,
+        })),
       ],
+      actions: ['uids/prune-component-partials'],
     },
     breakpoints: {
       transforms: ['name/kebab', 'uids/breakpoint-rem'],
       prefix: 'uiowa',
-      buildPath: 'src/scss/abstracts/',
+      buildPath: SCSS_BUILD_PATH,
       files: [
         {
           destination: '_breakpoints-generated.scss',
