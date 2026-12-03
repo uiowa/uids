@@ -34,6 +34,14 @@ writes them to Sass, in rem.
 
 ### Changed
 
+- The vertical **Menu** is restyled for side navigation. Horizontal menus are unchanged.
+
+  | | Old | New |
+  | --- | --- | --- |
+  | Line under each item | 1px `hsla(0, 0%, 79%, .5)` | None |
+  | Current page | Gray bar (`color.neutral.200`) | Bold, on `color.background.gray`, with the same gray bar |
+  | Links nested under the current page | Gray bar | No bar |
+
 - Stat text inherits the nearest background’s text color. Titles on black change from
   gold to white; supporting text changes from gray to white on black and black on white.
   Nested stats follow the nearest background instead of matching an outer black ancestor.
