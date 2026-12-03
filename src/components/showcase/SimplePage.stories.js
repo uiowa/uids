@@ -27,8 +27,10 @@ const darkRules = `
     background: transparent;
     color: var(--uiowa-color-text-inverse);
   }
+  .iowa-bar .site-name a { color: inherit; }
   .logo--tab { background: var(--uiowa-color-brand-gold); }
-  .logo-icon { fill: var(--uiowa-color-brand-black); }
+  .logo-icon,
+  .logo-icon .logo-text { fill: var(--uiowa-color-brand-black); }
   .menu { --menu-link-color: var(--uiowa-color-text); }
   .menu .fas { color: var(--uiowa-color-neutral-300); }
   .menu--container {
