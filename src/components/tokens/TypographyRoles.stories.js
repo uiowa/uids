@@ -7,11 +7,11 @@ import { CodeBlock, codeCss, linesOf } from './codeView';
 
 /**
  * The typography roles, as the token files define them: one scale. Six families (Headline, Eyebrow, Subhead,
- * Subhead 2, Body, Small print) in X-Small, Small, Medium, Large and X-Large, and Label. Body X-Small, Small,
- * Medium, Large and X-Large are the five body sizes, 12.67, 16, 19, 24 and 36px (9.5, 12, 14.25, 18 and 27pt), and each names a hierarchy that
+ * Subhead 2, Body, Small print) in Small, Medium and Large, and Label. Body Small, Medium and Large are the three
+ * body sizes, 16, 19 and 24px (12, 14.25 and 18pt), and each names a hierarchy that
  * every design chooses from: the family sizes of the same name, each a multiple of that
  * body size. Label is one set for every hierarchy. Six pages: Formats (the hierarchy each format takes, Medium
- * first), Hierarchy (one hierarchy at actual size, with its spacing, every size in the five, and each style with its
+ * first), Hierarchy (one hierarchy at actual size, with its spacing, every size in the three, and each style with its
  * classes), Highlight (the box and the band), Landing Page (an event page on one hierarchy, with its headings' roles
  * kept apart from their tags), Make it your day (an event schedule and the Banner, each beside its HTML, on Default
  * or Large) and Before and After (today's styles beside the role each would take). Every
@@ -20,12 +20,12 @@ import { CodeBlock, codeCss, linesOf } from './codeView';
  */
 
 const FAMILIES = ['headline', 'headline-6x', 'headline-8x', 'eyebrow', 'subhead', 'subhead-2', 'body', 'small-print', 'label'];
-const SIZES = ['x-large', 'large', 'medium', 'small', 'x-small'];
-const BODY_SIZES = ['x-small', 'small', 'medium', 'large', 'x-large'];
-const SIZE_NAMES = { 'x-small': 'X-Small', small: 'Small', medium: 'Medium', large: 'Large', 'x-large': 'X-Large' };
+const SIZES = ['large', 'medium', 'small'];
+const BODY_SIZES = ['small', 'medium', 'large'];
+const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 // The formats each hierarchy serves (the brand templates audit, 2026-11-09).
 // The formats on each hierarchy: the web and the designed boards, and the brand site's templates as measured.
-const FORMATS = { 'x-small': 'event programs, program flyers and brochures, mini flyers, table tents and Word documents', small: 'letters, forms, covers and name tags', medium: 'web pages and applications, video, the letter-size flyer and event poster', large: 'the digital ad and the 11 × 17 event poster', 'x-large': 'digital signs, slides, the research poster and the directional poster' };
+const FORMATS = { small: 'dense application screens and data tools; in print, letters, forms, covers and name tags', medium: 'web pages and applications, video, the letter-size flyer and event poster', large: 'the digital ad, digital signs and the 11 × 17 event poster' };
 const CHANNELS = [
   ['font-family', 'fontFamily'],
   ['font-weight', 'fontWeight'],
@@ -215,7 +215,7 @@ const css = `
 // A role takes every hierarchy; Label has its own three sizes.
 const sizesOf = (family) => (family === 'label' ? SIZES.filter((size) => at(`typography.label.${size}`)) : SIZES);
 const SPECS = Object.fromEntries(FAMILIES.flatMap((family) => sizesOf(family).map((size) => [roleIn(family, size), roleSpec(roleIn(family, size))])));
-// The five hierarchies, each named by its body size.
+// The three hierarchies, each named by its body size.
 const HIERARCHIES = BODY_SIZES.map((size) => ({ size, label: SIZE_NAMES[size], px: round(SPECS[`body-${size}`].px), pt: round(SPECS[`body-${size}`].px * 0.75), formats: FORMATS[size] }));
 // A size in px, with points beside it for print.
 const pxPt = (px) => `${round(px)}px · ${round(px * 0.75)}pt`;
@@ -229,7 +229,7 @@ export default {
   },
 };
 
-// The hierarchy pick the pages share: Medium, the web's, first and on by default; the other four formats behind
+// The hierarchy pick the pages share: Medium, the web's, first and on by default; the other two formats behind
 // a toggle, or always shown with `all`. Turning the toggle off puts the page back on Medium.
 const MEDIUM_FIRST = ['medium', ...BODY_SIZES.filter((size) => size !== 'medium')];
 const HierarchyPick = {
@@ -279,10 +279,12 @@ export const Formats = {
         <div class="tr__eyebrow">Typography roles</div>
         <h1 class="tr__title">Formats</h1>
         <p class="tr__lede">
-          <b>One formula, five hierarchies, and the format picks one.</b> Every design uses one hierarchy, and its
+          <b>One formula, three hierarchies, and the format picks one.</b> Every design uses one hierarchy, and its
           format picks which: a web page or a letter-size flyer takes Medium, an 11 × 17 poster takes Large. Every
           role, headline step and gap in the design comes from it.
-          Medium is the default: web pages and applications. The other four are print and display formats.
+          Medium is the default: web pages and applications. Small is for dense application screens and data tools, and
+          Large for ads, banners, digital signs and posters. Print and slides also use X-Small and X-Large, which have
+          no tokens or classes; <code>llms/typography.md</code> lists them.
         </p>
         <p class="tr__lede">
           Within a design the reading size never changes. Emphasis steps the Headline, 4× by default and 6× or 8×
@@ -355,9 +357,9 @@ export const Hierarchy = {
       const gaps = ref(true);
       const code = ref(false);
       const pieceLines = computed(() => linesOf(pieceHtml(hierarchy.value, step.value)));
-      // The table's columns: Medium first, then the other four hierarchies.
+      // The table's columns: Medium first, then the other two hierarchies.
       const cols = MEDIUM_FIRST;
-      // Each role, each headline step and each text gap, in the five hierarchies: the math each one has done.
+      // Each role, each headline step and each text gap, in the three hierarchies: the math each one has done.
       const bodyPx = (size) => SPECS[`body-${size}`].px;
       const multiple = (label, tokens, by) => ({ label, tokens, by, px: Object.fromEntries(BODY_SIZES.map((size) => [size, round(bodyPx(size) * by)])) });
       const rows = [
@@ -401,10 +403,10 @@ export const Hierarchy = {
         <div class="tr__eyebrow">Typography roles</div>
         <h1 class="tr__title">Hierarchy</h1>
         <p class="tr__lede">
-          <b>One scale, five hierarchies.</b> A hierarchy is a set of styles from the scale, each a multiple
+          <b>One scale, three hierarchies.</b> A hierarchy is a set of styles from the scale, each a multiple
           of its body size: 1× for body text, 1.5× for Subhead 2 and the eyebrow, 2× for the subhead, 4× for
-          the headline, and 0.75× for small print. Body X-Small, Small, Medium, Large and X-Large name the
-          five, and every design chooses one by its format, as
+          the headline, and 0.75× for small print. Body Small, Medium and Large name the
+          three, and every design chooses one by its format, as
           <a href="../?path=/story/tokens-typography--formats" target="_top">Formats</a> lists. Picking a body
           size picks every other size; the table has done the math. It is the only way to change the
           size of body text. The headline is the one other setting: 4× by default, and 6× or 8× for a bigger
@@ -466,8 +468,8 @@ export const Hierarchy = {
           A style fixes the typeface, weight, size and leading. Each specimen is set the way its classes set it,
           shown beside it: the hierarchy class sets the body size, and the role class multiplies it by the role's
           multiple (<code>--uiowa-typography-&lt;role&gt;-multiple</code>). The px is what the browser renders; the
-          rest is read from the token files. Six families in five hierarchies, the Headline also at 6× and 8×, and
-          Label in three sizes make forty-three styles from 64 tokens. UIDS's components don't use the roles; of its
+          rest is read from the token files. Six families in three hierarchies, the Headline also at 6× and 8×, and
+          Label in three sizes make twenty-seven styles from 60 tokens. UIDS's components don't use the roles; of its
           other classes, only the intro classes do.
         </p>
         <div ref="root">
@@ -483,7 +485,6 @@ export const Hierarchy = {
         </div>
         <p class="tr__note">
           Special Gothic Condensed is Google's Special Gothic at width 75, weight 600, which Storybook loads.
-          X-Small's small print is 9.5px (7.125pt), too small to read.
         </p>
       </div>
     `,
@@ -709,12 +710,15 @@ export const Highlight = {
 const BANDS = ['idea', 'explore', 'day', 'news', 'visit', 'join'];
 const BAND_NAMES = { idea: 'The idea', explore: 'Explore', day: 'The day', news: 'News & events', visit: 'Your visit', join: 'Join us' };
 const BAND_STEPS = { idea: 6, explore: 4, day: 4, news: null, visit: 4, join: 8 };
-// A section's hierarchy switch: the page's hierarchy, or one up, to see that section on the bigger reading size.
+// A section's hierarchy switch: the page's hierarchy, or Large, to see that section on the bigger reading size.
 const HierPick = {
   props: { modelValue: { type: String, default: null }, page: { type: String, required: true }, name: { type: String, required: true } },
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const options = computed(() => [[null, SIZE_NAMES[props.page]], [props.page === 'large' ? 'x-large' : 'large', props.page === 'large' ? 'X-Large' : 'Large']]);
+    const options = computed(() => {
+      const own = [null, SIZE_NAMES[props.page]];
+      return props.page === 'large' ? [own] : [own, ['large', 'Large']];
+    });
     return { options, pick: (value) => emit('update:modelValue', value) };
   },
   template: `

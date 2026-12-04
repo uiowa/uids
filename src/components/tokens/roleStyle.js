@@ -3,7 +3,7 @@ import semantic from '../../tokens/semantic/typography.json';
 
 // The typography roles as the stories set them, read from the token files. The roles are base + multiples: a role is
 // held once with its multiple of the body size, and a hierarchy group inside it holds only what differs there; Body's
-// multiple is 1, and its five sizes are the hierarchies. The Labels are one set, each a multiple of Body Medium.
+// multiple is 1, and its three sizes are the hierarchies. The Labels are one set, each a multiple of Body Medium.
 const TREE = { typography: { ...primitives.typography, ...semantic.typography } };
 const at = (path) => path.split('.').reduce((node, key) => node?.[key], TREE);
 const deref = (value) => (typeof value === 'string' && value.startsWith('{') ? deref(at(value.slice(1, -1)).$value) : value);
@@ -12,14 +12,14 @@ const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase
 
 /** A token's value, with references followed: 'typography.subhead-2.fontWeightEmphasis' is 500. */
 export const tokenValue = (path) => deref(at(path).$value);
-/** The hierarchies, X-Small to X-Large: the keys under typography.body that hold a body size. */
+/** The hierarchies, Small to Large: the keys under typography.body that hold a body size. */
 export const HIERARCHIES = Object.keys(at('typography.body')).filter((key) => at(`typography.body.${key}.fontSize`));
 /** The sizes a family comes in: a role, every hierarchy; Label, its own three. */
 export const sizesOf = (family) => (family === 'label'
   ? ['large', 'medium', 'small'].filter((size) => at(`typography.label.${size}`))
   : HIERARCHIES);
-/** A style key such as 'subhead-2-x-small' as [family, size]; a family and a size can each carry a hyphen. */
-export const splitKey = (key) => key.match(/^(.+?)-(x-small|small|medium|large|x-large)$/)?.slice(1) ?? [];
+/** A style key such as 'subhead-2-small' as [family, size]; a family can carry a hyphen. */
+export const splitKey = (key) => key.match(/^(.+?)-(small|medium|large)$/)?.slice(1) ?? [];
 
 /** A style's face, weight, leading, multiple, size in px, and the classes that set it. */
 export function roleSpec(family, size) {

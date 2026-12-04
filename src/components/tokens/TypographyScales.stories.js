@@ -183,7 +183,7 @@ const SYSTEMS = [
   {
     key: 'carbon', name: 'Carbon', context: 'the expressive set, for web pages', body: 16, face: 'IBM Plex Sans', stack: "'IBM Plex Sans', system-ui, sans-serif",
     note: 'Two type sets: Expressive on a 16px body for editorial and web pages, its headings and display sizes fluid (shown at their base), and Productive on a 14px body with fixed headings for product pages. One set per task or region.',
-    why: 'The closest in idea, a set picked by context. But Carbon draws its two sets separately, each with its own labels, and an element still picks its style by name; UIDS works out its five sets from one formula and switches a design with one class.',
+    why: 'The closest in idea, a set picked by context. But Carbon draws its two sets separately, each with its own labels, and an element still picks its style by name; UIDS works out its three sets from one formula and switches a design with one class.',
     styles: {
       display: [['fluid-display-04', 92, 102, 300], ['fluid-display-03', 60, 70, 300], ['fluid-display-01', 54, 64, 300]],
       title: [['fluid-heading-06', 42, 50, 600], ['fluid-heading-05', 42, 50, 300]],
@@ -325,8 +325,8 @@ const RESEARCH = [
       { label: "Type sets", url: 'https://carbondesignsystem.com/elements/typography/type-sets/' },
     ],
     what: 'Two type sets: Expressive, on a 16px body with fluid headings, for editorial and web pages, and Productive, on a 14px body with fixed headings, for product pages. One set per task or region.',
-    like: ['The closest in idea: a whole set picked by context. UIDS has five, picked by format: Medium for web pages and applications, Large for ads, banners and posters, and X-Small, Small and X-Large for programs, letters and displays.'],
-    unlike: ['Carbon draws each set separately, with its own labels, and an element picks its style by name. UIDS works out all five sets from one formula, keeps one set of Labels, and switches a design with one class.'],
+    like: ['The closest in idea: a whole set picked by context. UIDS has three, picked by format: Medium for web pages and applications, Large for ads, banners, digital signs and posters, and Small for dense application screens and data tools.'],
+    unlike: ['Carbon draws each set separately, with its own labels, and an element picks its style by name. UIDS works out all three sets from one formula, keeps one set of Labels, and switches a design with one class.'],
   },
   {
     key: 'every-layout',
@@ -463,7 +463,7 @@ const HOMEPAGE_ROWS = HOMEPAGES.map(([site, url, body, hero, section, note]) => 
 // A UIDS family's styles: a role in each hierarchy, its size the hierarchy's body size times the role's multiple
 // (Headline Medium is 4× Body Medium); a body size is the 1× of its hierarchy, and the Labels are one set, each a
 // multiple of Body Medium.
-const SIZE_NAMES = { 'x-large': 'X-Large', large: 'Large', medium: 'Medium', small: 'Small', 'x-small': 'X-Small' };
+const SIZE_NAMES = { large: 'Large', medium: 'Medium', small: 'Small' };
 const uidsStyles = (family) => Object.keys(SIZE_NAMES).filter((size) => sizesOf(family).includes(size));
 const uidsFamily = (family) => uidsStyles(family).map((size) => {
   const { px, leading, weight, by } = roleSpec(family, size);
@@ -596,7 +596,7 @@ export const ScalesCompared = {
         <h2 class="m3c__h2">What UIDS is</h2>
         <p class="m3c__lede">
           <b>One formula, picked by format.</b> A design's format picks its hierarchy, and the hierarchy sets its body size:
-          X-Small 12.67px, Small 16px, Medium 19px, Large 24px or X-Large 36px. Medium, for web pages and applications, is
+          Small 16px, Medium 19px or Large 24px. Medium, for web pages and applications, is
           the default. Every role is a fixed multiple of that body size, in every hierarchy.
         </p>
         <ul class="m3c__list">
@@ -606,7 +606,7 @@ export const ScalesCompared = {
           <li>Three faces, each with a job: Special Gothic Condensed for the Headline and Eyebrow, Zilla Slab for the Subhead, and Roboto for the rest.</li>
           <li>One class on a design or a section switches its hierarchy, such as <code>type-scale--large</code>. The nearest class wins, and a design uses one hierarchy's roles.</li>
           <li>Where an author picks only a heading level, as in rich text, <code>type-rich-text</code> sets the document outline in that hierarchy: the h1 the Headline, the h2 the Subhead, h3 to h6 Subhead 2 at its emphasis weight, and text in Body.</li>
-          <li>The hierarchies are named for formats, from a program to a slide, so one set of tokens serves print and screens.</li>
+          <li>The hierarchies are named for formats, from a dense application screen to a poster, so one set of tokens serves screens and print.</li>
         </ul>
 
         <h2 class="m3c__h2">The research</h2>
@@ -647,24 +647,24 @@ export const ScalesCompared = {
           where the others pick a different style per element.
         </p>
         <p class="m3c__lede">
-          <b>Working with the other hierarchies.</b> Pick by format, as the Formats page lists: X-Small and Small for
-          print documents, Large and X-Large for posters, digital signs and slides; screens stay on Medium. In code a
+          <b>Working with the other hierarchies.</b> Pick by format, as the Formats page lists: Small for dense application screens and
+          print documents, Large for ads, posters and digital signs; most screens stay on Medium. In code a
           design takes its hierarchy with one class, such as <code>.type-scale--small</code>, on the design or on a
           section of it; the nearest class wins. The comparison opens
-          on Medium; the toggle adds the other four. The ratio beside each style is of that system's body size, each
+          on Medium; the toggle adds the other two. The ratio beside each style is of that system's body size, each
           UIDS multiple names the body size it is measured from, and the badge names the hierarchy the style belongs to.
         </p>
         <div class="m3c__toggles">
           <fieldset class="m3c__pick"><legend>Compare with</legend>
             <label v-for="s in systems" :key="s.key" :class="{ on: picked === s.key }"><input v-model="picked" type="radio" name="m3c-system" :value="s.key"> {{ s.name }}</label>
           </fieldset>
-          <label class="m3c__toggle"><input v-model="others" type="checkbox"> Show the other formats: X-Small, Small, Large and X-Large</label>
+          <label class="m3c__toggle"><input v-model="others" type="checkbox"> Show the other formats: Small and Large</label>
         </div>
         <p class="m3c__lede m3c__lede--system"><b>Why not {{ system.name }}.</b> {{ system.why }}</p>
         <p class="m3c__note m3c__note--system">{{ system.note }}</p>
         <div class="m3c__grid">
           <div class="m3c__head"><h2>{{ system.name }}</h2><p>{{ system.context }} · {{ system.face }} · body {{ system.body }}px · {{ theirCount }} styles</p></div>
-          <div class="m3c__head"><h2>UIDS</h2><p>{{ others ? 'Five hierarchies' : 'The Medium hierarchy' }} · {{ shownCount }} of {{ uidsCount }} styles</p></div>
+          <div class="m3c__head"><h2>UIDS</h2><p>{{ others ? 'Three hierarchies' : 'The Medium hierarchy' }} · {{ shownCount }} of {{ uidsCount }} styles</p></div>
           <template v-for="row in rows" :key="row.job">
             <section class="m3c__cell" :data-side="system.name">
               <h3 class="m3c__family">{{ row.label }}</h3>

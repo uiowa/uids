@@ -43,9 +43,10 @@ Adds responsive scaling to a typography token. The generator resolves the token'
 
 ## Typography roles
 
-The roles are base + multiples. Body X-Small, Small, Medium, Large and X-Large
-(`typography.body.x-small`, `.small`, `.medium`, `.large`, `.x-large`) are the five body sizes, and each names a
-hierarchy. The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
+The roles are base + multiples. Body Small, Medium and Large
+(`typography.body.small`, `.medium`, `.large`) are the three body sizes, and each names a
+hierarchy; X-Small and X-Large, for print and slides only, have no tokens, and `llms/typography.md` lists them.
+The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
 spacing, and a `multiple`, so a role's size in a hierarchy is that hierarchy's body size times the multiple. A
 hierarchy group inside a role holds only what differs in that hierarchy. The gaps are the body size times
 `typography.scale.compact`, `.related` and `.break`. Use one hierarchy's styles together. Each body size's description lists

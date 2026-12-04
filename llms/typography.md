@@ -4,10 +4,10 @@ The type styles of UIDS, the University of Iowa Design System, with every size w
 
 ## How to use it
 
-1. Find the design's format under Formats. Its row names the design's hierarchy: X-Small, Small, Medium, Large or X-Large.
+1. Find the design's format under Formats. Its row names the design's hierarchy: Small, Medium or Large, or, for print and slides only, X-Small or X-Large.
 2. Use that hierarchy's styles together, from its section below. Don't mix styles from two hierarchies in one design.
 3. The Label styles are one set for every hierarchy.
-4. In CSS, use UIDS's classes rather than the numbers: the hierarchy's class on the design, and each style's class, from the Class column, on its text. Medium is the default, so its designs need no hierarchy class. An X-Small design, for example, is `class="type-scale--x-small"` and its headline `class="type-headline"`. Subhead 2's emphasis weight is the class `type-subhead-2--emphasis`, on the element or on a span for part of a line; a `strong` or `b` inside Subhead 2 takes it too. UIDS's stylesheets uids.css and uids-core.css have the classes.
+4. In CSS, use UIDS's classes rather than the numbers: the hierarchy's class on the design, and each style's class, from the Class column, on its text. Medium is the default, so its designs need no hierarchy class. A Large design, for example, is `class="type-scale--large"` and its headline `class="type-headline"`. X-Small and X-Large have no classes: they're for print and slides, set from the numbers under Print and slides. Subhead 2's emphasis weight is the class `type-subhead-2--emphasis`, on the element or on a span for part of a line; a `strong` or `b` inside Subhead 2 takes it too. UIDS's stylesheets uids.css and uids-core.css have the classes.
 5. In rich text, where an author picks only a heading level, put the content inside `class="type-rich-text"`. Its h1 to h6 then take the styles under Rich text, below, and its paragraphs and lists take Body, with no classes.
 
 Sizes are in px, at a 16px root, and in pt (1pt = 4/3px). A line height is a multiple of the font size; the px and pt after it are the same height.
@@ -22,11 +22,11 @@ Special Gothic Condensed is Google's Special Gothic at width 75, weight 600.
 
 | Hierarchy | Body size | Formats |
 | --- | --- | --- |
-| X-Small | 12.67px (9.5pt) | Programs, program flyers, mini flyers, brochures and Word documents |
-| Small | 16px (12pt) | Letters, forms and covers |
+| X-Small (print) | 12.67px (9.5pt) | Programs, program flyers, mini flyers, brochures and Word documents |
+| Small | 16px (12pt) | Dense application screens and data tools, never pages people read; in print, letters, forms and covers |
 | Medium | 19px (14.25pt) | Web pages and applications, video, the letter-size flyer and poster |
-| Large | 24px (18pt) | The digital ad, web banner and 11 × 17 poster |
-| X-Large | 36px (27pt) | Displays and slides read at a distance |
+| Large | 24px (18pt) | The digital ad, web banner, digital signs and 11 × 17 poster |
+| X-Large (print and slides) | 36px (27pt) | Slides, the research poster and the directional poster, read at a distance |
 
 ## What each style is for
 
@@ -42,27 +42,9 @@ Special Gothic Condensed is Google's Special Gothic at width 75, weight 600.
 - Related space: Between closely related elements, such as a heading and its text.
 - Break space: Below display type, and between distinct sections or content groups.
 
-## X-Small hierarchy
-
-For programs, program flyers, mini flyers, brochures and Word documents. Body size 12.67px (9.5pt). Hierarchy class `type-scale--x-small`.
-
-| Style | Class | Font | Weight | Size | Line height | Letter spacing |
-| --- | --- | --- | --- | --- | --- | --- |
-| Eyebrow | `type-eyebrow` | Special Gothic Condensed | 600 | 19px (14.25pt) | 1.2 (22.8px, 17.1pt) | 0 |
-| Headline | `type-headline` | Special Gothic Condensed | 600 | 50.67px (38pt) | 1 (50.67px, 38pt) | 0 |
-| Headline 6× | `type-headline-6x` | Special Gothic Condensed | 600 | 76px (57pt) | 0.9 (68.4px, 51.3pt) | 0 |
-| Headline 8× | `type-headline-8x` | Special Gothic Condensed | 600 | 101.33px (76pt) | 0.9 (91.2px, 68.4pt) | 0 |
-| Subhead | `type-subhead` | Zilla Slab | 600 | 25.33px (19pt) | 1.25 (31.67px, 23.75pt) | 0 |
-| Subhead 2 | `type-subhead-2`, emphasis `type-subhead-2--emphasis` | Roboto | 400, emphasis 500 | 19px (14.25pt) | 1.3 (24.7px, 18.53pt) | 0 |
-| Intro | `element--intro` | Roboto | 400 | 25.33px (19pt) | 1.3 (32.93px, 24.7pt) | 0 |
-| Body | `type-body` | Roboto | 400 | 12.67px (9.5pt) | 1.5 (19px, 14.25pt) | 0 |
-| Small print | `type-small-print` | Roboto | 400 | 9.5px (7.13pt) | 1.5 (14.25px, 10.69pt) | 0 |
-
-Space between text: compact 12.67px (9.5pt); related 19px (14.25pt); break 25.33px (19pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
-
 ## Small hierarchy
 
-For letters, forms and covers. Body size 16px (12pt). Hierarchy class `type-scale--small`.
+For dense application screens and data tools, never pages people read, and for letters, forms and covers in print. Body size 16px (12pt). Hierarchy class `type-scale--small`.
 
 | Style | Class | Font | Weight | Size | Line height | Letter spacing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -98,7 +80,7 @@ Space between text: compact 19px (14.25pt); related 28.5px (21.38pt); break 38px
 
 ## Large hierarchy
 
-For the digital ad, web banner and 11 × 17 poster. Body size 24px (18pt). Hierarchy class `type-scale--large`.
+For the digital ad, web banner, digital signs and 11 × 17 poster. Body size 24px (18pt). Hierarchy class `type-scale--large`.
 
 | Style | Class | Font | Weight | Size | Line height | Letter spacing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -114,23 +96,45 @@ For the digital ad, web banner and 11 × 17 poster. Body size 24px (18pt). Hiera
 
 Space between text: compact 24px (18pt); related 36px (27pt); break 48px (36pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
 
-## X-Large hierarchy
+## Print and slides: X-Small and X-Large
 
-For displays and slides read at a distance. Body size 36px (27pt). Hierarchy class `type-scale--x-large`.
+X-Small and X-Large are for print and slides only. They have no tokens and no classes: set them from these numbers in InDesign, Word, PowerPoint or Canva. Sizes are in pt, with px after them. Each style is the same multiple of the body size as in the other hierarchies, with two line heights of their own: X-Small's Subhead is 1.25, and X-Large's Subhead 2 is 1.2. Figma's Type scale variables keep both as modes.
 
-| Style | Class | Font | Weight | Size | Line height | Letter spacing |
-| --- | --- | --- | --- | --- | --- | --- |
-| Eyebrow | `type-eyebrow` | Special Gothic Condensed | 600 | 54px (40.5pt) | 1.2 (64.8px, 48.6pt) | 0 |
-| Headline | `type-headline` | Special Gothic Condensed | 600 | 144px (108pt) | 1 (144px, 108pt) | 0 |
-| Headline 6× | `type-headline-6x` | Special Gothic Condensed | 600 | 216px (162pt) | 0.9 (194.4px, 145.8pt) | 0 |
-| Headline 8× | `type-headline-8x` | Special Gothic Condensed | 600 | 288px (216pt) | 0.9 (259.2px, 194.4pt) | 0 |
-| Subhead | `type-subhead` | Zilla Slab | 600 | 72px (54pt) | 1.1 (79.2px, 59.4pt) | 0 |
-| Subhead 2 | `type-subhead-2`, emphasis `type-subhead-2--emphasis` | Roboto | 400, emphasis 500 | 54px (40.5pt) | 1.2 (64.8px, 48.6pt) | 0 |
-| Intro | `element--intro` | Roboto | 400 | 72px (54pt) | 1.2 (86.4px, 64.8pt) | 0 |
-| Body | `type-body` | Roboto | 400 | 36px (27pt) | 1.5 (54px, 40.5pt) | 0 |
-| Small print | `type-small-print` | Roboto | 400 | 27px (20.25pt) | 1.5 (40.5px, 30.38pt) | 0 |
+### X-Small
 
-Space between text: compact 36px (27pt); related 54px (40.5pt); break 72px (54pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+For programs, program flyers, mini flyers, brochures and Word documents. Body size 9.5pt (12.67px).
+
+| Style | Font | Weight | Size | Line height | Letter spacing |
+| --- | --- | --- | --- | --- | --- |
+| Eyebrow | Special Gothic Condensed | 600 | 14.25pt (19px) | 1.2 (17.1pt, 22.8px) | 0 |
+| Headline | Special Gothic Condensed | 600 | 38pt (50.67px) | 1 (38pt, 50.67px) | 0 |
+| Headline 6× | Special Gothic Condensed | 600 | 57pt (76px) | 0.9 (51.3pt, 68.4px) | 0 |
+| Headline 8× | Special Gothic Condensed | 600 | 76pt (101.33px) | 0.9 (68.4pt, 91.2px) | 0 |
+| Subhead | Zilla Slab | 600 | 19pt (25.33px) | 1.25 (23.75pt, 31.67px) | 0 |
+| Subhead 2 | Roboto | 400, emphasis 500 | 14.25pt (19px) | 1.3 (18.53pt, 24.7px) | 0 |
+| Intro | Roboto | 400 | 19pt (25.33px) | 1.3 (24.7pt, 32.93px) | 0 |
+| Body | Roboto | 400 | 9.5pt (12.67px) | 1.5 (14.25pt, 19px) | 0 |
+| Small print | Roboto | 400 | 7.13pt (9.5px) | 1.5 (10.69pt, 14.25px) | 0 |
+
+Space between text: compact 9.5pt (12.67px); related 14.25pt (19px); break 19pt (25.33px).
+
+### X-Large
+
+For slides, the research poster and the directional poster, read at a distance. Body size 27pt (36px).
+
+| Style | Font | Weight | Size | Line height | Letter spacing |
+| --- | --- | --- | --- | --- | --- |
+| Eyebrow | Special Gothic Condensed | 600 | 40.5pt (54px) | 1.2 (48.6pt, 64.8px) | 0 |
+| Headline | Special Gothic Condensed | 600 | 108pt (144px) | 1 (108pt, 144px) | 0 |
+| Headline 6× | Special Gothic Condensed | 600 | 162pt (216px) | 0.9 (145.8pt, 194.4px) | 0 |
+| Headline 8× | Special Gothic Condensed | 600 | 216pt (288px) | 0.9 (194.4pt, 259.2px) | 0 |
+| Subhead | Zilla Slab | 600 | 54pt (72px) | 1.1 (59.4pt, 79.2px) | 0 |
+| Subhead 2 | Roboto | 400, emphasis 500 | 40.5pt (54px) | 1.2 (48.6pt, 64.8px) | 0 |
+| Intro | Roboto | 400 | 54pt (72px) | 1.2 (64.8pt, 86.4px) | 0 |
+| Body | Roboto | 400 | 27pt (36px) | 1.5 (40.5pt, 54px) | 0 |
+| Small print | Roboto | 400 | 20.25pt (27px) | 1.5 (30.38pt, 40.5px) | 0 |
+
+Space between text: compact 27pt (36px); related 40.5pt (54px); break 54pt (72px).
 
 ## Label
 
@@ -171,10 +175,10 @@ UIDS's stylesheets have no highlight class: set the highlight in your own CSS fr
 
 | Hierarchy | Headline | Box padding | More leading | Subhead | Band above | Band below | Band bleed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| X-Small | 50.67px (38pt) | 5.07px (3.8pt) | 2.53px (1.9pt) | 25.33px (19pt) | 8.11px (6.08pt) | 4.05px (3.04pt) | 2.03px (1.52pt) |
+| X-Small (print) | 50.67px (38pt) | 5.07px (3.8pt) | 2.53px (1.9pt) | 25.33px (19pt) | 8.11px (6.08pt) | 4.05px (3.04pt) | 2.03px (1.52pt) |
 | Small | 64px (48pt) | 6.4px (4.8pt) | 3.2px (2.4pt) | 32px (24pt) | 10.24px (7.68pt) | 5.12px (3.84pt) | 2.56px (1.92pt) |
 | Medium | 76px (57pt) | 7.6px (5.7pt) | 3.8px (2.85pt) | 38px (28.5pt) | 12.16px (9.12pt) | 6.08px (4.56pt) | 3.04px (2.28pt) |
 | Large | 96px (72pt) | 9.6px (7.2pt) | 4.8px (3.6pt) | 48px (36pt) | 15.36px (11.52pt) | 7.68px (5.76pt) | 3.84px (2.88pt) |
-| X-Large | 144px (108pt) | 14.4px (10.8pt) | 7.2px (5.4pt) | 72px (54pt) | 23.04px (17.28pt) | 11.52px (8.64pt) | 5.76px (4.32pt) |
+| X-Large (print and slides) | 144px (108pt) | 14.4px (10.8pt) | 7.2px (5.4pt) | 72px (54pt) | 23.04px (17.28pt) | 11.52px (8.64pt) | 5.76px (4.32pt) |
 
 With the 6× or 8× headline, the box padding and the added leading are the same multiples of that headline's size.

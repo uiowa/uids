@@ -50,10 +50,9 @@ const DIFF_NOTES = {
         The Antonio line changes only by the comma JSON needs before a new entry.</p>`,
     },
     {
-      at: '@@ -18,29',
-      note: `<p><strong>Seven new font sizes.</strong> Four are the body sizes next doesn't have: <code>79</code> X-Small
-        (${px(bodyPx('x-small'))}, ${pt(bodyPx('x-small'))}), <code>119</code> Medium (${px(bodyPx('medium'))}),
-        <code>150</code> Large (${px(bodyPx('large'))}) and <code>225</code> X-Large (${px(bodyPx('x-large'))}). Small's
+      at: '@@ -18,13',
+      note: `<p><strong>Five new font sizes.</strong> Two are the body sizes next doesn't have: <code>119</code> Medium
+        (${px(bodyPx('medium'))}) and <code>150</code> Large (${px(bodyPx('large'))}). Small's
         ${px(bodyPx('small'))} is the existing <code>100</code>.</p>
         <p>Three are the Labels' sizes: <code>104</code>, <code>89</code> and <code>74</code> (${px(labelPx('large'))},
         ${px(labelPx('medium'))} and ${px(labelPx('small'))}), 0.875, 0.75 and 0.625 of Body Medium, written out so a
@@ -62,7 +61,7 @@ const DIFF_NOTES = {
     {
       at: '"line-height": {',
       note: `<p><strong>Five new line heights, the ones the roles use:</strong> 0.9 for Headline 6× and 8×, 1 for the
-        Headline, 1.1 for the Subhead, 1.2 for the Eyebrow and for Subhead 2 in Large and X-Large, and 1.5 for Body and
+        Headline, 1.1 for the Subhead, 1.2 for the Eyebrow and for Subhead 2 in Large, and 1.5 for Body and
         Small print. The others they use, 1.25, 1.3 and 1.4, were already here.</p>`,
     },
   ],
@@ -139,13 +138,13 @@ const DIFF_NOTES = {
       at: '+    "subhead": {',
       note: `<p><strong>New role: Subhead</strong>, the lead-in and section heads: 2 × the body size,
         ${px(rolePx('subhead', 'medium'))} in Medium, Zilla Slab, line height 1.1.</p>
-        <p>Its <code>x-small</code> and <code>small</code> groups hold the one value that differs there, a line height
+        <p>Its <code>small</code> group holds the one value that differs there, a line height
         of 1.25. A hierarchy group holds only what differs.</p>`,
     },
     {
       at: '+    "subhead-2": {',
       note: `<p><strong>New role: Subhead 2</strong>, details and short headings: 1.5 × the body size,
-        ${px(rolePx('subhead-2', 'medium'))} in Medium, Roboto, line height 1.3, and 1.2 in Large and X-Large.</p>
+        ${px(rolePx('subhead-2', 'medium'))} in Medium, Roboto, line height 1.3, and 1.2 in Large.</p>
         <p><code>fontWeightEmphasis</code>, Medium 500, is a sixth property, for the line that leads a details group.
         The five-value composite type has no place for it.</p>`,
     },
@@ -161,7 +160,7 @@ const DIFF_NOTES = {
   'src/tokens/README.md': [
     {
       at: '+## Typography roles',
-      note: `<p><strong>A new section on the roles:</strong> the five body sizes that name the hierarchies, each role
+      note: `<p><strong>A new section on the roles:</strong> the three body sizes that name the hierarchies, each role
         written once with its multiple, hierarchy groups only for what differs, the gaps as multipliers, and the Labels
         as plain sizes.</p>`,
     },
@@ -222,9 +221,9 @@ const DIFF_NOTES = {
         is generated, so a search for a class finds its rule.</p>`,
     },
     {
-      at: '+.type-scale--x-small {',
-      note: `<p><strong>One class per hierarchy</strong>, <code>.type-scale--x-small</code> to
-        <code>.type-scale--x-large</code>. Each sets <code>--uiowa-type-base</code> to its body size, the three gaps from
+      at: '+.type-scale--small {',
+      note: `<p><strong>One class per hierarchy</strong>, <code>.type-scale--small</code> to
+        <code>.type-scale--large</code>. Each sets <code>--uiowa-type-base</code> to its body size, the three gaps from
         it, and the two line heights that switch: the hierarchy's own where the token file has one, else the
         role's.</p>
         <p>Medium's selector also gets <code>:where(:root)</code>, so a page with no hierarchy class gets Medium.

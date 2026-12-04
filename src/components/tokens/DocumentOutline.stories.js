@@ -5,8 +5,8 @@ import { roleSpec, tokenValue } from './roleStyle';
 
 // The document outline, h1 to h6, with each level's role, read from the token files, and
 // the outline set in type-rich-text, where the headings need no classes. The Intro switch adds the intro under the h1.
-const ROLE = /^(.+?)-(x-small|small|medium|large|x-large)$/;
-const SIZE_NAMES = { 'x-small': 'X-Small', small: 'Small', medium: 'Medium', large: 'Large', 'x-large': 'X-Large' };
+const ROLE = /^(.+?)-(small|medium|large)$/;
+const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 const round = (n) => Math.round(n * 100) / 100;
 const familyName = (family) => family.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ');
 

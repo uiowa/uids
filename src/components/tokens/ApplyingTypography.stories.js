@@ -6,7 +6,7 @@ import { HIERARCHIES, roleSpec } from './roleStyle';
 // The page itself is set in type-rich-text. Sizes come from the token files, and each role's "Use for" is its
 // token description.
 const T = semantic.typography;
-const SIZE_NAMES = { 'x-small': 'X-Small', small: 'Small', medium: 'Medium', large: 'Large', 'x-large': 'X-Large' };
+const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 const round = (n) => Math.round(n * 100) / 100;
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
 const afterColon = (text) => capitalize(text.split(': ')[1]);

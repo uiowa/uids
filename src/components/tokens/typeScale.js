@@ -5,9 +5,10 @@ import semantic from './typography-named.json';
 // Two prototypes of a hierarchy switch over the typography roles. Both are generated from the token file and both give
 // the same classes, .type-scale--<hierarchy> on a container and .type-<role> on the text, so the markup is the same:
 // - Named sizes keeps a token for every role in every hierarchy; the class points each role at its hierarchy's tokens.
-// - Base + multiples keeps the five body sizes and each role once; the class sets the body size, and CSS multiplies.
+// - Base + multiples keeps the body sizes and each role once; the class sets the body size, and CSS multiplies.
 // The --uiowa-type-* names are placeholders.
-export const SCALES = ['x-small', 'small', 'medium', 'large', 'x-large'];
+// The hierarchies the tokens have now; the frozen file also holds X-Small and X-Large.
+export const SCALES = ['small', 'medium', 'large'];
 // The headline's steps are roles of their own, so a headline takes its step from its own class.
 export const SCALED_ROLES = ['eyebrow', 'headline', 'headline-6x', 'headline-8x', 'subhead', 'subhead-2', 'body', 'small-print'];
 const PROPERTIES = ['font-family', 'font-weight', 'font-size', 'line-height', 'letter-spacing'];
@@ -44,7 +45,7 @@ export function namedScaleRule(scale) {
 /** A role's class: its five properties, read from what the hierarchy class points at. */
 export const namedRoleRule = (role) => [`.type-${role}`, PROPERTIES.map((property) => [property, `var(--uiowa-type-${role}-${property})`])];
 
-// A reference such as {typography.body.x-small.fontSize} as the custom property the build writes for it.
+// A reference such as {typography.body.small.fontSize} as the custom property the build writes for it.
 const refVar = (value) => (typeof value === 'string' && value.startsWith('{') ? `var(--uiowa-${value.slice(1, -1).split('.').map(kebab).join('-')})` : String(value));
 /** The named tokens as the build printed them before the switch: every role property in every hierarchy, and the gaps. */
 function namedTokenRule() {
@@ -87,7 +88,7 @@ const plain = ({ $type, $value, $description }) => ({ $type, $value, ...($descri
 
 /**
  * Each role once: Medium's values, its multiple of the body size, and under a hierarchy only what differs from
- * Medium. Body has no multiple; its five sizes are the bases.
+ * Medium. Body has no multiple; its sizes are the bases.
  */
 export const BASE_MULTIPLES = Object.fromEntries(SCALED_ROLES.map((role) => {
   const group = TOKENS[role];
