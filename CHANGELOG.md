@@ -93,6 +93,9 @@ system built from UIDS should be able to catch up using this file alone.
   height was the body's 1.15.
 - The Storybook Tokens page lists the semantic breakpoints `breakpoint.xxsm` to
   `breakpoint.standard` in place of `layout.breakpoint.standard`.
+  - Node 26 is the minimum supported version.
+- The `vue` dependency requires 3.5.42 or later, which fixes an XSS in server-side
+  rendering.
 
 ### Removed
 
