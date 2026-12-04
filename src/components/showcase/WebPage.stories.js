@@ -76,7 +76,7 @@ const Template = {
     },
     template: `
       <main>
-        <brand-bar :narrow="false" :healthcare="false" site_name="College of Liberal Arts and Sciences"></brand-bar>
+        <brand-bar :healthcare="false" site_name="College of Liberal Arts and Sciences"></brand-bar>
 
         <nav class="menu--container">
           <div class="layout-container">

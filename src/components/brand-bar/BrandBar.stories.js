@@ -36,9 +36,13 @@ export default {
         labels: { UserMenuExample: 'User menu' },
       },
     },
-    narrow: {
-      control: { type: 'boolean' },
-      name: 'Narrow',
+    size: {
+      options: ['small', 'medium', 'large'],
+      control: {
+        type: 'select',
+        labels: { small: 'Small', medium: 'Medium', large: 'Large' },
+      },
+      name: 'Size',
     },
     healthcare: {
       control: { type: 'boolean' },
@@ -73,7 +77,7 @@ const Template = (args) => ({
   template: `
     <uids-iowa-bar
       :healthcare="args.healthcare"
-      :narrow="args.narrow"
+      :size="args.size"
       :site_name="args.site_name"
       :site_url="args.site_url"
       :site_name_element="args.site_name_element"
@@ -88,20 +92,27 @@ Default.args = {
   site_name: '',
   site_url: '#',
   site_name_element: 'h1',
-  narrow: false,
+  size: 'large',
   healthcare: false,
 };
 
-export const WithSiteTitle = Template.bind({});
-WithSiteTitle.args = {
+export const Small = Template.bind({});
+Small.args = {
   ...Default.args,
   site_name: 'Brand',
+  size: 'small',
 };
 
-export const Narrow = Template.bind({});
-Narrow.args = {
-  ...WithSiteTitle.args,
-  narrow: true,
+export const Medium = Template.bind({});
+Medium.args = {
+  ...Small.args,
+  size: 'medium',
+};
+
+export const Large = Template.bind({});
+Large.args = {
+  ...Small.args,
+  size: 'large',
 };
 
 // The second row is story-only markup, styled in BrandBar.stories.scss,
@@ -114,7 +125,7 @@ const ContentTemplate = (args) => ({
   template: `
     <uids-iowa-bar
       :healthcare="args.healthcare"
-      :narrow="args.narrow"
+      :size="args.size"
       :site_name="args.site_name"
       :site_url="args.site_url"
       :site_name_element="args.site_name_element"
@@ -131,12 +142,12 @@ const ContentTemplate = (args) => ({
 
 export const WithParentSiteTitle = ContentTemplate.bind({});
 WithParentSiteTitle.args = {
-  ...Narrow.args,
+  ...Small.args,
 };
 
 export const ContentExamples = Template.bind({});
 ContentExamples.args = {
-  ...WithSiteTitle.args,
+  ...Large.args,
   default: 'UserMenuExample',
-  narrow: true,
+  size: 'small',
 };

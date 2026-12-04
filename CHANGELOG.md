@@ -22,6 +22,10 @@ system built from UIDS should be able to catch up using this file alone.
   the logo tab's black (`--uiowa-logo-background`); at md and up it is
   `display: contents` and has no effect on layout. Markup copied from the brand bar
   needs this wrapper, or the black stops at the edge of the logo tab below md.
+- Brand bar `size` prop, replacing `narrow`. It accepts `large` (default, no class),
+  `medium` (`.iowa-bar--medium`), or `small` (`.iowa-bar--small`). Small is the former
+  narrow bar. Medium uses the same compact bar as small, with a site name of 1.45rem
+  (`typography.font-size.145`) at every width; small's is 1.2rem.
 
 #### Design tokens
 
@@ -61,7 +65,7 @@ system built from UIDS should be able to catch up using this file alone.
 - The brand bar no longer sets padding on the logo tab, except `padding-top: 7px` at the
   page container on the default bar (was `27px 20px 20px`), which keeps the logo 27px
   from the top of the hanging tab. Removed: `padding-top: 27px` at md on the Health Care
-  bar and `padding: 15px` at md on the narrow bar.
+  bar and `padding: 15px` at md on the narrow (now small) bar.
 - The logo links only when given the new `url` prop; without it, the logo renders no
   `<a>`. The brand bar and footer pass `https://uiowa.edu`, or `https://uihealthcare.org`
   with `healthcare`, so they still link. The logo dims to 0.7 opacity on hover and focus
@@ -75,9 +79,11 @@ system built from UIDS should be able to catch up using this file alone.
 - The brand bar site name (`.site-name`) takes its sizes from the font-size scale
   (`brand-bar.site-name.font-size`): 1.65rem below md (was 1.8rem), 1.95rem at md (was
   2rem), and 2.2rem at the page container (unchanged).
-- On the narrow brand bar, the site name is 1.2rem at every width (was 1rem).
-- On the narrow Health Care brand bar, the logo below md is 32px tall (was 33px). The
-  narrow bar's own height is removed, so the logo takes the Health Care logo's height.
+- On the small (formerly narrow) brand bar, the site name is 1.2rem at every width (was
+  1rem).
+- On the small (formerly narrow) Health Care brand bar, the logo below md is 32px tall
+  (was 33px). The narrow bar's own height is removed, so the logo takes the Health Care
+  logo's height.
 - The brand bar's site-name styles, and the `brand-bar.site-name.*` tokens, apply only
   to `.iowa-bar .site-name`. Before, `brand-bar.css` styled every `.site-name` on the
   page. A `.site-name` outside the brand bar no longer gets its flex layout, margins,
@@ -91,8 +97,10 @@ system built from UIDS should be able to catch up using this file alone.
 ### Removed
 
 - The brand bar's second row: the `second_row_content` slot and `.iowa-bar__below`
-  styles. Filling the slot no longer applies `.iowa-bar--narrow`; pass `narrow` instead.
-  Pass the site name with `site_name`. No replacement for a second row.
+  styles. Filling the slot no longer applies `.iowa-bar--narrow`; pass `size="small"`
+  instead. Pass the site name with `site_name`. No replacement for a second row.
+- The brand bar's `narrow` prop and `.iowa-bar--narrow` class. Use `size="small"` and
+  `.iowa-bar--small`.
 - The logo's `id` prop, used only to label the SVG. No replacement.
 - The brand bar's `.parent-site-name` styles (light weight; a gold row below md;
   inline after the logo at md and up). The footer keeps its own `.parent-site-name`

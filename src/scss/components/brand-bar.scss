@@ -17,7 +17,8 @@
     min-height: 80px;
   }
 
-  &:not(.iowa-bar--narrow) {
+  // The large (default) bar. Medium and small use the compact bar below.
+  &:not(.iowa-bar--small, .iowa-bar--medium) {
     @include utilities.breakpoint(md) {
       height: 80px;
     }
@@ -31,7 +32,7 @@
   }
 
   &.iowa-bar--healthcare {
-    &:not(.iowa-bar--narrow) {
+    &:not(.iowa-bar--small, .iowa-bar--medium) {
       @include utilities.breakpoint(md) {
         height: 100px;
       }
@@ -112,8 +113,10 @@
     }
   }
 
-  // Styles for the narrow version of the IOWA bar.
-  &--narrow {
+  // The compact bar, shared by the medium and small sizes. They differ only in
+  // site name size, which comes from the brand-bar.site-name.font-size token.
+  &--small,
+  &--medium {
 
     &.iowa-bar--healthcare {
       @include utilities.breakpoint(md) {
@@ -139,8 +142,7 @@
       position: relative;
     }
 
-    // Overrides the logo tab styles when using
-    // the narrow version of the IOWA bar.
+    // Overrides the logo tab styles for the compact bar.
     .logo--tab {
       margin-right: 10px;
 

@@ -61,7 +61,7 @@ const Template = {
     template: `
       <main>
         <brand-bar
-          :narrow='true'
+          size="small"
           :healthcare='false'
           site_name="Profiles"
           site_name_element="span"

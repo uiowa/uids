@@ -180,8 +180,10 @@ describe('component token partials', () => {
     expect(output).toContain('--uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-165);');
     expect(output).toContain('@media (min-width: 61.25rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-195);');
     expect(output).toContain('@media (min-width: 84.375rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-220);');
-    expect(output).toContain('.iowa-bar--narrow {\n  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-120);\n}');
-    expect(core).not.toContain('.iowa-bar--narrow');
+    expect(output).toContain('.iowa-bar--small {\n  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-120);\n}');
+    expect(output).toContain('.iowa-bar--medium {\n  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-145);\n}');
+    expect(core).not.toContain('.iowa-bar--small');
+    expect(core).not.toContain('.iowa-bar--medium');
   });
 
   // A component's CSS compiled on its own carries its tokens, and the logo's, which the
@@ -531,8 +533,10 @@ describe('component token pages', () => {
     expect(fontSize.overrides.map((override) => override.px ?? override.label)).toEqual([
       980,
       1350,
-      '.iowa-bar--narrow (narrow variant)',
+      '.iowa-bar--small (small variant)',
+      '.iowa-bar--medium (medium variant)',
     ]);
-    expect(componentTokens('brand-bar')).toContain('.iowa-bar--narrow {');
+    expect(componentTokens('brand-bar')).toContain('.iowa-bar--small {');
+    expect(componentTokens('brand-bar')).toContain('.iowa-bar--medium {');
   });
 });

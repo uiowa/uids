@@ -52,11 +52,13 @@ export default {
       validator: (value: string) => ['h1', 'span'].includes(value),
     },
     /**
-     * Determines whether to use the narrow version of the IOWA bar.
+     * Size of the IOWA bar. `large` is the full bar; `medium` and `small` use the
+     * compact bar and differ only in site name size.
      */
-    narrow: {
-      type: Boolean,
-      default: false,
+    size: {
+      type: String,
+      default: 'large',
+      validator: (value: string) => ['small', 'medium', 'large'].includes(value),
     },
     /**
      * Determines whether to use the healthcare version of the IOWA Logo.
@@ -72,8 +74,9 @@ export default {
      */
     const getClasses = computed(() => {
       let classes = ['iowa-bar'];
-      if (props.narrow) {
-        classes.push('iowa-bar--narrow');
+      // Large is the base bar and takes no modifier.
+      if (props.size !== 'large') {
+        classes.push(`iowa-bar--${props.size}`);
       }
       if (props.healthcare) {
         classes.push('iowa-bar--healthcare');
