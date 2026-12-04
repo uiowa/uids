@@ -1,7 +1,7 @@
 <script lang="ts">
-import { computed } from "vue"
-import '../../scss/components/brand-footer.scss'
-import UidsLogo, { logoUrl } from '../logo/Logo.vue'
+import { computed } from "vue";
+import '../../scss/components/brand-footer.scss';
+import UidsLogo, { logoUrl } from '../logo/Logo.vue';
 
 export default {
   name: 'uids-iowa-footer',
@@ -28,17 +28,17 @@ export default {
     const getYear = new Date().getFullYear();
 
     const getClasses = computed(() => {
-      let classes = ['footer']
+      let classes = ['footer'];
       return classes;
-    })
+    });
 
     return {
       getClasses,
       getYear,
       logoUrl,
-    }
-  }
-}
+    };
+  },
+};
 </script>
 
 <template>

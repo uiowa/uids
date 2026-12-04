@@ -147,7 +147,6 @@ WithParentSiteTitle.args = {
 
 export const ContentExamples = Template.bind({});
 ContentExamples.args = {
-  ...Large.args,
+  ...Small.args,
   default: 'UserMenuExample',
-  size: 'small',
 };
