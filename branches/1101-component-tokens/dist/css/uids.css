@@ -267,7 +267,7 @@ body {
   margin: 0;
   font-size: 100%;
   line-height: 1.15;
-  color: var(--uiowa-color-text);
+  color: var(--uiowa-color-text, var(--uiowa-color-text-default));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -2695,8 +2695,12 @@ blockquote.blockquote--remove-margin.blockquote:not(.blockquote--center) {
     --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-220);
   }
 }
-.iowa-bar--narrow {
+.iowa-bar--small {
   --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-120);
+}
+
+.iowa-bar--medium {
+  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-145);
 }
 
 /**
@@ -2721,17 +2725,17 @@ blockquote.blockquote--remove-margin.blockquote:not(.blockquote--center) {
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar:not(.iowa-bar--narrow) {
+  .iowa-bar:not(.iowa-bar--small, .iowa-bar--medium) {
     height: 80px;
   }
 }
 @media (min-width: 84.375rem) {
-  .iowa-bar:not(.iowa-bar--narrow) .logo--tab {
+  .iowa-bar:not(.iowa-bar--small, .iowa-bar--medium) .logo--tab {
     padding-top: 7px;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar.iowa-bar--healthcare:not(.iowa-bar--narrow) {
+  .iowa-bar.iowa-bar--healthcare:not(.iowa-bar--small, .iowa-bar--medium) {
     height: 100px;
   }
 }
@@ -2762,9 +2766,10 @@ blockquote.blockquote--remove-margin.blockquote:not(.blockquote--center) {
   font-weight: var(--uiowa-brand-bar-site-name-font-weight);
   line-height: var(--uiowa-brand-bar-site-name-line-height);
   font-family: var(--uiowa-brand-bar-site-name-font-family);
+  color: var(--uiowa-brand-bar-site-name-color);
 }
 .iowa-bar .site-name a {
-  color: var(--uiowa-brand-bar-site-name-color);
+  color: inherit;
   text-decoration: none;
 }
 @media (min-width: 61.25rem) {
@@ -2805,58 +2810,58 @@ blockquote.blockquote--remove-margin.blockquote:not(.blockquote--center) {
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow.iowa-bar--healthcare {
+  .iowa-bar--small.iowa-bar--healthcare, .iowa-bar--medium.iowa-bar--healthcare {
     min-height: 50px;
     position: relative;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow.iowa-bar--healthcare .logo--tab {
+  .iowa-bar--small.iowa-bar--healthcare .logo--tab, .iowa-bar--medium.iowa-bar--healthcare .logo--tab {
     height: 70px;
     width: 119px;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow.iowa-bar--healthcare .logo-icon {
+  .iowa-bar--small.iowa-bar--healthcare .logo-icon, .iowa-bar--medium.iowa-bar--healthcare .logo-icon {
     height: 41px;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow {
+  .iowa-bar--small, .iowa-bar--medium {
     min-height: 50px;
     position: relative;
   }
 }
-.iowa-bar--narrow .logo--tab {
+.iowa-bar--small .logo--tab, .iowa-bar--medium .logo--tab {
   margin-right: 10px;
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow .logo--tab {
+  .iowa-bar--small .logo--tab, .iowa-bar--medium .logo--tab {
     height: 56px;
     width: 119px;
   }
 }
 @media (min-width: 84.375rem) {
-  .iowa-bar--narrow .logo--tab {
+  .iowa-bar--small .logo--tab, .iowa-bar--medium .logo--tab {
     margin-bottom: -6px;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow .logo-icon {
+  .iowa-bar--small .logo-icon, .iowa-bar--medium .logo-icon {
     height: 26px;
   }
 }
-.iowa-bar--narrow .site-name {
+.iowa-bar--small .site-name, .iowa-bar--medium .site-name {
   margin: 0;
   padding: var(--uiowa-space-100) 1.25rem;
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow .site-name {
+  .iowa-bar--small .site-name, .iowa-bar--medium .site-name {
     padding: 0;
   }
 }
 @media (min-width: 84.375rem) {
-  .iowa-bar--narrow .site-name {
+  .iowa-bar--small .site-name, .iowa-bar--medium .site-name {
     padding: 6px 0 0 0;
   }
 }
