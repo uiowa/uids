@@ -1,6 +1,7 @@
+import { join } from 'node:path';
 import { mergeConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import { TOKEN_SOURCE, isTokenSource, tokenBuilder } from '../scripts/token-watch.js';
+import { ROOT, TOKEN_SOURCE, isTokenSource, tokenBuilder } from '../scripts/token-watch.js';
 
 // src/tokens/** is JSON, so nothing imports it and Vite never sees it change. Watching it
 // here regenerates the Sass partials, which are in the module graph, so a token edit
@@ -56,6 +57,9 @@ const config = {
         },
       ],
       base: process.env.BASE_URL || config.base,
+      resolve: {
+        alias: [{ find: /^images\//, replacement: `${join(ROOT, 'src/assets/images')}/` }],
+      },
       css: {
         lightningcss: {
           errorRecovery: true,
