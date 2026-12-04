@@ -1,5 +1,5 @@
 base 14f2773115ae029d6e7987346716756fce1c07bd
-head 8ee9ec7e5492f766f7677d920074d926f7b2d35e
+head 8762c8f41b22df535429c5fa4686744e0033477a
 diff --git a/src/scss/abstracts/_variables.scss b/src/scss/abstracts/_variables.scss
 index b479e563e8..2614234086 100755
 --- a/src/scss/abstracts/_variables.scss
@@ -63,22 +63,13 @@ index d402457478..541876edb3 100755
  
 diff --git a/src/scss/base/_type-roles.scss b/src/scss/base/_type-roles.scss
 new file mode 100644
-index 0000000000..57ec5b0ee0
+index 0000000000..738fb8e34f
 --- /dev/null
 +++ b/src/scss/base/_type-roles.scss
-@@ -0,0 +1,205 @@
+@@ -0,0 +1,187 @@
 +// The type roles as classes; src/tokens/README.md says how to use them.
 +
 +// Each hierarchy sets the body size the roles multiply, its three gaps, and the line heights that differ by hierarchy.
-+.type-scale--x-small {
-+  --uiowa-type-base: var(--uiowa-typography-body-x-small-font-size);
-+  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-compact));
-+  --uiowa-type-space-related: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-related));
-+  --uiowa-type-space-break: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-break));
-+  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-x-small-line-height);
-+  --uiowa-type-subhead-2-line-height: var(--uiowa-typography-subhead-2-line-height);
-+}
-+
 +.type-scale--small {
 +  --uiowa-type-base: var(--uiowa-typography-body-small-font-size);
 +  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-small-font-size) * var(--uiowa-typography-scale-compact));
@@ -106,15 +97,6 @@ index 0000000000..57ec5b0ee0
 +  --uiowa-type-space-break: calc(var(--uiowa-typography-body-large-font-size) * var(--uiowa-typography-scale-break));
 +  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
 +  --uiowa-type-subhead-2-line-height: var(--uiowa-typography-subhead-2-large-line-height);
-+}
-+
-+.type-scale--x-large {
-+  --uiowa-type-base: var(--uiowa-typography-body-x-large-font-size);
-+  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-compact));
-+  --uiowa-type-space-related: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-related));
-+  --uiowa-type-space-break: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-break));
-+  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
-+  --uiowa-type-subhead-2-line-height: var(--uiowa-typography-subhead-2-x-large-line-height);
 +}
 +
 +// Rich text, where an author picks only a heading level: its headings take the document outline in
@@ -285,19 +267,20 @@ index 968c4a942e..9948d0b94b 100644
  @forward 'base/paragraph';
  @forward 'layout/grid';
 diff --git a/src/tokens/README.md b/src/tokens/README.md
-index f6ec823964..9adc5c014a 100644
+index f6ec823964..4b7e6df4be 100644
 --- a/src/tokens/README.md
 +++ b/src/tokens/README.md
-@@ -40,3 +40,76 @@ Adds responsive scaling to a typography token. The generator resolves the token'
+@@ -40,3 +40,77 @@ Adds responsive scaling to a typography token. The generator resolves the token'
  `fontSize` reference to a CSS `clamp()` value. The extension declares
  `minViewport` and `maxViewport` as px dimensions, then either a `max` size or
  `strategy: "exponential"` with a numeric `exponent`.
 +
 +## Typography roles
 +
-+The roles are base + multiples. Body X-Small, Small, Medium, Large and X-Large
-+(`typography.body.x-small`, `.small`, `.medium`, `.large`, `.x-large`) are the five body sizes, and each names a
-+hierarchy. The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
++The roles are base + multiples. Body Small, Medium and Large
++(`typography.body.small`, `.medium`, `.large`) are the three body sizes, and each names a
++hierarchy; X-Small and X-Large, for print and slides only, have no tokens, and `llms/typography.md` lists them.
++The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
 +spacing, and a `multiple`, so a role's size in a hierarchy is that hierarchy's body size times the multiple. A
 +hierarchy group inside a role holds only what differs in that hierarchy. The gaps are the body size times
 +`typography.scale.compact`, `.related` and `.break`. Use one hierarchy's styles together. Each body size's description lists
@@ -366,7 +349,7 @@ index f6ec823964..9adc5c014a 100644
 +Outside rich text, put each level's role class on it: `type-headline` on the h1, `type-subhead` on the h2, and
 +`type-subhead-2 type-subhead-2--emphasis` on h3 to h6.
 diff --git a/src/tokens/primitives/typography.json b/src/tokens/primitives/typography.json
-index 0d9b9bdc57..a8f7725f17 100644
+index 0d9b9bdc57..5a57a1d9cf 100644
 --- a/src/tokens/primitives/typography.json
 +++ b/src/tokens/primitives/typography.json
 @@ -5,7 +5,11 @@
@@ -382,12 +365,11 @@ index 0d9b9bdc57..a8f7725f17 100644
      },
      "font-weight": {
        "$type": "fontWeight",
-@@ -18,29 +22,41 @@
+@@ -18,13 +22,18 @@
      },
      "font-size": {
        "$type": "dimension",
 +      "74": { "$value": { "value": 0.7421875, "unit": "rem" } },
-+      "79": { "$value": { "value": 0.791667, "unit": "rem" } },
        "80": { "$value": { "value": 0.8, "unit": "rem" } },
 +      "89": { "$value": { "value": 0.890625, "unit": "rem" } },
        "90": { "$value": { "value": 0.9, "unit": "rem" } },
@@ -402,13 +384,7 @@ index 0d9b9bdc57..a8f7725f17 100644
        "160": { "$value": { "value": 1.6, "unit": "rem" } },
        "165": { "$value": { "value": 1.65, "unit": "rem" } },
        "191": { "$value": { "value": 1.9125, "unit": "rem" } },
-       "195": { "$value": { "value": 1.95, "unit": "rem" } },
-       "210": { "$value": { "value": 2.1, "unit": "rem" } },
-       "220": { "$value": { "value": 2.2, "unit": "rem" } },
-+      "225": { "$value": { "value": 2.25, "unit": "rem" } },
-       "230": { "$value": { "value": 2.3, "unit": "rem" } },
-       "335": { "$value": { "value": 3.35, "unit": "rem" } }
-     },
+@@ -37,10 +46,15 @@
      "line-height": {
        "$type": "number",
        "$description": "Step names are the value x 100.",
@@ -425,10 +401,10 @@ index 0d9b9bdc57..a8f7725f17 100644
      },
      "letter-spacing": {
 diff --git a/src/tokens/semantic/typography.json b/src/tokens/semantic/typography.json
-index 92506c4b49..72f09287bf 100644
+index 92506c4b49..a124745026 100644
 --- a/src/tokens/semantic/typography.json
 +++ b/src/tokens/semantic/typography.json
-@@ -145,21 +145,168 @@
+@@ -145,21 +145,154 @@
          }
        }
      },
@@ -448,17 +424,13 @@ index 92506c4b49..72f09287bf 100644
 -        "fontSize": "{typography.font-size.120}",
 -        "letterSpacing": "{typography.letter-spacing.normal}",
 -        "lineHeight": "{typography.line-height.170}"
-+      "$description": "Body text, and the five body sizes. Each body size names a hierarchy: in it, each role with a multiple is the body size times that multiple, and a hierarchy group inside a role holds the values that differ in that hierarchy.",
++      "$description": "Body text, and the three body sizes. Each body size names a hierarchy: in it, each role with a multiple is the body size times that multiple, and a hierarchy group inside a role holds the values that differ in that hierarchy.",
 +      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
 +      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.normal}" },
 +      "lineHeight": { "$type": "number", "$value": "{typography.line-height.150}" },
 +      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
-+      "x-small": {
-+        "$description": "The X-Small hierarchy's body size: programs, program flyers, mini flyers, brochures and Word documents.",
-+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.79}" }
-+      },
 +      "small": {
-+        "$description": "The Small hierarchy's body size: letters, forms and covers.",
++        "$description": "The Small hierarchy's body size: dense application screens and data tools, and letters, forms and covers.",
 +        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.100}" }
 +      },
 +      "medium": {
@@ -466,12 +438,8 @@ index 92506c4b49..72f09287bf 100644
 +        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.119}" }
 +      },
 +      "large": {
-+        "$description": "The Large hierarchy's body size: the digital ad, web banner and 11 × 17 poster.",
++        "$description": "The Large hierarchy's body size: the digital ad, web banner, digital signs and 11 × 17 poster.",
 +        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.150}" }
-+      },
-+      "x-large": {
-+        "$description": "The X-Large hierarchy's body size: displays and slides read at a distance.",
-+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.225}" }
        }
      },
 +    "small-print": {
@@ -556,9 +524,6 @@ index 92506c4b49..72f09287bf 100644
 +      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
 +      "lineHeight": { "$type": "number", "$value": "{typography.line-height.110}" },
 +      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
-+      "x-small": {
-+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.125}" }
-+      },
 +      "small": {
 +        "lineHeight": { "$type": "number", "$value": "{typography.line-height.125}" }
 +      }
@@ -572,9 +537,6 @@ index 92506c4b49..72f09287bf 100644
 +      "lineHeight": { "$type": "number", "$value": "{typography.line-height.130}" },
 +      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
 +      "large": {
-+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.120}" }
-+      },
-+      "x-large": {
 +        "lineHeight": { "$type": "number", "$value": "{typography.line-height.120}" }
 +      }
 +    },
