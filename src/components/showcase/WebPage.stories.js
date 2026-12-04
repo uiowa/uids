@@ -76,9 +76,7 @@ const Template = {
     },
     template: `
       <main>
-        <brand-bar :narrow="false" :healthcare="false">
-          <h1 class="site-name">College of Liberal Arts and Sciences</h1>
-        </brand-bar>
+        <brand-bar :healthcare="false" site_name="College of Liberal Arts and Sciences"></brand-bar>
 
         <nav class="menu--container">
           <div class="layout-container">
@@ -185,9 +183,8 @@ const Template = {
           </div>
         </div>
 
-        <uids-iowa-footer :healthcare="false">
-          <div class="site-name">College of Liberal Arts and Sciences</div>
-          <div class="footer__links footer__links--icon">
+        <uids-iowa-footer :healthcare="false" site_name="College of Liberal Arts and Sciences">
+          <div class="footer__links">
             <p>
               000 Building Name<br>
               Iowa City, Iowa 52242<br>

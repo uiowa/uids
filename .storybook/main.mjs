@@ -1,27 +1,25 @@
-import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { mergeConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const tokenSource = join(root, 'src/tokens');
+import { ROOT, TOKEN_SOURCE, isTokenSource, tokenBuilder } from '../scripts/token-watch.js';
 
 // src/tokens/** is JSON, so nothing imports it and Vite never sees it change. Watching it
-// here regenerates the Sass partial, which is in the module graph, so a token edit reloads
-// the same way a Sass edit does.
+// here regenerates the Sass partials, which are in the module graph, so a token edit
+// reloads the same way a Sass edit does. Adding or deleting a component token file
+// rebuilds too, so its partial is created or pruned without a restart. The build runs
+// in the background, so the dev server keeps serving while it does.
+const tokenEvents = new Set(['add', 'change', 'unlink']);
+
 const watchTokens = {
   name: 'uids-watch-tokens',
   apply: 'serve',
   configureServer(server) {
-    server.watcher.add(tokenSource);
-    server.watcher.on('change', (file) => {
-      if (!file.startsWith(tokenSource)) return;
-      try {
-        execFileSync('yarn', ['build:tokens'], { cwd: root, stdio: 'pipe' });
-      } catch (error) {
-        server.config.logger.error(`tokens: ${error.stderr?.toString().trim() || error.message}`);
-      }
+    const rebuild = tokenBuilder({
+      onError: (message) => server.config.logger.error(`tokens: ${message}`),
+    });
+    server.watcher.add(TOKEN_SOURCE);
+    server.watcher.on('all', (event, file) => {
+      if (tokenEvents.has(event) && isTokenSource(file)) rebuild();
     });
   },
 };
@@ -60,7 +58,7 @@ const config = {
       ],
       base: process.env.BASE_URL || config.base,
       resolve: {
-        alias: [{ find: /^images\//, replacement: `${join(root, 'src/assets/images')}/` }],
+        alias: [{ find: /^images\//, replacement: `${join(ROOT, 'src/assets/images')}/` }],
       },
       css: {
         lightningcss: {

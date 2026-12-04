@@ -48,11 +48,13 @@
   .site-name {
     color: var(--uiowa-color-text-inverse);
     font-size: 1.7rem;
+    line-height: 1;
     margin-top: variables.$md;
     font-weight: variables.$font-weight-heavy;
     margin-bottom: variables.$xsm;
     a {
       color: var(--uiowa-color-text-inverse);
+      font-weight: inherit;
       text-decoration: none;
       &:hover,
       &:focus {
@@ -149,41 +151,6 @@
   &__links--contact {
     @include utilities.breakpoint(md) {
       flex-grow: 2;
-    }
-  }
-
-  &__links--icon {
-    /*
-     * Display icon menu as flex since the icons sit
-     *  side-by-side.
-     */
-    .menu {
-      flex-wrap: wrap;
-      display: flex;
-      line-height: 2;
-      @include utilities.breakpoint(md) {
-        line-height: 1;
-      }
-    }
-
-    a {
-      text-decoration: none;
-      color: var(--uiowa-color-text-inverse);
-    }
-
-    i {
-      color: var(--uiowa-color-text-inverse);
-      font-size: var(--uiowa-typography-font-size-160);
-      @include utilities.margin($right: variables.$md);
-    }
-
-    .link-text {
-      @include utilities.element-invisible;
-    }
-
-    ul,
-    li {
-      @extend %no-ul-list;
     }
   }
 }
