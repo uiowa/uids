@@ -7,10 +7,6 @@
   background: variables.$secondary;
   @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: variables.$xlg, $left: 0);
 
-  @include utilities.breakpoint(md) {
-    @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: 0, $left: 0);
-  }
-
   a {
     color: variables.$primary;
     text-decoration: none;
@@ -35,13 +31,6 @@
       &:focus {
         text-decoration: underline;
       }
-
-      i, svg, span {
-        margin-right: variables.$sm;
-        font-size: variables.$small-font-size;
-        color: var(--uiowa-color-neutral-300);
-      }
-
     }
   }
 
@@ -62,26 +51,6 @@
       }
     }
   }
-
-  // Override parent-site-name when it is displayed in the footer.
-  .parent-site-name {
-    color: #ccc;
-    font-size: 1.4rem;
-    margin-top: 0;
-    font-weight: 300;
-    margin-bottom: .625rem;
-    display: block;
-    background: variables.$secondary;
-    padding: 0;
-    a {
-      color: #ccc;
-      text-decoration: none;
-      &:hover, &:focus {
-        text-decoration: underline;
-      }
-    }
-  }
-
 
   &__container {
     position: relative;
@@ -105,17 +74,22 @@
   }
 
   &__links {
+    // Space between stacked columns. Side by side at md and up, they need none.
     @include utilities.margin($top: 0, $right: 0, $bottom: variables.$lg);
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 0;
-  }
-
-  &__links--nav {
-    margin-bottom: variables.$xlg;
 
     @include utilities.breakpoint(md) {
-      display: flex;
+      margin-bottom: 0;
+    }
+  }
+
+  // Socket slot wrapper, below the columns. Below md, the stacked columns' bottom
+  // margins space it; at md and up, the columns have none, so it spaces itself.
+  &__socket {
+    @include utilities.breakpoint(md) {
+      padding-top: variables.$lg;
     }
   }
 

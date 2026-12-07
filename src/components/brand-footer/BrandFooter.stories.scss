@@ -10,9 +10,40 @@
 
 .sb-brand-footer-stories {
   // === Contact information === //
-  // FooterContactExample.js. Matches the removed `.footer__links--icon` styles.
+  // FooterContactExample.js. No bottom margin: the footer's columns and socket
+  // supply the spacing around it.
   &__contact {
-    margin-bottom: variables.$lg;
+    // Phone and email icons. Matches the removed `.footer p a` icon styles.
+    p a {
+      i,
+      svg,
+      span {
+        margin-right: variables.$sm;
+        font-size: variables.$small-font-size;
+        color: var(--uiowa-color-neutral-300);
+      }
+    }
+  }
+
+  // === Parent site name === //
+  // FooterParentSiteNameExample in BrandFooter.stories.js. Matches the removed
+  // `.footer .parent-site-name` styles. Nested a level deeper so its link outranks
+  // the footer's `.footer a`.
+  .sb-brand-footer-stories__parent-site-name {
+    margin: 0 0 .625rem;
+    color: #ccc;
+    font-size: 1.4rem;
+    font-weight: 300;
+
+    a {
+      color: #ccc;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
+    }
   }
 
   // Social icons sit side by side.
@@ -53,6 +84,19 @@
   }
 
   // === Menus === //
+  // Each menu's wrapper in FooterMenusExample.js, a column beside the contact
+  // section. Matches the removed `.footer__links--nav` styles. Nested a level
+  // deeper so its margin outranks the footer's `.footer__links`.
+  .sb-brand-footer-stories__nav {
+    margin-bottom: variables.$xlg;
+
+    // Side by side at md and up, so no space between columns.
+    @include utilities.breakpoint(md) {
+      display: flex;
+      margin-bottom: 0;
+    }
+  }
+
   // FooterMenusExample.js. Matches the removed `.footer__links .menu` styles.
   &__menu {
     margin: 0;
@@ -80,10 +124,6 @@
 
   // === Socket === //
   // FooterSocketExample.js. Matches the removed `.socket__menu` styles.
-  &__socket {
-    margin-top: variables.$md;
-  }
-
   &__socket-menu {
     display: flex;
     flex-wrap: wrap;

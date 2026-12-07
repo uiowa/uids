@@ -186,10 +186,10 @@ const Template = {
           </div>
         </div>
 
-        <!-- Story-only wrapper that scopes BrandFooter.stories.scss to the socket example. -->
+        <!-- Story-only wrapper that scopes BrandFooter.stories.scss to the footer examples. -->
         <div class="sb-brand-footer-stories">
           <uids-iowa-footer :healthcare="false" site_name="College of Liberal Arts and Sciences">
-            <div class="footer__links">
+            <div class="sb-brand-footer-stories__contact">
               <p>
                 000 Building Name<br>
                 Iowa City, Iowa 52242<br>

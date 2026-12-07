@@ -6,12 +6,12 @@ import BrandFooterDocs from './BrandFooterDocs.mdx';
 import './BrandFooter.stories.scss';
 
 // Story-only parent site name, then the contact information, for the default slot.
-// The footer styles `.parent-site-name`.
+// Styled by BrandFooter.stories.scss.
 const FooterParentSiteNameExample = {
   name: 'FooterParentSiteNameExample',
   components: { FooterContactExample },
   template: `
-    <div class="parent-site-name">Office of Strategic Communication</div>
+    <div class="sb-brand-footer-stories__parent-site-name">Office of Strategic Communication</div>
     <footer-contact-example />
   `,
 };
@@ -96,8 +96,8 @@ const Template = (args) => ({
   template: `
     <uids-iowa-footer :site_name="args.site_name" :site_url="args.site_url" :healthcare="args.healthcare">
       <component v-if="args.default" :is="args.default" />
-      <template #socket>
-        <component v-if="args.socket" :is="args.socket" />
+      <template v-if="args.socket" #socket>
+        <component :is="args.socket" />
       </template>
       <template #menus>
         <component v-if="args.menus" :is="args.menus" />

@@ -15,10 +15,12 @@ system built from UIDS should be able to catch up using this file alone.
   logo as `<div class="site-name">`; `site_url` wraps the name in a link. The default
   slot now follows the site name. Markup that put a `.site-name` in the default slot
   should pass `site_name` instead.
-- Footer `socket` slot, after the default slot, for the copyright and policy links.
+- Footer `socket` slot, for the copyright and policy links. It renders below the
+  columns in its own `.footer__container.footer__socket`, only when the slot has
+  content. At md and up, `.footer__socket` has 2rem top padding.
 - Footer `menus` slot, after `.footer__links--contact` in `.footer__container`, for
-  footer menus. Wrap each menu in `.footer__links.footer__links--nav` to lay it out
-  beside the contact section.
+  footer menus. Wrap each menu in `.footer__links` to lay it out as a column beside the
+  contact section.
 
 ### Changed
 
@@ -29,6 +31,9 @@ system built from UIDS should be able to catch up using this file alone.
   footer is at least 84.375rem wide, rather than the viewport. Below that, it keeps its
   1.25rem side margins. A footer narrower than the viewport, such as in a docs preview,
   no longer loses its side margins.
+- The footer keeps its 2.5rem bottom padding at md and up. It was 0 there.
+- `.footer__links` has no bottom margin at md and up, where the columns sit side by
+  side. It was 2rem; it stays 2rem below md, where they stack.
 - The space below the footer logo moved from the site name to the logo. `.logo--footer`
   gains a 1rem bottom margin, and `.footer .site-name` loses its 1rem top margin. With a
   site name the gap is unchanged; without one, slot content no longer touches the logo.
@@ -37,7 +42,7 @@ system built from UIDS should be able to catch up using this file alone.
 
 - The footer's `parent_site_title` prop and `parent_site_title` slot. The prop only
   toggled the slot and never rendered its own text. Put a `.parent-site-name` in the
-  default slot instead; the footer keeps its `.parent-site-name` styles.
+  default slot instead, with its own styles.
 - The footer's `contact_info` prop and `contact_info` slot. Put contact information in
   the default slot, which follows the site name.
 - The footer's `.footer__links--icon` styles: a flex row of `.menu` items with 2 line
@@ -54,6 +59,13 @@ system built from UIDS should be able to catch up using this file alone.
   padding; the first item on its own row with no border or left padding; no left
   padding on the second item; no border or right padding on the last item; and
   primary-colored links, underlined on hover and focus.
+- The footer's icon styles for `i`, `svg`, and `span` in paragraph links
+  (`.footer p a`): 0.5rem right margin, `--uiowa-typography-size-small`, and
+  `--uiowa-color-neutral-300`. Icons in footer contact links need their own styles.
+- The footer's `.parent-site-name` styles: `#ccc` at 1.4rem and weight 300, no top
+  margin, a 0.625rem bottom margin, and `#ccc` links underlined on hover and focus.
+- The footer's `.footer__links--nav` styles: a 2.5rem bottom margin, and
+  `display: flex` at md and up.
 - The footer's `.footer__links .menu` styles: an unstyled list with block items, nested
   lists with no margin, and inverse-colored links at 1.1rem and light weight (300),
   underlined on hover and focus. Footer menus need their own styles. The footer
