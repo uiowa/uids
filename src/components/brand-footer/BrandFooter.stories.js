@@ -127,3 +127,21 @@ ContentExamples.args = {
   default: 'FooterContactExample',
   menus: 'FooterMenusExample',
 };
+
+// TEMPORARY: a bare paragraph in the contact section, for checking the
+// footer's default text styles. Remove before merging.
+export const TemporaryParagraph = (args) => ({
+  components: { UidsIowaFooter },
+  setup() {
+    return { args };
+  },
+  template: `
+    <uids-iowa-footer :site_name="args.site_name" :site_url="args.site_url" :healthcare="args.healthcare">
+      <p>example text Lorem <a href="https://example.com">Ipsum</a> sit dolor amet</p>
+      <a href="https://example.com">Visit Example</a>
+    </uids-iowa-footer>
+  `,
+});
+TemporaryParagraph.args = {
+  ...WithSiteTitle.args,
+};

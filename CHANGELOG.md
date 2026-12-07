@@ -17,7 +17,8 @@ system built from UIDS should be able to catch up using this file alone.
   should pass `site_name` instead.
 - Footer `socket` slot, for the copyright and policy links. It renders below the
   columns in its own `.footer__container.footer__socket`, only when the slot has
-  content. At md and up, `.footer__socket` has 2rem top padding.
+  content. `.footer__socket` has 2rem top padding, so that space only shows with a
+  socket.
 - Footer `menus` slot, after `.footer__links--contact` in `.footer__container`, for
   footer menus. Wrap each menu in `.footer__links` to lay it out as a column beside the
   contact section.
@@ -32,11 +33,20 @@ system built from UIDS should be able to catch up using this file alone.
   1.25rem side margins. A footer narrower than the viewport, such as in a docs preview,
   no longer loses its side margins.
 - The footer keeps its 2.5rem bottom padding at md and up. It was 0 there.
-- `.footer__links` has no bottom margin at md and up, where the columns sit side by
-  side. It was 2rem; it stays 2rem below md, where they stack.
+- The footer's columns are spaced with gaps instead of margins. `.footer__container--flex`
+  is a flex column with a 2rem row gap below md, and a wrapping row with its 1rem column
+  gap at md and up, as before. `.footer__links` loses its 2rem bottom margin, and its
+  flex sizing (`flex: 1 1 0`) now applies only at md and up. Without a socket, the last
+  stacked column no longer adds 2rem above the footer's bottom padding.
 - The space below the footer logo moved from the site name to the logo. `.logo--footer`
-  gains a 1rem bottom margin, and `.footer .site-name` loses its 1rem top margin. With a
-  site name the gap is unchanged; without one, slot content no longer touches the logo.
+  gains a 1rem bottom margin when something follows it (`.logo--footer:not(:last-child)`),
+  and `.footer .site-name` loses its 1rem top margin. With a site name the gap is
+  unchanged; without one, slot content no longer touches the logo. A logo alone in its
+  column has no bottom margin, so it doesn't add to the socket's top padding.
+- The footer sets its default type on `.footer`: `--uiowa-typography-body-font-size`
+  and 1.5 line height, which links and other text inherit. Text in the footer outside a
+  paragraph, or anything else that doesn't set its own size, was the page's base size
+  at 1.15 line height. Set sizes on containers, not links; links follow their container.
 
 ### Removed
 

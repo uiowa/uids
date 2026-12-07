@@ -6,6 +6,10 @@
   position: relative;
   background: variables.$secondary;
   @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: variables.$xlg, $left: 0);
+  // Default type for everything in the footer. Set sizes on blocks, not links:
+  // links inherit from whatever contains them.
+  font-size: var(--uiowa-typography-body-font-size);
+  line-height: 1.5;
 
   a {
     color: variables.$primary;
@@ -19,19 +23,10 @@
 
   p {
     color: #ccc;
+    // Base `p` sets its own line height, so this one can't inherit.
     line-height: 1.5;
     font-weight: 100;
     margin-top: variables.$sm-md;
-
-    a {
-      color: variables.$primary;
-      text-decoration: none;
-      font-weight: variables.$font-weight-normal;
-      &:hover,
-      &:focus {
-        text-decoration: underline;
-      }
-    }
   }
 
   // Override site-name when it is displayed in the footer.
@@ -41,6 +36,7 @@
     line-height: 1;
     font-weight: variables.$font-weight-heavy;
     margin-bottom: variables.$xsm;
+
     a {
       color: var(--uiowa-color-text-inverse);
       font-weight: inherit;
@@ -65,32 +61,31 @@
     }
   }
 
+  // Gaps space the columns only between each other, so nothing trails the last one.
   &__container--flex {
+    display: flex;
+    flex-direction: column;
+    row-gap: variables.$lg;
+
     @include utilities.breakpoint(md) {
-      display: flex;
+      flex-direction: row;
       flex-wrap: wrap;
       column-gap: variables.$md;
     }
   }
 
   &__links {
-    // Space between stacked columns. Side by side at md and up, they need none.
-    @include utilities.margin($top: 0, $right: 0, $bottom: variables.$lg);
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 0;
-
     @include utilities.breakpoint(md) {
-      margin-bottom: 0;
+      flex-grow: 1;
+      flex-shrink: 1;
+      flex-basis: 0;
     }
   }
 
-  // Socket slot wrapper, below the columns. Below md, the stacked columns' bottom
-  // margins space it; at md and up, the columns have none, so it spaces itself.
+  // Socket slot wrapper, below the columns. It spaces itself, so the space only
+  // shows when there is a socket.
   &__socket {
-    @include utilities.breakpoint(md) {
-      padding-top: variables.$lg;
-    }
+    padding-top: variables.$lg;
   }
 
   &__links--contact {
@@ -101,8 +96,6 @@
 }
 
 .logo--footer {
-  // Space between the logo and whatever follows it: the site name or slot content.
-  margin-bottom: variables.$md;
   padding: 0 40px 0 0;
   width: 128px;
 
@@ -113,4 +106,10 @@
   @include utilities.breakpoint(page-container) {
     width: 176px
   }
+}
+
+// Space between the logo and whatever follows it: the site name or slot content.
+// None when the logo is alone, so it doesn't stack with the socket's padding.
+.logo--footer:not(:last-child) {
+  margin-bottom: var(--uiowa-space-100);
 }
