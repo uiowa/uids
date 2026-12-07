@@ -67,11 +67,7 @@ export default {
       return classes;
     });
 
-    /**
-     * Check whether the default slot has content to render.
-     */
-    // const hasDefaultSlot = () => !!slots.default && hasContent(slots.default());
-
+    // Make slots available in the component as $slots.
     useSlots();
 
     return {
