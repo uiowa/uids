@@ -15,11 +15,20 @@ system built from UIDS should be able to catch up using this file alone.
   logo as `<div class="site-name">`; `site_url` wraps the name in a link. The default
   slot now follows the site name. Markup that put a `.site-name` in the default slot
   should pass `site_name` instead.
+- Footer `socket` slot, after the default slot, for the copyright and policy links.
+- Footer `menus` slot, after `.footer__links--contact` in `.footer__container`, for
+  footer menus. Wrap each menu in `.footer__links.footer__links--nav` to lay it out
+  beside the contact section.
 
 ### Changed
 
 - A linked footer site name (`.footer .site-name a`) keeps the site name's heavy weight
   (900). It was 400, from the footer's link styles.
+- The footer is now a size container (`container: footer / inline-size`), and
+  `.footer__container` switches to its centered, 81.875rem max-width layout when the
+  footer is at least 84.375rem wide, rather than the viewport. Below that, it keeps its
+  1.25rem side margins. A footer narrower than the viewport, such as in a docs preview,
+  no longer loses its side margins.
 
 ### Removed
 
@@ -33,6 +42,19 @@ system built from UIDS should be able to catch up using this file alone.
   `--uiowa-typography-font-size-160` with a 1rem right margin, and a visually hidden
   `.link-text`. Social links in the footer need their own styles. The footer's social
   list no longer uses `.menu`, so `menu.css` no longer turns it into a vertical menu.
+- The footer's built-in socket (`.socket` with the © year line and the Privacy Notice,
+  UI Nondiscrimination Statement, and Accessibility links). Pass that content in the
+  `socket` slot.
+- The footer's `.socket__menu` styles: an unstyled flex row that wraps; items with
+  inverse color, `--uiowa-typography-size-small`, a `--uiowa-stroke-width-default`
+  `--uiowa-color-neutral-500` right border, a 0.25rem bottom margin, and 0.5rem side
+  padding; the first item on its own row with no border or left padding; no left
+  padding on the second item; no border or right padding on the last item; and
+  primary-colored links, underlined on hover and focus.
+- The footer's `.footer__links .menu` styles: an unstyled list with block items, nested
+  lists with no margin, and inverse-colored links at 1.1rem and light weight (300),
+  underlined on hover and focus. Footer menus need their own styles. The footer
+  example menus no longer use `.menu`, so `menu.css` no longer restyles them.
 
 ## [5.0.0-alpha.2](https://github.com/uiowa/uids/compare/v5.0.0-alpha.1...v5.0.0-alpha.2)
 

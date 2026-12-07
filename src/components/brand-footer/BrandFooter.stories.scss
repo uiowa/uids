@@ -51,4 +51,75 @@
   &__link-text {
     @include utilities.element-invisible;
   }
+
+  // === Menus === //
+  // FooterMenusExample.js. Matches the removed `.footer__links .menu` styles.
+  &__menu {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+
+    li {
+      display: block;
+      margin: 0;
+      list-style-type: none;
+    }
+
+    a {
+      color: var(--uiowa-color-text-inverse);
+      font-size: 1.1rem;
+      font-weight: variables.$font-weight-light;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // === Socket === //
+  // FooterSocketExample.js. Matches the removed `.socket__menu` styles.
+  &__socket-menu {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+
+    li {
+      margin: 0 0 variables.$xsm;
+      padding: 0 variables.$sm;
+      list-style-type: none;
+      color: var(--uiowa-color-text-inverse);
+      font-size: variables.$small-font-size;
+      border-right: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-500);
+
+      // The copyright line fills its own row.
+      &:first-child {
+        flex-basis: 100%;
+        padding-left: 0;
+        border-right: none;
+      }
+
+      &:nth-child(2) {
+        padding-left: 0;
+      }
+
+      &:last-child {
+        padding-right: 0;
+        border-right: none;
+      }
+    }
+
+    a {
+      color: variables.$primary;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
+    }
+  }
 }

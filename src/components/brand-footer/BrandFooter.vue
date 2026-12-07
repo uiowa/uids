@@ -31,8 +31,6 @@ export default {
     /**
      * Get computed classes based on properties of the component.
      */
-    const getYear = new Date().getFullYear();
-
     const getClasses = computed(() => {
       let classes = ['footer'];
       return classes;
@@ -40,7 +38,6 @@ export default {
 
     return {
       getClasses,
-      getYear,
       logoUrl,
     };
   },
@@ -58,21 +55,11 @@ export default {
         </div>
         <!-- @slot Default slot shows content below the site name. -->
         <slot></slot>
-        <div class="socket">
-          <ul class="socket__menu">
-            <li>© {{ getYear }} The University of Iowa</li>
-            <li>
-              <a href="https://uiowa.edu/privacy">Privacy Notice</a>
-            </li>
-            <li>
-              <a href="https://policy.uiowa.edu/community-policies/nondiscrimination-statement">UI Nondiscrimination Statement</a>
-            </li>
-            <li>
-              <a href="https://accessibility.uiowa.edu/">Accessibility</a>
-            </li>
-          </ul>
-        </div>
+        <!-- @slot Socket slot shows content after the default slot, such as copyright and policy links. -->
+        <slot name="socket"></slot>
       </div>
+      <!-- @slot Menus slot shows content beside the contact section, such as footer menus. -->
+      <slot name="menus"></slot>
     </div>
   </footer>
 </template>

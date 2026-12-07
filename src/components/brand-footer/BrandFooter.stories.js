@@ -1,5 +1,7 @@
 import UidsIowaFooter from './BrandFooter.vue';
 import FooterContactExample from './FooterContactExample.js';
+import FooterSocketExample from './FooterSocketExample.js';
+import FooterMenusExample from './FooterMenusExample.js';
 import BrandFooterDocs from './BrandFooterDocs.mdx';
 import './BrandFooter.stories.scss';
 
@@ -42,6 +44,28 @@ export default {
         },
       },
     },
+    // Example socket slot content: the name of a component the templates register.
+    socket: {
+      name: 'Socket',
+      options: ['FooterSocketExample'],
+      control: {
+        type: 'select',
+        labels: {
+          FooterSocketExample: 'Copyright and policy links',
+        },
+      },
+    },
+    // Example menus slot content: the name of a component the templates register.
+    menus: {
+      name: 'Menus',
+      options: ['FooterMenusExample'],
+      control: {
+        type: 'select',
+        labels: {
+          FooterMenusExample: 'Footer menus',
+        },
+      },
+    },
     healthcare: {
       control: { type: 'boolean' },
       name: 'Healthcare',
@@ -62,13 +86,22 @@ export default {
 };
 
 const Template = (args) => ({
-  components: { UidsIowaFooter, FooterContactExample, FooterParentSiteNameExample },
+  components: {
+    UidsIowaFooter, FooterContactExample, FooterParentSiteNameExample, FooterSocketExample,
+    FooterMenusExample,
+  },
   setup() {
     return { args };
   },
   template: `
     <uids-iowa-footer :site_name="args.site_name" :site_url="args.site_url" :healthcare="args.healthcare">
       <component v-if="args.default" :is="args.default" />
+      <template #socket>
+        <component v-if="args.socket" :is="args.socket" />
+      </template>
+      <template #menus>
+        <component v-if="args.menus" :is="args.menus" />
+      </template>
     </uids-iowa-footer>
   `,
 });
@@ -77,6 +110,7 @@ export const Default = Template.bind({});
 Default.args = {
   site_name: '',
   site_url: '',
+  socket: 'FooterSocketExample',
   healthcare: false,
 };
 
@@ -91,4 +125,5 @@ export const ContentExamples = Template.bind({});
 ContentExamples.args = {
   ...WithSiteTitle.args,
   default: 'FooterContactExample',
+  menus: 'FooterMenusExample',
 };

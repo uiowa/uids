@@ -2,6 +2,7 @@
 @use '../abstracts/utilities';
 
 .footer {
+  container: footer / inline-size;
   position: relative;
   background: variables.$secondary;
   @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: variables.$xlg, $left: 0);
@@ -84,10 +85,14 @@
 
 
   &__container {
-    @include utilities.container-width;;
+    position: relative;
+    margin: 0 variables.$gutter;
 
-    //padding: 0 $gutter;
-    @include utilities.breakpoint(page-container) {
+    // Sized by the footer's own width rather than the viewport, so the gutters
+    // stay when the footer is narrower than the page, as in a docs preview.
+    @container footer (min-width: #{variables.$break-page-container}) {
+      max-width: var(--uiowa-layout-container-max-standard);
+      margin: 0 auto;
       padding: 0;
     }
   }
@@ -105,39 +110,6 @@
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 0;
-
-    .menu {
-      margin: 0;
-      @extend %no-ul-list;
-
-      li {
-        /*
-         * %no-ul-list sets display: inline-block; for li,
-         *  which doesn't work for this menu.
-         */
-        display: block;
-      }
-
-      a {
-        font-weight: variables.$font-weight-light;
-        text-decoration: none;
-        color: var(--uiowa-color-text-inverse);
-        font-size: 1.1rem;
-        &:hover,
-        &:focus {
-          text-decoration: underline;
-        }
-      }
-
-      ul {
-        margin: 0;
-
-        li {
-          @extend %no-ul-list;
-
-        }
-      }
-    }
   }
 
   &__links--nav {
@@ -151,48 +123,6 @@
   &__links--contact {
     @include utilities.breakpoint(md) {
       flex-grow: 2;
-    }
-  }
-}
-
-.socket {
-  &__menu {
-    @extend %no-ul-list;
-    display: flex;
-    flex-wrap: wrap;
-
-    li {
-      color: var(--uiowa-color-text-inverse);
-      font-size: variables.$small-font-size;
-      border-right: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-500);
-      margin-bottom: variables.$xsm;
-      @include utilities.padding($top: 0, $right: variables.$sm, $left: variables.$sm);
-
-      &:first-child {
-        flex-basis: 100%;
-        border-right: none;
-      }
-      &:nth-child(2) {
-        padding-left: 0;
-      }
-
-      &:last-child {
-        border-right: none;
-        @include utilities.padding($right: 0);
-      }
-
-      &:first-child {
-        @include utilities.padding($left: 0);
-      }
-
-      a {
-        text-decoration: none;
-        color: variables.$primary;
-        &:hover,
-        &:focus {
-          text-decoration: underline;
-        }
-      }
     }
   }
 }

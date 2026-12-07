@@ -11,6 +11,8 @@ import ExampleImage from '../media/ExampleImage.vue';
 import UidsBanner from '../banner/Banner.vue';
 import UidsBlockquote from '../blockquote/Blockquote.vue';
 import UidsIowaFooter from '../brand-footer/BrandFooter.vue';
+import FooterSocketExample from '../brand-footer/FooterSocketExample.js';
+import '../brand-footer/BrandFooter.stories.scss';
 import UidsButton from '../button/Button.vue';
 import UidsCard from '../card/Card.vue';
 import UidsGrid from '../grid/Grid.vue';
@@ -70,6 +72,7 @@ const Template = {
     components: {
       BrandBar, ExampleImage, UidsBanner, UidsBlockquote, UidsButton, UidsCard,
       UidsGrid, UidsGridItem, UidsIowaFooter, UidsMenu, UidsStat, UidsTable,
+      FooterSocketExample,
     },
     setup() {
       return { args, menuItems, programs };
@@ -183,17 +186,23 @@ const Template = {
           </div>
         </div>
 
-        <uids-iowa-footer :healthcare="false" site_name="College of Liberal Arts and Sciences">
-          <div class="footer__links">
-            <p>
-              000 Building Name<br>
-              Iowa City, Iowa 52242<br>
-              <a href="tel:319-000-0000">
-                <span class="fa-phone fas" role="presentation"></span> 319-000-0000
-              </a>
-            </p>
-          </div>
-        </uids-iowa-footer>
+        <!-- Story-only wrapper that scopes BrandFooter.stories.scss to the socket example. -->
+        <div class="sb-brand-footer-stories">
+          <uids-iowa-footer :healthcare="false" site_name="College of Liberal Arts and Sciences">
+            <div class="footer__links">
+              <p>
+                000 Building Name<br>
+                Iowa City, Iowa 52242<br>
+                <a href="tel:319-000-0000">
+                  <span class="fa-phone fas" role="presentation"></span> 319-000-0000
+                </a>
+              </p>
+            </div>
+            <template #socket>
+              <footer-socket-example />
+            </template>
+          </uids-iowa-footer>
+        </div>
       </main>
     `,
   }),
