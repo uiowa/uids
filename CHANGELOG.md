@@ -29,6 +29,9 @@ system built from UIDS should be able to catch up using this file alone.
   footer is at least 84.375rem wide, rather than the viewport. Below that, it keeps its
   1.25rem side margins. A footer narrower than the viewport, such as in a docs preview,
   no longer loses its side margins.
+- The space below the footer logo moved from the site name to the logo. `.logo--footer`
+  gains a 1rem bottom margin, and `.footer .site-name` loses its 1rem top margin. With a
+  site name the gap is unchanged; without one, slot content no longer touches the logo.
 
 ### Removed
 

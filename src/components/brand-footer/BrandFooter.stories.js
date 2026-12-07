@@ -118,7 +118,7 @@ export const WithSiteTitle = Template.bind({});
 WithSiteTitle.args = {
   ...Default.args,
   site_name: 'Brand Manual',
-  site_url: 'https://brand.uiowa.edu',
+  site_url: '#',
 };
 
 export const ContentExamples = Template.bind({});
