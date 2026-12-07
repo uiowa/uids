@@ -30,11 +30,6 @@ export default {
     // Example default slot content: the name of a component the templates register.
     default: {
       name: 'Content',
-      options: ['UserMenuExample'],
-      control: {
-        type: 'select',
-        labels: { UserMenuExample: 'User menu' },
-      },
     },
     size: {
       options: ['small', 'medium', 'large'],
@@ -69,84 +64,99 @@ export const Tokens = {
   tags: ['!autodocs', 'noAddonsDrawer'],
 };
 
-const Template = (args) => ({
-  components: { UidsIowaBar, UserMenuExample },
-  setup() {
-    return { args };
+const Template = {
+  render: (args) => ({
+    components: {UidsIowaBar, UserMenuExample},
+    setup() {
+      return { args };
+    },
+    template: `
+      <uids-iowa-bar
+        :healthcare="args.healthcare"
+        :size="args.size"
+        :site_name="args.site_name"
+        :site_url="args.site_url"
+        :site_name_element="args.site_name_element"
+      >${args.default}
+      </uids-iowa-bar>
+    `,
+  }),
+}
+
+export const Default = {
+  ...Template,
+  args: {
+    site_name: '',
+    site_url: '#',
+    site_name_element: 'h1',
+    size: 'large',
+    healthcare: false,
+    default: '',
   },
-  template: `
-    <uids-iowa-bar
-      :healthcare="args.healthcare"
-      :size="args.size"
-      :site_name="args.site_name"
-      :site_url="args.site_url"
-      :site_name_element="args.site_name_element"
-    >
-      <component v-if="args.default" :is="args.default" />
-    </uids-iowa-bar>
-  `,
-});
+}
 
-export const Default = Template.bind({});
-Default.args = {
-  site_name: '',
-  site_url: '#',
-  site_name_element: 'h1',
-  size: 'large',
-  healthcare: false,
-};
+export const Small = {
+  ...Template,
+  args: {
+    ...Default.args,
+    site_name: 'Brand',
+    size: 'small',
+  },
+}
 
-export const Small = Template.bind({});
-Small.args = {
-  ...Default.args,
-  site_name: 'Brand',
-  size: 'small',
-};
+export const Medium = {
+  ...Template,
+  args: {
+    ...Small.args,
+    size: 'medium',
+  },
+}
 
-export const Medium = Template.bind({});
-Medium.args = {
-  ...Small.args,
-  size: 'medium',
-};
-
-export const Large = Template.bind({});
-Large.args = {
-  ...Small.args,
-  size: 'large',
-};
+export const Large = {
+  ...Template,
+  args: {
+    ...Small.args,
+    size: 'large',
+  },
+}
 
 // The second row is story-only markup, styled in BrandBar.stories.scss,
 // recreating the removed `.iowa-bar__below` row. It is not part of UIDS.
-const ContentTemplate = (args) => ({
-  components: { UidsIowaBar, UserMenuExample },
-  setup() {
-    return { args };
-  },
-  template: `
-    <uids-iowa-bar
-      :healthcare="args.healthcare"
-      :size="args.size"
-      :site_name="args.site_name"
-      :site_url="args.site_url"
-      :site_name_element="args.site_name_element"
-    >
-      <component v-if="args.default" :is="args.default" />
-    </uids-iowa-bar>
-    <div class="sb-brand-bar-stories__row">
-      <div class="sb-brand-bar-stories__row-container">
-        <div class="site-name">Icon Browser</div>
+const ContentTemplate = {
+  render: (args) => ({
+    components: { UidsIowaBar, UserMenuExample },
+    setup() {
+      return { args };
+    },
+    template: `
+      <uids-iowa-bar
+        :healthcare="args.healthcare"
+        :size="args.size"
+        :site_name="args.site_name"
+        :site_url="args.site_url"
+        :site_name_element="args.site_name_element"
+      >${ args.default }
+      </uids-iowa-bar>
+      <div class="sb-brand-bar-stories__row">
+        <div class="sb-brand-bar-stories__row-container">
+          <div class="site-name">Icon Browser</div>
+        </div>
       </div>
-    </div>
-  `,
-});
+    `,
+  }),
+}
 
-export const WithParentSiteTitle = ContentTemplate.bind({});
-WithParentSiteTitle.args = {
-  ...Small.args,
-};
+export const WithParentSiteTitle = {
+  ...ContentTemplate,
+  args: {
+    ...Small.args,
+  },
+}
 
-export const ContentExamples = Template.bind({});
-ContentExamples.args = {
-  ...Small.args,
-  default: 'UserMenuExample',
-};
+export const UserMenu = {
+  ...ContentTemplate,
+  args: {
+    ...Small.args,
+    default: `<user-menu-example />`,
+  },
+}

@@ -208,7 +208,7 @@ const Template = {
             ${args.background_media}
           </template>
           <template #pre_title v-if="args.title"><span class="headline__heading" v-html="args.pre_title" ></span></template>
-          ${args.content}
+          ${ args.content }
         </uids-banner>
       </div>`,
   }),
@@ -220,7 +220,8 @@ export const BackgroundImage = {
     background: '',
     background_media: `<example-image />`,
     pre_title: 'University of Iowa',
-    content: '<p>A member of the <a href="/">Association</a> of American Universities since 1909 and the Big Ten Conference since 1899, the University of Iowa is home to one of the most acclaimed academic medical centers in the country, as well as globally recognized leadership in the study and craft of writing.</p>',
+    // content: '<p>A member of the <a href="/">Association</a> of American Universities since 1909 and the Big Ten Conference since 1899, the University of Iowa is home to one of the most acclaimed academic medical centers in the country, as well as globally recognized leadership in the study and craft of writing.</p>',
+    content: false,
     headline: HeadlineStories.Default.args,
     horizontal_alignment: 'left',
     vertical_alignment: 'center',
