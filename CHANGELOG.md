@@ -15,11 +15,11 @@ system built from UIDS should be able to catch up using this file alone.
   logo as `<div class="site-name">`; `site_url` wraps the name in a link. The default
   slot now follows the site name. Markup that put a `.site-name` in the default slot
   should pass `site_name` instead.
-- Footer `socket` slot, for the copyright and policy links. It renders below the
-  columns in its own `.footer__container.footer__socket`, only when the slot has
-  content. `.footer__socket` has 2rem top padding, so that space only shows with a
-  socket.
-- Footer `menus` slot, after `.footer__links--contact` in `.footer__container`, for
+- Footer `bottom` slot, for the copyright and policy links. It renders below the
+  columns in its own `.footer__container.footer__bottom`, only when the slot has
+  content. `.footer__bottom` has 2rem top padding, so that space only shows when the
+  slot has content.
+- Footer `right` slot, after `.footer__links--contact` in `.footer__container`, for
   footer menus. Wrap each menu in `.footer__links` to lay it out as a column beside the
   contact section.
 
@@ -54,13 +54,14 @@ system built from UIDS should be able to catch up using this file alone.
 - The footer's columns are spaced with gaps instead of margins. `.footer__container--flex`
   is a flex column with a 2rem row gap below md, and a wrapping row with its 1rem column
   gap at md and up, as before. `.footer__links` loses its 2rem bottom margin, and its
-  flex sizing (`flex: 1 1 0`) now applies only at md and up. Without a socket, the last
-  stacked column no longer adds 2rem above the footer's bottom padding.
+  flex sizing (`flex: 1 1 0`) now applies only at md and up. Without bottom slot
+  content, the last stacked column no longer adds 2rem above the footer's bottom
+  padding.
 - The space below the footer logo moved from the site name to the logo. `.logo--footer`
   gains a 1rem bottom margin when something follows it (`.logo--footer:not(:last-child)`),
   and `.footer .site-name` loses its 1rem top margin. With a site name the gap is
   unchanged; without one, slot content no longer touches the logo. A logo alone in its
-  column has no bottom margin, so it doesn't add to the socket's top padding.
+  column has no bottom margin, so it doesn't add to the bottom slot's top padding.
 - The footer sets its default type on `.footer`: `--uiowa-typography-body-font-size`
   and 1.5 line height, which links and other text inherit. Text in the footer outside a
   paragraph, or anything else that doesn't set its own size, was the page's base size
@@ -80,7 +81,7 @@ system built from UIDS should be able to catch up using this file alone.
   list no longer uses `.menu`, so `menu.css` no longer turns it into a vertical menu.
 - The footer's built-in socket (`.socket` with the © year line and the Privacy Notice,
   UI Nondiscrimination Statement, and Accessibility links). Pass that content in the
-  `socket` slot.
+  `bottom` slot.
 - The footer's `.socket__menu` styles: an unstyled flex row that wraps; items with
   inverse color, `--uiowa-typography-size-small`, a `--uiowa-stroke-width-default`
   `--uiowa-color-neutral-500` right border, a 0.25rem bottom margin, and 0.5rem side

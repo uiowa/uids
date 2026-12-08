@@ -198,7 +198,7 @@ const Template = {
                 </a>
               </p>
             </div>
-            <template #socket>
+            <template #bottom>
               <footer-socket-example />
             </template>
           </uids-iowa-footer>

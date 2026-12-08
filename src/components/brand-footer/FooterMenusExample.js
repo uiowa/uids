@@ -1,5 +1,5 @@
 /**
- * Story-only footer menus for the brand footer's menus slot, modelled on the
+ * Story-only footer menus for the brand footer's right slot, modelled on the
  * SiteNow footer primary, secondary, and tertiary menus. The footer's
  * `.footer__links` styles lay out each menu as a column; everything else is
  * styled by BrandFooter.stories.scss. Not part of UIDS.

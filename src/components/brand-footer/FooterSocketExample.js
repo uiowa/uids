@@ -1,5 +1,5 @@
 /**
- * Story-only copyright and policy links for the brand footer's socket slot.
+ * Story-only copyright and policy links for the brand footer's bottom slot.
  * Styled by BrandFooter.stories.scss. Not part of UIDS.
  */
 export default {
@@ -8,8 +8,8 @@ export default {
     return { year: new Date().getFullYear() };
   },
   template: `
-    <div class="sb-brand-footer-stories__socket">
-      <ul class="sb-brand-footer-stories__socket-menu">
+    <div class="sb-brand-footer-stories__bottom">
+      <ul class="sb-brand-footer-stories__bottom-menu">
         <li>© {{ year }} The University of Iowa</li>
         <li>
           <a href="https://uiowa.edu/privacy">Privacy Notice</a>

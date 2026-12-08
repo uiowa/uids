@@ -46,9 +46,9 @@ export default {
         },
       },
     },
-    // Example socket slot content: the name of a component the templates register.
-    socket: {
-      name: 'Socket',
+    // Example bottom slot content: the name of a component the templates register.
+    bottom: {
+      name: 'Bottom',
       options: ['FooterSocketExample'],
       control: {
         type: 'select',
@@ -57,9 +57,9 @@ export default {
         },
       },
     },
-    // Example menus slot content: the name of a component the templates register.
-    menus: {
-      name: 'Menus',
+    // Example right slot content: the name of a component the templates register.
+    right: {
+      name: 'Right',
       options: ['FooterMenusExample'],
       control: {
         type: 'select',
@@ -104,11 +104,11 @@ const Template = (args) => ({
   template: `
     <uids-iowa-footer :site_name="args.site_name" :site_url="args.site_url" :healthcare="args.healthcare">
       <component v-if="args.default" :is="args.default" />
-      <template v-if="args.socket" #socket>
-        <component :is="args.socket" />
+      <template v-if="args.bottom" #bottom>
+        <component :is="args.bottom" />
       </template>
-      <template #menus>
-        <component v-if="args.menus" :is="args.menus" />
+      <template #right>
+        <component v-if="args.right" :is="args.right" />
       </template>
     </uids-iowa-footer>
   `,
@@ -118,7 +118,7 @@ export const Default = Template.bind({});
 Default.args = {
   site_name: '',
   site_url: '',
-  socket: 'FooterSocketExample',
+  bottom: 'FooterSocketExample',
   healthcare: false,
 };
 
@@ -133,7 +133,7 @@ export const ContentExamples = Template.bind({});
 ContentExamples.args = {
   ...WithSiteTitle.args,
   default: 'FooterContactExample',
-  menus: 'FooterMenusExample',
+  right: 'FooterMenusExample',
 };
 
 // TEMPORARY: a bare paragraph in the contact section, for checking the

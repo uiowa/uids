@@ -56,12 +56,12 @@ export default {
         <!-- @slot Default slot shows content below the site name. -->
         <slot></slot>
       </div>
-      <!-- @slot Menus slot shows content beside the contact section, such as footer menus. -->
-      <slot name="menus"></slot>
+      <!-- @slot Right slot shows content beside the contact section, such as footer menus. -->
+      <slot name="right"></slot>
     </div>
-    <div v-if="$slots.socket" class="footer__container footer__socket">
-      <!-- @slot Socket slot shows content below the rest of the footer, such as copyright and policy links. -->
-      <slot name="socket"></slot>
+    <div v-if="$slots.bottom" class="footer__container footer__bottom">
+      <!-- @slot Bottom slot shows content below the rest of the footer, such as copyright and policy links. -->
+      <slot name="bottom"></slot>
     </div>
   </footer>
 </template>
