@@ -29,7 +29,7 @@ system built from UIDS should be able to catch up using this file alone.
 | --- | --- |
 | Brand footer | `brand-footer.background`, `font-size`, `line-height`; `brand-footer.text.color`, `font-weight`; `brand-footer.link.color`, `font-weight`; `brand-footer.site-name.color`, `font-weight`, `font-size`, `line-height` |
 | Text color | `color.text.inverse-subtle` (`color.neutral.175`), secondary text on black surfaces, used by `brand-footer.text.color` |
-| Line height | `typography.line-height.150` (1.5), used by `brand-footer.line-height` so footer text keeps its line height of 1.5 |
+| Line height | `typography.line-height.150` (1.5), used by `brand-footer.line-height` so footer text keeps its line height of 1.5; `typography.line-height.115` (1.15), used by `brand-footer.site-name.line-height` so the site name keeps its line height of 1.15 |
 
 - The `brand-footer.*` tokens are in `dist/components/brand-footer.css`, and once in
   `dist/uids.css`.
@@ -157,7 +157,9 @@ system built from UIDS should be able to catch up using this file alone.
   md). Tab sizes are unchanged. The Health Care logo moves: below md, 1px up; at md,
   3.7px right and, outside the brand bar, 3.5px down. Other logos move by half a pixel
   or less. Styles that set padding on `.logo--tab` now shrink the area the logo centers
-  in.
+  in. Outside the tab, the block icon no longer leaves the text baseline's space below
+  it, so the footer logo (`.logo--footer`) is about 4px shorter, and everything below it
+  moves up by that much.
 - The brand bar no longer sets padding on the logo tab, except `padding-top: 7px` at the
   page container on the default bar (was `27px 20px 20px`), which keeps the logo 27px
   from the top of the hanging tab. Removed: `padding-top: 27px` at md on the Health Care
