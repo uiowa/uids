@@ -48,7 +48,7 @@ export default {
         <!-- @slot Default slot shows content below the site name. -->
         <slot></slot>
       </div>
-      <!-- @slot Right slot shows content beside the contact section, such as footer menus. -->
+      <!-- @slot Right slot shows content beside the main column, such as footer menus. -->
       <slot name="right"></slot>
     </div>
     <div v-if="$slots.bottom" class="footer__container footer__bottom">
