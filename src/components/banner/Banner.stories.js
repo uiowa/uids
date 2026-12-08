@@ -208,7 +208,7 @@ const Template = {
             ${args.background_media}
           </template>
           <template #pre_title v-if="args.title"><span class="headline__heading" v-html="args.pre_title" ></span></template>
-          ${ args.content }
+          ${args.content}
         </uids-banner>
       </div>`,
   }),

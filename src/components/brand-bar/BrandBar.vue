@@ -1,5 +1,5 @@
 <script lang="ts">
-import { computed, Comment, Fragment, Text, type VNode, useSlots } from 'vue';
+import { computed } from 'vue';
 import '../../scss/components/brand-bar.scss';
 import UidsLogo, { logoUrl } from '../logo/Logo.vue';
 
@@ -67,9 +67,6 @@ export default {
       return classes;
     });
 
-    // Make slots available in the component as $slots.
-    useSlots();
-
     return {
       getClasses,
       logoUrl,
@@ -89,6 +86,7 @@ export default {
         <template v-else>{{ site_name }}</template>
       </component>
       <div class="iowa-bar__content" v-if="$slots.default">
+        <!-- @slot Default slot shows content after the site name. -->
         <slot></slot>
       </div>
     </div>
