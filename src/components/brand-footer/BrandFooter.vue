@@ -1,5 +1,4 @@
 <script lang="ts">
-import { computed } from "vue";
 import '../../scss/components/brand-footer.scss';
 import UidsLogo, { logoUrl } from '../logo/Logo.vue';
 
@@ -21,23 +20,16 @@ export default {
       type: String,
       default: '',
     },
+    /**
+     * Determines whether to use the healthcare version of the IOWA Logo.
+     */
     healthcare: {
       type: Boolean,
       default: false,
     },
-
   },
-  setup(props, context) {
-    /**
-     * Get computed classes based on properties of the component.
-     */
-    const getClasses = computed(() => {
-      let classes = ['footer'];
-      return classes;
-    });
-
+  setup() {
     return {
-      getClasses,
       logoUrl,
     };
   },
@@ -45,7 +37,7 @@ export default {
 </script>
 
 <template>
-  <footer :class="getClasses">
+  <footer class="footer">
     <div class="footer__container footer__container--flex">
       <div class="footer__column footer__column--main">
         <uids-logo :healthcare="healthcare" :url="logoUrl(healthcare)" context="footer"></uids-logo>
