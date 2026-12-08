@@ -1,7 +1,6 @@
 // University of Iowa theme for Qualtrics surveys (New Survey Taking Experience).
 // Compiles to dist/qualtrics.css. See "Qualtrics theme" in README.md.
 
-@use 'sass:list';
 @use 'sass:math';
 @use 'abstracts/variables';
 @use 'abstracts/utilities';
@@ -18,7 +17,9 @@ $qx-gutter: 3rem;
 $qx-gutter-phone: 1rem;
 $qx-canvas: 45rem + $qx-gutter * 2;
 
-$wordmark-ratio: math.div(logo-art.$iowa-wordmark-width, logo-art.$iowa-wordmark-height);
+// The wordmark at its size in the narrow IOWA bar.
+$wordmark-height: variables.$logo-icon-narrow-height;
+$wordmark-width: $wordmark-height * math.div(logo-art.$iowa-wordmark-width, logo-art.$iowa-wordmark-height);
 
 // Qualtrics has most of its color variables twice, as --name and --name-on-bg.
 @mixin qx-pair($name, $value) {
@@ -46,14 +47,6 @@ html:root:root {
   --qx-bar-line: transparent;
   --qx-tab: #{variables.$secondary};
   --qx-iowa: #{variables.$uiowa-gold};
-
-  --qx-bar-height: #{variables.$iowa-bar-height};
-  --qx-tab-width: #{variables.$logo-tab-width};
-  --qx-tab-height: #{variables.$logo-tab-height};
-  --qx-tab-padding-top: #{list.nth(variables.$logo-tab-padding-in-bar, 1)};
-  --qx-tab-padding-side: #{list.nth(variables.$logo-tab-padding-in-bar, 2)};
-  --qx-iowa-height: #{variables.$logo-icon-height};
-  --qx-iowa-width: #{variables.$logo-icon-height * $wordmark-ratio};
 
   --qx-gutter: #{$qx-gutter};
   --qx-inset: max(var(--qx-gutter), calc((100% - #{$qx-canvas}) / 2 + var(--qx-gutter)));
@@ -118,16 +111,9 @@ html:root:root {
   @include qx-pair(colors-primary-for-border, var(--uiowa-color-hairline));
 }
 
-// Phones get the narrow IOWA bar.
+// Phones keep the bar and take a narrower gutter and a smaller gap under the bar.
 @media (max-width: #{$qx-phone}) {
   html:root:root {
-    --qx-bar-height: #{variables.$iowa-bar-narrow-height};
-    --qx-tab-width: #{variables.$logo-tab-narrow-width};
-    --qx-tab-height: #{variables.$logo-tab-narrow-height};
-    --qx-tab-padding-top: #{variables.$logo-tab-narrow-padding};
-    --qx-tab-padding-side: #{variables.$logo-tab-narrow-padding};
-    --qx-iowa-height: #{variables.$logo-icon-narrow-height};
-    --qx-iowa-width: #{variables.$logo-icon-narrow-height * $wordmark-ratio};
     --qx-gutter: #{$qx-gutter-phone};
     --qx-bar-gap: var(--uiowa-space-200);
   }
@@ -144,15 +130,18 @@ html:root:root[data-mode='dark'] {
 }
 
 // ---- IOWA bar ------------------------------------------------------------------------
-// The bar is Qualtrics' logo container at full width. Its side padding puts the tab on
-// the left edge of the content column.
+// The narrow IOWA bar at every width, with no site name. The bar is Qualtrics' logo
+// container at full width. Its side padding puts the tab on the left edge of the content
+// column.
 
 #page #logo-container {
   position: relative;
   z-index: 2;
   align-items: flex-start;
   width: 100%;
-  height: var(--qx-bar-height);
+  height: variables.$iowa-bar-narrow-height;
+  // The tab hangs below the bar into this space.
+  margin-bottom: var(--qx-bar-gap);
   padding: 0 var(--qx-inset);
   background: var(--qx-bar);
   box-shadow: inset 0 calc(var(--uiowa-stroke-width-default) * -1) 0 var(--qx-bar-line);
@@ -164,8 +153,8 @@ html:root:root[data-mode='dark'] {
     z-index: -1;
     top: 0;
     left: var(--qx-inset);
-    width: var(--qx-tab-width);
-    height: var(--qx-tab-height);
+    width: variables.$logo-tab-narrow-width;
+    height: variables.$logo-tab-narrow-height;
     background: var(--qx-tab);
   }
 
@@ -182,14 +171,14 @@ html:root:root[data-mode='dark'] {
   img {
     flex: none;
     box-sizing: border-box;
-    width: var(--qx-iowa-width);
+    width: $wordmark-width;
     max-width: none;
     // Qualtrics sets img { height: auto !important }.
-    height: var(--qx-iowa-height) !important;
+    height: $wordmark-height !important;
     max-height: none;
-    margin: var(--qx-tab-padding-top) var(--qx-tab-padding-side) 0;
+    margin: variables.$logo-tab-narrow-padding variables.$logo-tab-narrow-padding 0;
     // Hides the logo uploaded to the theme.
-    padding: 0 0 0 var(--qx-iowa-width);
+    padding: 0 0 0 $wordmark-width;
     background-color: var(--qx-iowa);
     -webkit-mask: logo-art.iowa-wordmark-mask() center / 100% 100% no-repeat;
     mask: logo-art.iowa-wordmark-mask() center / 100% 100% no-repeat;
@@ -205,7 +194,6 @@ html:root:root[data-mode='dark'] {
   max-width: $qx-canvas;
 }
 
-#page #header-container,
 #page #footer,
 #page #navigation,
 #page #progress-bar.floating {
@@ -213,9 +201,10 @@ html:root:root[data-mode='dark'] {
   padding-left: var(--qx-gutter);
 }
 
-// The tab hangs below the bar into this space.
-#page #progress-bar.floating {
-  margin-top: var(--qx-bar-gap);
+// Qualtrics styles the survey header with #page too, so :root breaks the tie.
+:root #page #header-container {
+  min-height: 0;
+  padding: 0 var(--qx-gutter) var(--uiowa-space-200);
 }
 
 #page #survey-canvas {
@@ -224,10 +213,23 @@ html:root:root[data-mode='dark'] {
 
 // ---- Text ------------------------------------------------------------------------------
 
-// Survey title: the Header field.
-#page #header {
+// The Header field: the survey's title, then any paragraphs of body text.
+:root #page #header {
   @include utilities.h3;
   color: var(--uiowa-color-text);
+
+  :is(h1, h2, h3) {
+    margin: 0;
+    font: inherit;
+  }
+
+  p {
+    margin: var(--uiowa-space-50) 0 0;
+    font-family: variables.$font-family-sans-serif;
+    font-size: variables.$base-font-size;
+    font-weight: variables.$font-weight-normal;
+    line-height: var(--uiowa-typography-body-line-height);
+  }
 }
 
 // A question is the label of its answers.

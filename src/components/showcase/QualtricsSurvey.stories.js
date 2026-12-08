@@ -29,9 +29,10 @@ export default {
 // A stand-in for a Qualtrics survey page (New Survey Taking Experience): the ids and
 // classes the theme styles, and the few rules of Qualtrics' own stylesheet they sit on.
 //
-// Two parts are assumptions about Qualtrics: the text entry question's markup, built from
-// the class names in its stylesheet (te, text-input), and a custom Next label being
-// repeated in aria-label, as the default label is.
+// Three parts are assumptions about Qualtrics: the text entry question's markup, built from
+// the class names in its stylesheet (te, text-input); a custom Next label being repeated in
+// aria-label, as the default label is; and the survey header sitting between the logo and
+// the progress bar, with a heading and a paragraph typed into the Header field.
 const standInCss = `
   * { margin: 0; padding: 0; }
   html { box-sizing: border-box; background: var(--background-color, #fff); }
@@ -45,6 +46,8 @@ const standInCss = `
 
   #logo-container { display: flex; padding: 1.5rem; margin: 0 auto; width: 100%; }
   #logo-container img { max-height: 6.25rem; }
+  #page #header { color: var(--palettes-text-1-on-bg); font-size: 1.25rem; line-height: 1.75rem; }
+  #page #header-container { margin: 0 auto; min-height: 5rem; padding: 1.25rem 1.5rem; width: 100%; }
   #progress-bar { color: var(--palettes-text-1-on-bg); }
   #progress-bar.floating { margin: 0 auto; width: 100%; }
   #progress-bar.progress-bar-verbose { margin-bottom: .375rem; }
@@ -81,10 +84,10 @@ const standInCss = `
   #navigation #next-button svg { fill: var(--mixes-primary-2); }
 
   @media (min-width: 64rem) {
-    #logo-container, #progress-bar.floating, #survey-canvas { width: 64rem; }
+    #logo-container, #progress-bar.floating, #survey-canvas, #page #header-container { width: 64rem; }
   }
   @media (max-width: 30rem) {
-    #logo-container, #navigation { padding: 1rem; }
+    #logo-container, #navigation, #page #header-container { padding: 1rem; }
     #contents .transition-content { padding: 0; }
     .question .question-error-wrapper { padding: 1rem 0; }
     .question .question-error-wrapper .shadowbox-inner { padding: 0 1rem; }
@@ -115,6 +118,10 @@ const page = (nextText) => `
   <div id="page">
     <header>
       <div class="position-left" id="logo-container"><img alt="logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+      <div id="header-container"><div id="header">
+        <h1>Pre-Approval Form</h1>
+        <p>Use this form to ask for approval before you start. It takes about five minutes.</p>
+      </div></div>
       <div class="progress-bar-top progress-bar-verbose floating" id="progress-bar">
         <progress aria-label="Survey Completion" class="a11y-only" max="100" value="40"></progress>
         <div id="progress-bar-fill"><div style="width: 40%;"></div></div>
