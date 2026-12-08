@@ -47,7 +47,7 @@ export default {
 <template>
   <footer :class="getClasses">
     <div class="footer__container footer__container--flex">
-      <div class="footer__links footer__links--contact">
+      <div class="footer__column footer__column--main">
         <uids-logo :healthcare="healthcare" :url="logoUrl(healthcare)" context="footer"></uids-logo>
         <div v-if="site_name" class="site-name">
           <a v-if="site_url" :href="site_url">{{ site_name }}</a>

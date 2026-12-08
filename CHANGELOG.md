@@ -19,9 +19,9 @@ system built from UIDS should be able to catch up using this file alone.
   columns in its own `.footer__container.footer__bottom`, only when the slot has
   content. `.footer__bottom` has 2rem top padding, so that space only shows when the
   slot has content.
-- Footer `right` slot, after `.footer__links--contact` in `.footer__container`, for
-  footer menus. Wrap each menu in `.footer__links` to lay it out as a column beside the
-  contact section.
+- Footer `right` slot, after `.footer__column--main` in `.footer__container`, for
+  footer menus. Wrap each menu in `.footer__column` to lay it out as a column beside the
+  main column.
 
 #### Design tokens
 
@@ -53,10 +53,10 @@ system built from UIDS should be able to catch up using this file alone.
 - The footer keeps its 2.5rem bottom padding at md and up. It was 0 there.
 - The footer's columns are spaced with gaps instead of margins. `.footer__container--flex`
   is a flex column with a 2rem row gap below md, and a wrapping row with its 1rem column
-  gap at md and up, as before. `.footer__links` loses its 2rem bottom margin, and its
-  flex sizing (`flex: 1 1 0`) now applies only at md and up. Without bottom slot
-  content, the last stacked column no longer adds 2rem above the footer's bottom
-  padding.
+  gap at md and up, as before. `.footer__column` (was `.footer__links`) loses its 2rem
+  bottom margin, and its flex sizing (`flex: 1 1 0`) now applies only at md and up.
+  Without bottom slot content, the last stacked column no longer adds 2rem above the
+  footer's bottom padding.
 - The space below the footer logo moved from the site name to the logo. `.logo--footer`
   gains a 1rem bottom margin when something follows it (`.logo--footer:not(:last-child)`),
   and `.footer .site-name` loses its 1rem top margin. With a site name the gap is
@@ -66,6 +66,10 @@ system built from UIDS should be able to catch up using this file alone.
   and 1.5 line height, which links and other text inherit. Text in the footer outside a
   paragraph, or anything else that doesn't set its own size, was the page's base size
   at 1.15 line height. Set sizes on containers, not links; links follow their container.
+- The footer's column classes are renamed, since they no longer style links:
+  `.footer__links` is now `.footer__column`, and `.footer__links--contact`, the column
+  with the logo, site name, and default slot, is now `.footer__column--main`. Markup
+  that uses the old classes loses its column sizing at md and up.
 
 ### Removed
 
