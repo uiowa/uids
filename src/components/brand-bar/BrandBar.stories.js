@@ -66,7 +66,7 @@ export const Tokens = {
 
 const Template = {
   render: (args) => ({
-    components: {UidsIowaBar, UserMenuExample},
+    components: { UidsIowaBar, UserMenuExample },
     setup() {
       return { args };
     },
@@ -81,7 +81,7 @@ const Template = {
       </uids-iowa-bar>
     `,
   }),
-}
+};
 
 export const Default = {
   ...Template,
@@ -93,7 +93,7 @@ export const Default = {
     healthcare: false,
     default: '',
   },
-}
+};
 
 export const Small = {
   ...Template,
@@ -102,7 +102,7 @@ export const Small = {
     site_name: 'Brand',
     size: 'small',
   },
-}
+};
 
 export const Medium = {
   ...Template,
@@ -110,7 +110,7 @@ export const Medium = {
     ...Small.args,
     size: 'medium',
   },
-}
+};
 
 export const Large = {
   ...Template,
@@ -118,7 +118,7 @@ export const Large = {
     ...Small.args,
     size: 'large',
   },
-}
+};
 
 // The second row is story-only markup, styled in BrandBar.stories.scss,
 // recreating the removed `.iowa-bar__below` row. It is not part of UIDS.
@@ -135,7 +135,7 @@ const ContentTemplate = {
         :site_name="args.site_name"
         :site_url="args.site_url"
         :site_name_element="args.site_name_element"
-      >${ args.default }
+      >${args.default}
       </uids-iowa-bar>
       <div class="sb-brand-bar-stories__row">
         <div class="sb-brand-bar-stories__row-container">
@@ -144,14 +144,14 @@ const ContentTemplate = {
       </div>
     `,
   }),
-}
+};
 
 export const WithParentSiteTitle = {
   ...ContentTemplate,
   args: {
     ...Small.args,
   },
-}
+};
 
 export const UserMenu = {
   ...ContentTemplate,
@@ -159,4 +159,4 @@ export const UserMenu = {
     ...Small.args,
     default: `<user-menu-example />`,
   },
-}
+};
