@@ -11,7 +11,7 @@ import ExampleImage from '../media/ExampleImage.vue';
 import UidsBanner from '../banner/Banner.vue';
 import UidsBlockquote from '../blockquote/Blockquote.vue';
 import UidsIowaFooter from '../brand-footer/BrandFooter.vue';
-import FooterSocketExample from '../brand-footer/FooterSocketExample.js';
+import FooterSocketExample from './FooterSocketExample.js';
 import '../brand-footer/BrandFooter.stories.scss';
 import UidsButton from '../button/Button.vue';
 import UidsCard from '../card/Card.vue';

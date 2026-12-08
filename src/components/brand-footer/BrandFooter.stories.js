@@ -1,7 +1,7 @@
 import UidsIowaFooter from './BrandFooter.vue';
-import FooterContactExample from './FooterContactExample.js';
-import FooterSocketExample from './FooterSocketExample.js';
-import FooterMenusExample from './FooterMenusExample.js';
+import FooterContactExample from '../showcase/FooterContactExample.js';
+import FooterSocketExample from '../showcase/FooterSocketExample.js';
+import FooterMenusExample from '../showcase/FooterMenusExample.js';
 import BrandFooterDocs from './BrandFooterDocs.mdx';
 import brandFooterTokens from '../../tokens/components/brand-footer.json';
 import { componentTokensStory } from '../tokens/componentTokens.js';
@@ -36,7 +36,7 @@ export default {
     },
     // Example default slot content: the name of a component the templates register.
     default: {
-      name: 'Content',
+      name: 'Content slot example',
       options: ['FooterContactExample', 'FooterParentSiteNameExample'],
       control: {
         type: 'select',
@@ -48,7 +48,7 @@ export default {
     },
     // Example bottom slot content: the name of a component the templates register.
     bottom: {
-      name: 'Bottom',
+      name: 'Bottom slot example',
       options: ['FooterSocketExample'],
       control: {
         type: 'select',
@@ -59,7 +59,7 @@ export default {
     },
     // Example right slot content: the name of a component the templates register.
     right: {
-      name: 'Right',
+      name: 'Right slot example',
       options: ['FooterMenusExample'],
       control: {
         type: 'select',
