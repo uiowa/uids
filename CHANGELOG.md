@@ -23,7 +23,25 @@ system built from UIDS should be able to catch up using this file alone.
   footer menus. Wrap each menu in `.footer__links` to lay it out as a column beside the
   contact section.
 
+#### Design tokens
+
+| Group | Tokens |
+| --- | --- |
+| Brand footer | `brand-footer.background`, `font-size`, `line-height`; `brand-footer.text.color`, `font-weight`; `brand-footer.link.color`, `font-weight`; `brand-footer.site-name.color`, `font-weight`, `font-size`, `line-height` |
+| Text color | `color.text.inverse-subtle` (`color.neutral.175`), secondary text on black surfaces, used by `brand-footer.text.color` |
+| Line height | `typography.line-height.150` (1.5), used by `brand-footer.line-height` so footer text keeps its line height of 1.5 |
+
+- The `brand-footer.*` tokens are in `dist/components/brand-footer.css`, and once in
+  `dist/uids.css`.
+
 ### Changed
+
+- The footer takes its colors and type from the `brand-footer.*` tokens. Footer
+  paragraphs (`.footer p`) are `color.text.inverse-subtle`, #D8DADC (was #ccc), at
+  light weight, 300 (was 100; Roboto is loaded from 300, so it rendered at 300). The
+  footer site name (`.footer .site-name`) is 1.65rem (was 1.7rem), from the font-size
+  scale. The footer's default font size references `--uiowa-typography-font-size-120`
+  (was `--uiowa-typography-body-font-size`); the computed size is unchanged.
 
 - A linked footer site name (`.footer .site-name a`) keeps the site name's heavy weight
   (900). It was 400, from the footer's link styles.

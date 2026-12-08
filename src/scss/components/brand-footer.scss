@@ -1,20 +1,21 @@
 @use '../abstracts/variables';
 @use '../abstracts/utilities';
+@use '../abstracts/tokens/brand-footer';
 
 .footer {
   container: footer / inline-size;
   position: relative;
-  background: variables.$secondary;
+  background: var(--uiowa-brand-footer-background);
   @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: variables.$xlg, $left: 0);
   // Default type for everything in the footer. Set sizes on blocks, not links:
   // links inherit from whatever contains them.
-  font-size: var(--uiowa-typography-body-font-size);
-  line-height: 1.5;
+  font-size: var(--uiowa-brand-footer-font-size);
+  line-height: var(--uiowa-brand-footer-line-height);
 
   a {
-    color: variables.$primary;
+    color: var(--uiowa-brand-footer-link-color);
     text-decoration: none;
-    font-weight: variables.$font-weight-normal;
+    font-weight: var(--uiowa-brand-footer-link-font-weight);
     &:hover,
     &:focus {
       text-decoration: underline;
@@ -22,23 +23,23 @@
   }
 
   p {
-    color: #ccc;
+    color: var(--uiowa-brand-footer-text-color);
     // Base `p` sets its own line height, so this one can't inherit.
-    line-height: 1.5;
-    font-weight: 100;
+    line-height: var(--uiowa-brand-footer-line-height);
+    font-weight: var(--uiowa-brand-footer-text-font-weight);
     margin-top: variables.$sm-md;
   }
 
   // Override site-name when it is displayed in the footer.
   .site-name {
-    color: var(--uiowa-color-text-inverse);
-    font-size: 1.7rem;
-    line-height: 1;
-    font-weight: variables.$font-weight-heavy;
+    color: var(--uiowa-brand-footer-site-name-color);
+    font-size: var(--uiowa-brand-footer-site-name-font-size);
+    line-height: var(--uiowa-brand-footer-site-name-line-height);
+    font-weight: var(--uiowa-brand-footer-site-name-font-weight);
     margin-bottom: variables.$xsm;
 
     a {
-      color: var(--uiowa-color-text-inverse);
+      color: inherit;
       font-weight: inherit;
       text-decoration: none;
       &:hover,

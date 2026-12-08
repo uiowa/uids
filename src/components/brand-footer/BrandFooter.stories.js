@@ -3,6 +3,8 @@ import FooterContactExample from './FooterContactExample.js';
 import FooterSocketExample from './FooterSocketExample.js';
 import FooterMenusExample from './FooterMenusExample.js';
 import BrandFooterDocs from './BrandFooterDocs.mdx';
+import brandFooterTokens from '../../tokens/components/brand-footer.json';
+import { componentTokensStory } from '../tokens/componentTokens.js';
 import './BrandFooter.stories.scss';
 
 // Story-only parent site name, then the contact information, for the default slot.
@@ -83,6 +85,12 @@ export default {
       page: BrandFooterDocs,
     },
   },
+};
+
+// First, so it sits right under Docs.
+export const Tokens = {
+  ...componentTokensStory(brandFooterTokens),
+  tags: ['!autodocs', 'noAddonsDrawer'],
 };
 
 const Template = (args) => ({
