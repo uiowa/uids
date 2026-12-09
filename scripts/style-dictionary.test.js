@@ -177,6 +177,13 @@ describe('component token partials', () => {
     expect(css).toContain('--uiowa-logo-background:');
     expect(css).not.toContain('--uiowa-color-background-gold:');
   });
+
+  it('compiles brand-footer.scss with its own tokens', () => {
+    const { css } = sass.compile(join(repository, 'src/scss/components/brand-footer.scss'), { logger: sass.Logger.silent });
+
+    expect(css).toContain('--uiowa-brand-footer-background:');
+    expect(css).not.toContain('--uiowa-color-background-black:');
+  });
 });
 
 describe('breakpointRem', () => {

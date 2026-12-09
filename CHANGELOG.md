@@ -40,8 +40,7 @@ system built from UIDS should be able to catch up using this file alone.
   paragraphs (`.footer p`) are `color.text.inverse-subtle`, #D8DADC (was #ccc), at
   light weight, 300 (was 100; Roboto is loaded from 300, so it rendered at 300). The
   footer site name (`.footer .site-name`) is 1.65rem (was 1.7rem), from the font-size
-  scale. The footer's default font size references `--uiowa-typography-font-size-120`
-  (was `--uiowa-typography-body-font-size`); the computed size is unchanged.
+  scale.
 
 - A linked footer site name (`.footer .site-name a`) keeps the site name's heavy weight
   (900). It was 400, from the footer's link styles.
@@ -62,10 +61,11 @@ system built from UIDS should be able to catch up using this file alone.
   and `.footer .site-name` loses its 1rem top margin. With a site name the gap is
   unchanged; without one, slot content no longer touches the logo. A logo alone in its
   column has no bottom margin, so it doesn't add to the bottom slot's top padding.
-- The footer sets its default type on `.footer`: `--uiowa-typography-body-font-size`
-  and 1.5 line height, which links and other text inherit. Text in the footer outside a
-  paragraph, or anything else that doesn't set its own size, was the page's base size
-  at 1.15 line height. Set sizes on containers, not links; links follow their container.
+- The footer sets its default type on `.footer`: `--uiowa-typography-font-size-120`
+  (1.2rem) and 1.5 line height (was the page's 1rem and 1.15), which links and other text
+  inherit. It only shows in content that doesn't set its own size, such as a bare `<div>`
+  or `<span>`; paragraphs, menus, and bottom slot content look the same. Set sizes on
+  containers, not links; links follow their container.
 - The footer's column classes are renamed, since they no longer style links:
   `.footer__links` is now `.footer__column`, and `.footer__links--contact`, the column
   with the logo, site name, and default slot, is now `.footer__column--main`. Markup
