@@ -1,24 +1,30 @@
+import { execFileSync } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { mergeConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import { TOKEN_SOURCE, isTokenSource, tokenBuilder } from '../scripts/token-watch.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const tokenSource = join(root, 'src/tokens');
 
 // src/tokens/** is JSON, so nothing imports it and Vite never sees it change. Watching it
 // here regenerates the Sass partials, which are in the module graph, so a token edit
 // reloads the same way a Sass edit does. Adding or deleting a component token file
-// rebuilds too, so its partial is created or pruned without a restart. The build runs
-// in the background, so the dev server keeps serving while it does.
+// rebuilds too, so its partial is created or pruned without a restart.
 const tokenEvents = new Set(['add', 'change', 'unlink']);
 
 const watchTokens = {
   name: 'uids-watch-tokens',
   apply: 'serve',
   configureServer(server) {
-    const rebuild = tokenBuilder({
-      onError: (message) => server.config.logger.error(`tokens: ${message}`),
-    });
-    server.watcher.add(TOKEN_SOURCE);
+    server.watcher.add(tokenSource);
     server.watcher.on('all', (event, file) => {
-      if (tokenEvents.has(event) && isTokenSource(file)) rebuild();
+      if (!tokenEvents.has(event) || !file.startsWith(tokenSource)) return;
+      try {
+        execFileSync('yarn', ['build:tokens'], { cwd: root, stdio: 'pipe' });
+      } catch (error) {
+        server.config.logger.error(`tokens: ${error.stderr?.toString().trim() || error.message}`);
+      }
     });
   },
 };
