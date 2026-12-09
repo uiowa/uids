@@ -1,8 +1,9 @@
 import { computed } from 'vue';
 import theme from '../../scss/qualtrics.scss?inline';
 
-// Qualtrics' default label for the Next button.
+// Qualtrics' default labels for the Next and Previous buttons.
 const ARROW = ' → ';
+const BACK_ARROW = ' ← ';
 
 export default {
   title: 'Showcase/Qualtrics survey',
@@ -82,6 +83,8 @@ const standInCss = `
   #navigation .navigation-button { align-items: center; display: flex; font-size: .875rem; justify-content: center; min-height: 2.75rem; padding: 0 .625rem; }
   #navigation #next-button { background-color: var(--mixes-primary-1); color: var(--mixes-primary-2); min-width: 7.5rem; }
   #navigation #next-button svg { fill: var(--mixes-primary-2); }
+  #navigation #previous-button { background-color: var(--palettes-bg-1); border: .0625rem solid var(--colors-primary-as-control); color: var(--colors-primary-as-text); flex-direction: row-reverse; margin: 0 .5rem 0 0; min-width: 6rem; }
+  #navigation #previous-button svg { fill: var(--colors-primary-as-text); }
 
   @media (min-width: 64rem) {
     #logo-container, #progress-bar.floating, #survey-canvas, #page #header-container { width: 64rem; }
@@ -140,7 +143,7 @@ const page = (nextText) => `
       </div></div></div></section>
       <nav id="navigation">
         <div id="secondary-navigation"></div>
-        <div id="primary-navigation"><button aria-label="${nextText}" class="navigation-button" id="next-button" type="button"><span>${nextText}</span><svg aria-hidden="true" data-icontype="ChevronRight" height="1.5rem" viewBox="0 0 24 24" width="1.5rem"><path d="M9.6 6.6 15 12l-5.4 5.4-1.1-1.1L12.8 12 8.5 7.7z"/></svg></button></div>
+        <div id="primary-navigation"><button aria-label="${BACK_ARROW}" class="navigation-button" id="previous-button" type="button"><span>${BACK_ARROW}</span><svg aria-hidden="true" data-icontype="ChevronLeft" height="1.5rem" viewBox="0 0 24 24" width="1.5rem"><path d="M14.4 6.6 9 12l5.4 5.4 1.1-1.1L11.2 12l4.3-4.3z"/></svg></button><button aria-label="${nextText}" class="navigation-button" id="next-button" type="button"><span>${nextText}</span><svg aria-hidden="true" data-icontype="ChevronRight" height="1.5rem" viewBox="0 0 24 24" width="1.5rem"><path d="M9.6 6.6 15 12l-5.4 5.4-1.1-1.1L12.8 12 8.5 7.7z"/></svg></button></div>
       </nav>
     </main>
   </div>`;

@@ -317,9 +317,28 @@ html:root:root[data-mode='dark'] {
   }
 }
 
+// As .bttn--tertiary, on the page's color in both modes, with the field's border.
 #page #navigation #previous-button {
-  @include utilities.bttn--tertiary;
-  background: var(--uiowa-color-background-white);
+  @include utilities.bttn--focus;
+  border: var(--uiowa-stroke-width-default) solid var(--uiowa-color-border-field);
+  color: var(--uiowa-color-text);
+  background: var(--uiowa-color-background);
+
+  // Qualtrics reverses this button's row, so its icon comes before its text.
+  svg {
+    margin: 0 var(--uiowa-space-50) 0 0;
+  }
+
+  // Qualtrics' default label: the arrow character U+2190 between two spaces.
+  &[aria-label=' \2190  '] {
+    span {
+      display: none;
+    }
+
+    svg {
+      margin: 0;
+    }
+  }
 }
 
 // ---- Progress bar ----------------------------------------------------------------------
