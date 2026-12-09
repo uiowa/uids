@@ -1,7 +1,7 @@
 {
   "name": "uids",
   "type": "module",
-  "version": "5.0.0-alpha.1",
+  "version": "5.0.0-alpha.2",
   "engines": {
     "node": ">=26"
   },
@@ -32,9 +32,9 @@
     "build:tokens": "style-dictionary build --config style-dictionary.config.js",
     "prepare": "yarn build:tokens",
     "prepack": "yarn build",
-    "dev": "yarn build:tokens && sass --watch src/scss:dist",
-    "build": "yarn build:tokens && sass src/scss:dist",
-    "production": "yarn build:tokens && storybook build -o www && sass src/scss:www/dist/css",
+    "dev": "yarn build:tokens && node scripts/copy-images.js dist && sass --watch src/scss:dist",
+    "build": "yarn build:tokens && sass src/scss:dist && node scripts/copy-images.js dist",
+    "production": "yarn build:tokens && storybook build -o www && sass src/scss:www/dist/css && node scripts/copy-images.js www/dist/css",
     "preview": "vite preview --port 5050",
     "test:unit": "yarn build:tokens && vitest --environment jsdom",
     "test:e2e": "start-server-and-test preview http://127.0.0.1:5050/ 'cypress open'",
@@ -45,7 +45,7 @@
     "build-storybook": "yarn build:tokens && storybook build"
   },
   "dependencies": {
-    "vue": "^3.5.34"
+    "vue": "^3.5.42"
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.16.1",
@@ -63,9 +63,8 @@
     "sass": "^1.100.0",
     "storybook": "^10.6.7",
     "style-dictionary": "5.5.3",
-    "vite": "^8.0.14",
-    "vitest": "5.1.1",
-    "webpack": "^5.107.2"
+    "vite": "^8.3.8",
+    "vitest": "5.1.1"
   },
   "packageManager": "yarn@3.7.0"
 }
