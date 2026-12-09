@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{B as t,L as n,R as r,l as i,p as a,z as o}from"./iframe-h_vxdHWR.js";function s(e){return(0,l.jsxs)(l.Fragment,{children:[(0,l.jsx)(i,{title:`UIDS Docs`}),`
+`,`
+`,(0,l.jsx)(d,{})]})}function c(e={}){let{wrapper:t}={...r(),...e.components};return t?(0,l.jsx)(t,{...e,children:(0,l.jsx)(s,{...e})}):s(e)}var l,u,d;function f(){return(f=e((()=>{l=t(),n(),a(),u=o(),d=()=>((0,u.useEffect)(()=>{window.top.location.replace(new URL(`../`,window.top.location.href))},[]),(0,l.jsxs)(`p`,{children:[`Opening the `,(0,l.jsx)(`a`,{href:`../`,target:`_top`,children:`UIDS Docs`}),`.`]}))})))()}f();export{d as Leave,c as default};
