@@ -145,17 +145,6 @@ const isObject = (value) => Boolean(value) && typeof value === 'object';
  * member receives only its own entry.
  */
 export function overrides(token, extension) {
-  if (!token.filePath) {
-    // Without filePath there is no file to re-read, so only plain references work.
-    const declared = token.original?.$extensions?.[extension] ?? {};
-    for (const [context, value] of Object.entries(declared)) {
-      if (typeof value !== 'string') {
-        throw new Error(`${token.path.join('.')} ${extension}.${context}: tokens without a filePath support only plain token references`);
-      }
-    }
-    return declared;
-  }
-
   const name = token.path.join('.');
   let node = sourceFile(token);
   let member;
@@ -190,7 +179,7 @@ export function overrides(token, extension) {
 // expanded member no longer knows it was a reference and outputReferences cannot
 // emit var(). This returns the member's reference as written in the source file.
 export function compositeMemberReference(token) {
-  if (!token.filePath || token.path.length < 2) return undefined;
+  if (token.path.length < 2) return undefined;
 
   let node = sourceFile(token);
   for (const key of token.path.slice(0, -1)) node = node?.[key];
@@ -202,10 +191,9 @@ export function compositeMemberReference(token) {
   return referencePath(member) ? member : undefined;
 }
 
-// The selector a token's variant is emitted under, read from its source file. Without
-// filePath the group's selector map is gone, so the default applies.
+// The selector a token's variant is emitted under, read from its source file.
 export function variantSelector(token, variant) {
-  return selectorFor(token.filePath ? sourceFile(token) : undefined, token.path, variant);
+  return selectorFor(sourceFile(token), token.path, variant);
 }
 
 // Emits the standard CSS custom properties, then appends a min-width media block

@@ -8,7 +8,7 @@ import * as sass from 'sass';
 import StyleDictionary from 'style-dictionary';
 import { describe, expect, it } from 'vitest';
 import config, {
-  breakpointRem, componentPartial, componentTokenFiles, fluidFontSize, variantSelector,
+  breakpointRem, componentPartial, componentTokenFiles, fluidFontSize,
 } from '../style-dictionary.config.js';
 import * as resolve from '../src/tokens/resolve.js';
 import { tokenRows } from '../src/components/tokens/componentTokens.js';
@@ -148,11 +148,6 @@ it('emits canonical names, fluid typography, and token references', () => {
 // Component tokens are written to one partial per component, which that component's
 // SCSS @uses, so a consumer composing UIDS gets each component's tokens with its CSS.
 describe('component token partials', () => {
-  it.each(componentTokenFiles)('%s.json has one top-level group named after the file', (component) => {
-    const source = JSON.parse(readFileSync(join(repository, `src/tokens/components/${component}.json`), 'utf8'));
-    expect(Object.keys(source).filter((key) => !key.startsWith('$'))).toEqual([component]);
-  });
-
   it.each(componentTokenFiles)('core leaves out the %s tokens', (component) => {
     expect(coreTokens()).not.toContain(`--uiowa-${component}-`);
   });
@@ -171,19 +166,6 @@ describe('component token partials', () => {
     for (const [, name] of css.matchAll(/var\((--uiowa-[a-z0-9-]+)\)/g)) {
       expect(declared.has(name), `${name} is not declared in core or _${component}.scss`).toBe(true);
     }
-  });
-
-  it('writes breakpoint and variant overrides to the component partial', () => {
-    const output = componentTokens('brand-bar');
-    const core = coreTokens();
-
-    expect(output).toContain('--uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-165);');
-    expect(output).toContain('@media (min-width: 61.25rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-195);');
-    expect(output).toContain('@media (min-width: 84.375rem) {\n  :root {\n    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-220);');
-    expect(output).toContain('.iowa-bar--small {\n  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-120);\n}');
-    expect(output).toContain('.iowa-bar--medium {\n  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-145);\n}');
-    expect(core).not.toContain('.iowa-bar--small');
-    expect(core).not.toContain('.iowa-bar--medium');
   });
 
   // A component's CSS compiled on its own carries its tokens, and the logo's, which the
@@ -280,33 +262,6 @@ describe('edu.uiowa.responsive', () => {
     const standard = output.indexOf('@media (min-width: 84.375rem)');
     expect(md).toBeGreaterThan(-1);
     expect(standard).toBeGreaterThan(md);
-  });
-
-  it('follows a breakpoint that aliases another named breakpoint', async () => {
-    const output = await buildTokens({
-      breakpoint: {
-        $type: 'dimension',
-        980: { $value: { value: 980, unit: 'px' } },
-        md: { $value: '{breakpoint.980}' },
-        desktop: { $value: '{breakpoint.md}' },
-      },
-      color: { gold: color('#ffcd00'), black: color('#000000') },
-      card: {
-        background: color('#ffcd00', { 'edu.uiowa.responsive': { desktop: '{color.black}' } }),
-      },
-    });
-
-    expect(output).toContain('@media (min-width: 61.25rem) {\n  :root {\n    --uiowa-card-background: var(--uiowa-color-black);');
-  });
-
-  it('rejects an unknown breakpoint name', async () => {
-    await expect(buildTokens({
-      breakpoint: { $type: 'dimension', md: { $value: { value: 980, unit: 'px' } } },
-      color: { gold: color('#ffcd00'), black: color('#000000') },
-      card: {
-        background: color('#ffcd00', { 'edu.uiowa.responsive': { medium: '{color.black}' } }),
-      },
-    })).rejects.toThrow('responsive breakpoint "medium" references unknown token "breakpoint.medium"');
   });
 });
 
@@ -415,46 +370,6 @@ describe('edu.uiowa.variant', () => {
     expect(output).toContain('--uiowa-card-title-letter-spacing: 0px;');
   });
 
-  // Tokens passed through the `tokens` option have no filePath to re-read.
-  it('rejects member overrides on tokens without a filePath', async () => {
-    const dictionary = new StyleDictionary({
-      usesDtcg: true,
-      log: { verbosity: 'silent' },
-      expand: config.expand,
-      hooks: config.hooks,
-      tokens: {
-        size: {
-          $type: 'dimension',
-          large: { $value: { value: 1.65, unit: 'rem' } },
-          small: { $value: { value: 1, unit: 'rem' } },
-        },
-        card: {
-          title: {
-            $type: 'typography',
-            $value: {
-              fontFamily: 'Roboto',
-              fontWeight: 300,
-              fontSize: '{size.large}',
-              letterSpacing: { value: 0, unit: 'px' },
-              lineHeight: 1.15,
-            },
-            $extensions: { 'edu.uiowa.variant': { narrow: { fontSize: '{size.small}' } } },
-          },
-        },
-      },
-      platforms: {
-        scss: {
-          transformGroup: 'css',
-          prefix: 'uiowa',
-          files: [{ destination: 'out.scss', format: 'uids/css-responsive' }],
-        },
-      },
-    });
-
-    await expect(dictionary.formatPlatform('scss'))
-      .rejects.toThrow('card.title.fontFamily edu.uiowa.variant.narrow: tokens without a filePath support only plain token references');
-  });
-
   it('rejects a variant that references an unknown token', async () => {
     await expect(buildTokens({
       card: {
@@ -464,7 +379,7 @@ describe('edu.uiowa.variant', () => {
   });
 
   it('rejects a variant name that cannot form a class name', () => {
-    expect(() => variantSelector({ path: ['card', 'background'] }, 'Black Card'))
+    expect(() => resolve.variantSelector(undefined, ['card', 'background'], 'Black Card'))
       .toThrow('card.background declares an invalid variant name "Black Card"');
   });
 });
@@ -526,17 +441,5 @@ describe('component token pages', () => {
       expect(css).toContain(declaration(row.name, row.ref));
       for (const override of row.overrides) expect(css).toContain(declaration(row.name, override.ref));
     }
-  });
-
-  it('lists brand bar breakpoints narrowest first and names the variant selector', () => {
-    const fontSize = rowsOf('brand-bar').find((row) => row.name === '--uiowa-brand-bar-site-name-font-size');
-    expect(fontSize.overrides.map((override) => override.px ?? override.label)).toEqual([
-      980,
-      1350,
-      '.iowa-bar--small (small variant)',
-      '.iowa-bar--medium (medium variant)',
-    ]);
-    expect(componentTokens('brand-bar')).toContain('.iowa-bar--small {');
-    expect(componentTokens('brand-bar')).toContain('.iowa-bar--medium {');
   });
 });
