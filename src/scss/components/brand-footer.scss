@@ -83,9 +83,10 @@
     }
   }
 
-  // Bottom slot wrapper, below the columns. It spaces itself, so the space only
-  // shows when the bottom slot has content.
-  &__bottom {
+  // Bottom slot wrapper, below the columns. It renders whenever the bottom slot is
+  // passed, so its space is gated on content: a slot whose content renders nothing,
+  // such as a false `v-if`, leaves only comments, which `:empty` ignores.
+  &__bottom:not(:empty) {
     padding-top: variables.$lg;
   }
 

@@ -34,9 +34,9 @@ system built from UIDS should be able to catch up using this file alone.
   slot now follows the site name. Markup that put a `.site-name` in the default slot
   should pass `site_name` instead.
 - Footer `bottom` slot, for the copyright and policy links. It renders below the
-  columns in its own `.footer__container.footer__bottom`, only when the slot has
-  content. `.footer__bottom` has 2rem top padding, so that space only shows when the
-  slot has content.
+  columns in its own `.footer__container.footer__bottom`, whenever the slot is passed.
+  `.footer__bottom:not(:empty)` has 2rem top padding, so a passed slot whose content
+  renders nothing, such as a false `v-if`, adds no space.
 - Footer `right` slot, after `.footer__column--main` in `.footer__container`, for
   footer menus. Wrap each menu in `.footer__column` to lay it out as a column beside the
   main column.
