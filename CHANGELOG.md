@@ -7,103 +7,6 @@ Notable changes to UIDS, grouped by release, newest first. The format follows
 When a change alters a rendered value, list the old value and the new one. A design
 system built from UIDS should be able to catch up using this file alone.
 
-## Unreleased (temporary title)
-
-### Added
-
-- Footer `site_name` and `site_url` props. `site_name` renders the site name below the
-  logo as `<div class="site-name">`; `site_url` wraps the name in a link. The default
-  slot now follows the site name. Markup that put a `.site-name` in the default slot
-  should pass `site_name` instead.
-- Footer `bottom` slot, for the copyright and policy links. It renders below the
-  columns in its own `.footer__container.footer__bottom`, only when the slot has
-  content. `.footer__bottom` has 2rem top padding, so that space only shows when the
-  slot has content.
-- Footer `right` slot, after `.footer__column--main` in `.footer__container`, for
-  footer menus. Wrap each menu in `.footer__column` to lay it out as a column beside the
-  main column.
-
-#### Design tokens
-
-| Group | Tokens |
-| --- | --- |
-| Brand footer | `brand-footer.background`, `font-size`, `line-height`; `brand-footer.text.color`, `font-weight`; `brand-footer.link.color`, `font-weight`; `brand-footer.site-name.color`, `font-weight`, `font-size`, `line-height` |
-| Text color | `color.text.inverse-subtle` (`color.neutral.175`), secondary text on black surfaces, used by `brand-footer.text.color` |
-| Line height | `typography.line-height.150` (1.5), used by `brand-footer.line-height` so footer text keeps its line height of 1.5; `typography.line-height.115` (1.15), used by `brand-footer.site-name.line-height` so the site name keeps its line height of 1.15 |
-
-- The `brand-footer.*` tokens are in `dist/components/brand-footer.css`, and once in
-  `dist/uids.css`.
-
-### Changed
-
-- The footer takes its colors and type from the `brand-footer.*` tokens. Footer
-  paragraphs (`.footer p`) are `color.text.inverse-subtle`, #D8DADC (was #ccc), at
-  light weight, 300 (was 100; Roboto is loaded from 300, so it rendered at 300). The
-  footer site name (`.footer .site-name`) is 1.65rem (was 1.7rem), from the font-size
-  scale.
-
-- A linked footer site name (`.footer .site-name a`) keeps the site name's heavy weight
-  (900). It was 400, from the footer's link styles.
-- The footer is now a size container (`container: footer / inline-size`), and
-  `.footer__container` switches to its centered, 81.875rem max-width layout when the
-  footer is at least 84.375rem wide, rather than the viewport. Below that, it keeps its
-  1.25rem side margins. A footer narrower than the viewport, such as in a docs preview,
-  no longer loses its side margins.
-- The footer keeps its 2.5rem bottom padding at md and up. It was 0 there.
-- The footer's columns are spaced with gaps instead of margins. `.footer__container--flex`
-  is a flex column with a 2rem row gap below md, and a wrapping row with its 1rem column
-  gap at md and up, as before. `.footer__column` (was `.footer__links`) loses its 2rem
-  bottom margin, and its flex sizing (`flex: 1 1 0`) now applies only at md and up.
-  Without bottom slot content, the last stacked column no longer adds 2rem above the
-  footer's bottom padding.
-- The space below the footer logo moved from the site name to the logo. `.logo--footer`
-  gains a 1rem bottom margin when something follows it (`.logo--footer:not(:last-child)`),
-  and `.footer .site-name` loses its 1rem top margin. With a site name the gap is
-  unchanged; without one, slot content no longer touches the logo. A logo alone in its
-  column has no bottom margin, so it doesn't add to the bottom slot's top padding.
-- The footer sets its default type on `.footer`: `--uiowa-typography-font-size-120`
-  (1.2rem) and 1.5 line height (was the page's 1rem and 1.15), which links and other text
-  inherit. It only shows in content that doesn't set its own size, such as a bare `<div>`
-  or `<span>`; paragraphs, menus, and bottom slot content look the same. Set sizes on
-  containers, not links; links follow their container.
-- The footer's column classes are renamed, since they no longer style links:
-  `.footer__links` is now `.footer__column`, and `.footer__links--contact`, the column
-  with the logo, site name, and default slot, is now `.footer__column--main`. Markup
-  that uses the old classes loses its column sizing at md and up.
-
-### Removed
-
-- The footer's `parent_site_title` prop and `parent_site_title` slot. The prop only
-  toggled the slot and never rendered its own text. Put a `.parent-site-name` in the
-  default slot instead, with its own styles.
-- The footer's `contact_info` prop and `contact_info` slot. Put contact information in
-  the default slot, which follows the site name.
-- The footer's `.footer__links--icon` styles: a flex row of `.menu` items with 2 line
-  height (1 at md), inverse-colored links and icons, icons at
-  `--uiowa-typography-font-size-160` with a 1rem right margin, and a visually hidden
-  `.link-text`. Social links in the footer need their own styles. The footer's social
-  list no longer uses `.menu`, so `menu.css` no longer turns it into a vertical menu.
-- The footer's built-in socket (`.socket` with the © year line and the Privacy Notice,
-  UI Nondiscrimination Statement, and Accessibility links). Pass that content in the
-  `bottom` slot.
-- The footer's `.socket__menu` styles: an unstyled flex row that wraps; items with
-  inverse color, `--uiowa-typography-size-small`, a `--uiowa-stroke-width-default`
-  `--uiowa-color-neutral-500` right border, a 0.25rem bottom margin, and 0.5rem side
-  padding; the first item on its own row with no border or left padding; no left
-  padding on the second item; no border or right padding on the last item; and
-  primary-colored links, underlined on hover and focus.
-- The footer's icon styles for `i`, `svg`, and `span` in paragraph links
-  (`.footer p a`): 0.5rem right margin, `--uiowa-typography-size-small`, and
-  `--uiowa-color-neutral-300`. Icons in footer contact links need their own styles.
-- The footer's `.parent-site-name` styles: `#ccc` at 1.4rem and weight 300, no top
-  margin, a 0.625rem bottom margin, and `#ccc` links underlined on hover and focus.
-- The footer's `.footer__links--nav` styles: a 2.5rem bottom margin, and
-  `display: flex` at md and up.
-- The footer's `.footer__links .menu` styles: an unstyled list with block items, nested
-  lists with no margin, and inverse-colored links at 1.1rem and light weight (300),
-  underlined on hover and focus. Footer menus need their own styles. The footer
-  example menus no longer use `.menu`, so `menu.css` no longer restyles them.
-
 ## [5.0.0-alpha.2](https://github.com/uiowa/uids/compare/v5.0.0-alpha.1...v5.0.0-alpha.2)
 
 ### Added
@@ -126,6 +29,17 @@ system built from UIDS should be able to catch up using this file alone.
 - `.border--bottom` utility: a bottom border in the same color as `.border`
   (`--uiowa-color-border`). SiteNow's `uids_base` defines a class with the same name in
   `rgba(0, 0, 0, 0.25)` ([#714](https://github.com/uiowa/uids/issues/714)).
+- Footer `site_name` and `site_url` props. `site_name` renders the site name below the
+  logo as `<div class="site-name">`; `site_url` wraps the name in a link. The default
+  slot now follows the site name. Markup that put a `.site-name` in the default slot
+  should pass `site_name` instead.
+- Footer `bottom` slot, for the copyright and policy links. It renders below the
+  columns in its own `.footer__container.footer__bottom`, only when the slot has
+  content. `.footer__bottom` has 2rem top padding, so that space only shows when the
+  slot has content.
+- Footer `right` slot, after `.footer__column--main` in `.footer__container`, for
+  footer menus. Wrap each menu in `.footer__column` to lay it out as a column beside the
+  main column.
 
 #### Design tokens
 
@@ -134,7 +48,9 @@ system built from UIDS should be able to catch up using this file alone.
 | Breakpoints | `breakpoint.xxsm` (400), `xsm` (600), `sm` (768), `md` (980), `lg` (1200), `standard` (1350), written to Sass as `$uiowa-breakpoint-xxsm` and so on |
 | Brand bar | `brand-bar.background`; `brand-bar.site-name.color`, `font-family`, `font-weight`, `font-size`, `line-height` |
 | Logo | `logo.text.color`, `logo.subtext.color`, `logo.background` |
-| Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the site name keeps its line height of 1 |
+| Brand footer | `brand-footer.background`, `font-size`, `line-height`; `brand-footer.text.color`, `font-weight`; `brand-footer.link.color`, `font-weight`; `brand-footer.site-name.color`, `font-weight`, `font-size`, `line-height` |
+| Text color | `color.text.inverse-subtle` (`color.neutral.175`), secondary text on black surfaces, used by `brand-footer.text.color` |
+| Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the brand bar site name keeps its line height of 1; `typography.line-height.150` (1.5), used by `brand-footer.line-height` so footer text keeps its line height of 1.5 |
 
 - Token extensions for component authors: `edu.uiowa.variant` re-points a token under a
   variant's selector, `edu.uiowa.variants` maps a variant to a selector other than
@@ -144,8 +60,10 @@ system built from UIDS should be able to catch up using this file alone.
 - Component tokens ship with their component, not with the core tokens. Each file in
   `src/tokens/components/` compiles to its own Sass partial,
   `src/scss/abstracts/tokens/_{component}.scss`, which the component's SCSS uses. The
-  `brand-bar.*` and `logo.*` tokens are in `dist/components/brand-bar.css` (which also
-  uses the logo's) and `dist/components/logo.css`, and once in `dist/uids.css`. They are
+  `brand-bar.*`, `logo.*`, and `brand-footer.*` tokens are in
+  `dist/components/brand-bar.css` (which also uses the logo's),
+  `dist/components/logo.css`, and `dist/components/brand-footer.css`, and once in
+  `dist/uids.css`. They are
   not in `dist/tokens.css` or `dist/uids-core.css`. To use a component's tokens, load
   its CSS alongside `uids-core.css`.
 
@@ -190,9 +108,43 @@ system built from UIDS should be able to catch up using this file alone.
   to `.iowa-bar .site-name`. Before, `brand-bar.css` styled every `.site-name` on the
   page. A `.site-name` outside the brand bar no longer gets its flex layout, margins,
   font family, size, weight, line height, or link color.
-- The footer site name (`.footer .site-name`) sets its own line height of 1. It looks
-  the same whether or not `brand-bar.css` is loaded. Without `brand-bar.css` its line
-  height was the body's 1.15.
+- The footer takes its colors and type from the `brand-footer.*` tokens. Footer
+  paragraphs (`.footer p`) are `color.text.inverse-subtle`, #D8DADC (was #ccc), at
+  light weight, 300 (was 100; Roboto is loaded from 300, so it rendered at 300). The
+  footer site name (`.footer .site-name`) is 1.65rem (was 1.7rem), from the font-size
+  scale.
+- The footer site name (`.footer .site-name`) sets its own line height of 1.15
+  (`brand-footer.site-name.line-height`), so it looks the same whether or not
+  `brand-bar.css` is loaded. It was 1 with `brand-bar.css`, which styled every
+  `.site-name`, and the body's 1.15 without it.
+- A linked footer site name (`.footer .site-name a`) keeps the site name's heavy weight
+  (900). It was 400, from the footer's link styles.
+- The footer is now a size container (`container: footer / inline-size`), and
+  `.footer__container` switches to its centered, 81.875rem max-width layout when the
+  footer is at least 84.375rem wide, rather than the viewport. Below that, it keeps its
+  1.25rem side margins. A footer narrower than the viewport, such as in a docs preview,
+  no longer loses its side margins.
+- The footer keeps its 2.5rem bottom padding at md and up. It was 0 there.
+- The footer's columns are spaced with gaps instead of margins. `.footer__container--flex`
+  is a flex column with a 2rem row gap below md, and a wrapping row with its 1rem column
+  gap at md and up, as before. `.footer__column` (was `.footer__links`) loses its 2rem
+  bottom margin, and its flex sizing (`flex: 1 1 0`) now applies only at md and up.
+  Without bottom slot content, the last stacked column no longer adds 2rem above the
+  footer's bottom padding.
+- The space below the footer logo moved from the site name to the logo. `.logo--footer`
+  gains a 1rem bottom margin when something follows it (`.logo--footer:not(:last-child)`),
+  and `.footer .site-name` loses its 1rem top margin. With a site name the gap is
+  unchanged; without one, slot content no longer touches the logo. A logo alone in its
+  column has no bottom margin, so it doesn't add to the bottom slot's top padding.
+- The footer sets its default type on `.footer`: `--uiowa-typography-font-size-120`
+  (1.2rem) and 1.5 line height (was the page's 1rem and 1.15), which links and other text
+  inherit. It only shows in content that doesn't set its own size, such as a bare `<div>`
+  or `<span>`; paragraphs, menus, and bottom slot content look the same. Set sizes on
+  containers, not links; links follow their container.
+- The footer's column classes are renamed, since they no longer style links:
+  `.footer__links` is now `.footer__column`, and `.footer__links--contact`, the column
+  with the logo, site name, and default slot, is now `.footer__column--main`. Markup
+  that uses the old classes loses its column sizing at md and up.
 - The Storybook Tokens page lists the semantic breakpoints `breakpoint.xxsm` to
   `breakpoint.standard` in place of `layout.breakpoint.standard`.
 - Node 26 is the minimum supported version.
@@ -208,12 +160,41 @@ system built from UIDS should be able to catch up using this file alone.
   `.iowa-bar--small`.
 - The logo's `id` prop, used only to label the SVG. No replacement.
 - The brand bar's `.parent-site-name` styles (light weight; a gold row below md;
-  inline after the logo at md and up). The footer keeps its own `.parent-site-name`
-  styles. No replacement in the brand bar.
+  inline after the logo at md and up). No replacement in the brand bar.
 - `layout.breakpoint.standard` and its Sass variable `$uiowa-layout-breakpoint-standard`.
   Use `breakpoint.standard` (`$uiowa-breakpoint-standard`), also 1350px.
 - The `logo.minWidth` token (`--uiowa-logo-min-width`, 85px) and its section on the
   Storybook Tokens page. No UIDS style used it. No replacement.
+- The footer's `parent_site_title` prop and `parent_site_title` slot. The prop only
+  toggled the slot and never rendered its own text. Put a `.parent-site-name` in the
+  default slot instead, with its own styles.
+- The footer's `contact_info` prop and `contact_info` slot. Put contact information in
+  the default slot, which follows the site name.
+- The footer's `.footer__links--icon` styles: a flex row of `.menu` items with 2 line
+  height (1 at md), inverse-colored links and icons, icons at
+  `--uiowa-typography-font-size-160` with a 1rem right margin, and a visually hidden
+  `.link-text`. Social links in the footer need their own styles. The footer's social
+  list no longer uses `.menu`, so `menu.css` no longer turns it into a vertical menu.
+- The footer's built-in socket (`.socket` with the © year line and the Privacy Notice,
+  UI Nondiscrimination Statement, and Accessibility links). Pass that content in the
+  `bottom` slot.
+- The footer's `.socket__menu` styles: an unstyled flex row that wraps; items with
+  inverse color, `--uiowa-typography-size-small`, a `--uiowa-stroke-width-default`
+  `--uiowa-color-neutral-500` right border, a 0.25rem bottom margin, and 0.5rem side
+  padding; the first item on its own row with no border or left padding; no left
+  padding on the second item; no border or right padding on the last item; and
+  primary-colored links, underlined on hover and focus.
+- The footer's icon styles for `i`, `svg`, and `span` in paragraph links
+  (`.footer p a`): 0.5rem right margin, `--uiowa-typography-size-small`, and
+  `--uiowa-color-neutral-300`. Icons in footer contact links need their own styles.
+- The footer's `.parent-site-name` styles: `#ccc` at 1.4rem and weight 300, no top
+  margin, a 0.625rem bottom margin, and `#ccc` links underlined on hover and focus.
+- The footer's `.footer__links--nav` styles: a 2.5rem bottom margin, and
+  `display: flex` at md and up.
+- The footer's `.footer__links .menu` styles: an unstyled list with block items, nested
+  lists with no margin, and inverse-colored links at 1.1rem and light weight (300),
+  underlined on hover and focus. Footer menus need their own styles. The footer
+  example menus no longer use `.menu`, so `menu.css` no longer restyles them.
 
 ## [5.0.0-alpha.1](https://github.com/uiowa/uids/compare/v5.0.0-alpha.0...v5.0.0-alpha.1)
 
