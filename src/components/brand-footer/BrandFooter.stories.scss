@@ -9,6 +9,17 @@
 @use '../../scss/abstracts/utilities';
 
 .sb-brand-footer-stories {
+  // Docs previews are narrower than the viewport, so the footer's viewport-based
+  // page-container layout would drop its gutters. Key it to the preview's width.
+  container: sb-brand-footer / inline-size;
+
+  .footer__container {
+    @container sb-brand-footer (width < #{variables.$break-page-container}) {
+      max-width: none;
+      margin: 0 variables.$gutter;
+    }
+  }
+
   // === Contact information === //
   // FooterContactExample.js. No bottom margin: the footer's columns and bottom
   // slot supply the spacing around it.

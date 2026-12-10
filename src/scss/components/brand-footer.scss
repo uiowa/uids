@@ -3,7 +3,6 @@
 @use '../abstracts/tokens/brand-footer';
 
 .footer {
-  container: footer / inline-size;
   position: relative;
   background: var(--uiowa-brand-footer-background);
   @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: variables.$xlg, $left: 0);
@@ -50,14 +49,9 @@
   }
 
   &__container {
-    position: relative;
-    margin: 0 variables.$gutter;
+    @include utilities.container-width;
 
-    // Sized by the footer's own width rather than the viewport, so the gutters
-    // stay when the footer is narrower than the page, as in a docs preview.
-    @container footer (min-width: #{variables.$break-page-container}) {
-      max-width: var(--uiowa-layout-container-max-standard);
-      margin: 0 auto;
+    @include utilities.breakpoint(page-container) {
       padding: 0;
     }
   }

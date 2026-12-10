@@ -119,11 +119,6 @@ system built from UIDS should be able to catch up using this file alone.
   `.site-name`, and the body's 1.15 without it.
 - A linked footer site name (`.footer .site-name a`) keeps the site name's heavy weight
   (900). It was 400, from the footer's link styles.
-- The footer is now a size container (`container: footer / inline-size`), and
-  `.footer__container` switches to its centered, 81.875rem max-width layout when the
-  footer is at least 84.375rem wide, rather than the viewport. Below that, it keeps its
-  1.25rem side margins. A footer narrower than the viewport, such as in a docs preview,
-  no longer loses its side margins.
 - The footer keeps its 2.5rem bottom padding at md and up. It was 0 there.
 - The footer's columns are spaced with gaps instead of margins. `.footer__container--flex`
   is a flex column with a 2rem row gap below md, and a wrapping row with its 1rem column
