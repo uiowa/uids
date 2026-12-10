@@ -169,7 +169,14 @@ export default {
       table: {
         category: 'Container',
       },
-    }
+    },
+    fill_height: {
+      name: 'Fill height',
+      control: { type: 'boolean' },
+      table: {
+        category: 'Container',
+      },
+    },
   },
 };
 
@@ -347,7 +354,7 @@ const GridTemplate = (args) => ({
   // And then the `args` are bound to your component with `v-bind="args"`
   template: `
     <div :class="args.section_background" style="padding-top: 2rem; padding-bottom: 2rem;">
-      <uids-grid :type="args.grid_type">
+      <uids-grid :type="args.grid_type" :fill_height="args.fill_height">
         <uids-grid-item v-for="item in args.record_count" :key="item">
           <uids-card
             :url="args.url"
@@ -382,6 +389,60 @@ Grid.args = {
   media: '<img width="600" height="600" src="' + card_icon + '" alt="Alt">',
   grid_type: 'threecol--33-34-33',
   record_count: 3,
+  fill_height: false,
+}
+
+const UnevenGridTemplate = (args) => ({
+  components: { UidsGrid, UidsGridItem, UidsCard },
+  setup() {
+    return { args }
+  },
+  template: `
+    <div :class="args.section_background" style="padding-top: 2rem; padding-bottom: 2rem;">
+      <uids-grid :type="args.grid_type" :fill_height="args.fill_height">
+        <uids-grid-item v-for="card in args.cards" :key="card.title">
+          <uids-card
+            :url="args.url"
+            :link_text="args.link_text"
+            :link_indicator="args.link_indicator"
+            :button_align_bottom="args.button_align_bottom"
+            :headline_style="args.headline_style"
+            :borderless="args.borderless"
+            :background="args.background"
+            :centered="args.centered"
+          >
+            <template #title><div v-html="card.title"></div></template>
+            <template #default><div v-html="card.body"></div></template>
+          </uids-card>
+        </uids-grid-item>
+      </uids-grid>
+    </div>
+  `,
+})
+
+// With Fill height on, cards in one row share a height, however much text each one holds.
+export const GridFillHeight = UnevenGridTemplate.bind({})
+GridFillHeight.args = {
+  ...Default.args,
+  grid_type: 'threecol--33-34-33',
+  fill_height: true,
+  cards: [
+    {
+      title: 'Arts and Culture',
+      body: 'Galleries, theaters, and readings.',
+    },
+    {
+      title: 'Research and Discovery Across the Health Sciences',
+      body: 'Students work beside faculty in labs, clinics, and the field, from their first year through graduation.',
+    },
+    {
+      title: 'Athletics',
+      body: 'Cheer on the Hawkeyes at Kinnick Stadium.',
+    },
+  ],
+}
+GridFillHeight.argTypes = {
+  record_count: { table: { disable: true } },
 }
 
 export const MediaDate = GridTemplate.bind({})

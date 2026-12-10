@@ -75,6 +75,20 @@
   }
 }
 
+// A grid column stretches to the height of its row, but what's inside it stops
+// at its content. This setting lets an item that is alone in its column grow to
+// fill it, so items in a row share a height. A column holding several items is
+// left alone: as a flex container it would stop text wrapping around floats.
+// Child combinators keep the setting off nested grids.
+.grid--fill-height > .list-container__inner > .grid__column:has(> :only-child) {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    flex-grow: 1;
+  }
+}
+
 // Declare which containers to query.
 @supports (contain: inline-size) {
   .grid__column,
