@@ -9,6 +9,13 @@ system built from UIDS should be able to catch up using this file alone.
 
 ## [5.0.0-alpha.2](https://github.com/uiowa/uids/compare/v5.0.0-alpha.1...v5.0.0-alpha.2)
 
+### Added
+
+- Grid has a **Fill height** setting (`fill_height`, class `grid--fill-height`).
+  An item that is alone in its grid column grows to the column's height, so items
+  in one row share a height. Columns holding several items don't change. The
+  setting is off by default, so existing grids don't change.
+
 ### Changed
 
 - Node 26 is the minimum supported version.
