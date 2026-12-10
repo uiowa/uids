@@ -49,7 +49,7 @@ system built from UIDS should be able to catch up using this file alone.
 | Brand bar | `brand-bar.background`; `brand-bar.site-name.color`, `font-family`, `font-weight`, `font-size`, `line-height` |
 | Logo | `logo.text.color`, `logo.subtext.color`, `logo.background` |
 | Brand footer | `brand-footer.background`, `font-size`, `line-height`; `brand-footer.text.color`, `font-weight`; `brand-footer.link.color`, `font-weight`; `brand-footer.site-name.color`, `font-weight`, `font-size`, `line-height` |
-| Text color | `color.text.inverse-subtle` (`color.neutral.175`), secondary text on black surfaces, used by `brand-footer.text.color` |
+| Color | `color.text.inverse-subtle` (`color.neutral.175`), secondary text on black surfaces, used by `brand-footer.text.color`; `color.link.inverse-gold` (`color.brand.gold`), gold links on black surfaces, used by `brand-footer.link.color` |
 | Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the brand bar site name keeps its line height of 1; `typography.line-height.150` (1.5), used by `brand-footer.line-height` so footer text keeps its line height of 1.5 |
 
 - Token extensions for component authors: `edu.uiowa.variant` re-points a token under a
