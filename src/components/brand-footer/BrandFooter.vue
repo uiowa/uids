@@ -1,39 +1,32 @@
-<script lang="ts">
+<script setup lang="ts">
 import '../../scss/components/brand-footer.scss';
 import UidsLogo, { logoUrl } from '../logo/Logo.vue';
 
-export default {
-  name: 'uids-iowa-footer',
-  components: { UidsLogo },
-  props: {
-    /**
-     * The site name, shown below the logo.
-     */
-    site_name: {
-      type: String,
-      default: '',
-    },
-    /**
-     * URL that the site name links to.
-     */
-    site_url: {
-      type: String,
-      default: '',
-    },
-    /**
-     * Determines whether to use the healthcare version of the IOWA Logo.
-     */
-    healthcare: {
-      type: Boolean,
-      default: false,
-    },
+defineOptions({ name: 'uids-iowa-footer' });
+
+defineProps({
+  /**
+   * The site name, shown below the logo.
+   */
+  site_name: {
+    type: String,
+    default: '',
   },
-  setup() {
-    return {
-      logoUrl,
-    };
+  /**
+   * URL that the site name links to.
+   */
+  site_url: {
+    type: String,
+    default: '',
   },
-};
+  /**
+   * Determines whether to use the healthcare version of the IOWA Logo.
+   */
+  healthcare: {
+    type: Boolean,
+    default: false,
+  },
+});
 </script>
 
 <template>

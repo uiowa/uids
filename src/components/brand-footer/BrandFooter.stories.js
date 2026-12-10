@@ -21,6 +21,7 @@ const FooterParentSiteNameExample = {
 export default {
   title: 'Branding/Brand Footer',
   component: UidsIowaFooter,
+  tags: ['autodocs'],
   // Story-only wrapper that scopes BrandFooter.stories.scss to these stories.
   decorators: [
     () => ({ template: '<div class="sb-brand-footer-stories"><story /></div>' }),
