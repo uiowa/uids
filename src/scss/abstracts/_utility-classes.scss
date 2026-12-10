@@ -130,3 +130,29 @@
     }
   }
 }
+
+// Single-sided borders in the surface's border color. uids-core has no bg--* surfaces to
+// set --uiowa-color-border, hence the fallback.
+$-element-border: var(--uiowa-stroke-width-default) solid var(--uiowa-color-border, var(--uiowa-color-border-default));
+
+// The inline sides wait for the sm breakpoint, where two-column grids sit side by side.
+// Below it the element is stacked and has no neighbor to divide from.
+.element--border-inline-start {
+  @include utilities.breakpoint(sm) {
+    border-inline-start: $-element-border;
+  }
+}
+
+.element--border-inline-end {
+  @include utilities.breakpoint(sm) {
+    border-inline-end: $-element-border;
+  }
+}
+
+.element--border-block-start {
+  border-block-start: $-element-border;
+}
+
+.element--border-block-end {
+  border-block-end: $-element-border;
+}
