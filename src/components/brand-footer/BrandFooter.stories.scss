@@ -1,5 +1,5 @@
 // Story-only styles for the brand footer examples. Imported by
-// BrandFooter.stories.js only; not compiled into dist or part of UIDS.
+// BrandFooter.stories.js and WebPage.stories.js; not compiled into dist or part of UIDS.
 //
 // Once a story loads, these styles stay on the page for every story
 // viewed after it, so every rule is nested under `.sb-brand-footer-stories`,
@@ -20,157 +20,67 @@
     }
   }
 
-  // === Contact information === //
-  // FooterContactExample.js. No bottom margin: the footer's columns and bottom
-  // slot supply the spacing around it.
-  &__contact {
-    // Phone and email icons. Matches the removed `.footer p a` icon styles.
-    p a {
-      i,
-      svg,
-      span {
-        margin-right: variables.$sm;
-        font-size: variables.$small-font-size;
-        color: var(--uiowa-color-neutral-300);
-      }
-    }
-  }
+  // === Gaps: what the UIDS classes in the examples don't cover === //
+  // The example markup uses only UIDS and Font Awesome classes, so these rules
+  // select by structure instead of adding story-only classes to it.
 
-  // === Parent site name === //
-  // FooterParentSiteNameExample in BrandFooter.stories.js. Matches the removed
-  // `.footer .parent-site-name` styles. Nested a level deeper so its link outranks
-  // the footer's `.footer a`.
-  .sb-brand-footer-stories__parent-site-name {
-    margin: 0 0 .625rem;
-    color: #ccc;
-    font-size: 1.4rem;
-    line-height: 1.15;
-    font-weight: 300;
-
-    a {
-      color: #ccc;
-      text-decoration: none;
-
-      &:hover,
-      &:focus {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  // Social icons sit side by side.
-  &__social {
-    display: flex;
-    flex-wrap: wrap;
+  // `.element--list-none` drops the bullets but keeps the base list margins.
+  .footer ul.element--list-none {
     margin: 0;
-    padding: 0;
-    list-style-type: none;
-    line-height: 2;
-
-    @include utilities.breakpoint(md) {
-      line-height: 1;
-    }
 
     li {
-      margin: 0;
-      padding: 0;
-      list-style-type: none;
+      margin-bottom: 0;
+    }
+  }
+
+  // Contact icons: gray rather than the link's gold.
+  .footer p a .fas {
+    color: var(--uiowa-color-neutral-300);
+  }
+
+  // Social icons: white rather than gold, and the old line height.
+  nav[aria-label='Social media'] {
+    ul {
+      line-height: 2;
+
+      @include utilities.breakpoint(md) {
+        line-height: 1;
+      }
     }
 
     a {
       color: var(--uiowa-color-text-inverse);
-      font-size: 1.1rem;
-      font-weight: variables.$font-weight-light;
-      text-decoration: none;
-    }
-
-    i {
-      color: var(--uiowa-color-text-inverse);
-      font-size: var(--uiowa-typography-font-size-160);
-      @include utilities.margin($right: variables.$md);
     }
   }
 
-  &__link-text {
-    @include utilities.element-invisible;
+  // Footer menus: white, light, 1.1rem links rather than the footer's gold links.
+  nav.footer__column a {
+    color: var(--uiowa-color-text-inverse);
+    font-size: 1.1rem;
+    font-weight: variables.$font-weight-light;
   }
 
-  // === Menus === //
-  // Each menu's wrapper in FooterMenusExample.js, a column beside the contact
-  // section. The footer's column gaps space it.
-  &__nav {
-    @include utilities.breakpoint(md) {
-      display: flex;
-    }
-  }
+  // Bottom slot: small white text, with dividers and spacing between the policy
+  // links. The copyright line fills its own row (`.flex--break`).
+  .footer__bottom li {
+    padding: 0 variables.$sm;
+    margin-bottom: variables.$xsm;
+    color: var(--uiowa-color-text-inverse);
+    font-size: variables.$small-font-size;
+    border-right: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-500);
 
-  // FooterMenusExample.js. Matches the removed `.footer__links .menu` styles.
-  &__menu {
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-
-    li {
-      display: block;
-      margin: 0;
-      list-style-type: none;
+    &:first-child,
+    &:nth-child(2) {
+      padding-left: 0;
     }
 
-    a {
-      color: var(--uiowa-color-text-inverse);
-      font-size: 1.1rem;
-      font-weight: variables.$font-weight-light;
-      text-decoration: none;
-
-      &:hover,
-      &:focus {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  // === Bottom === //
-  // FooterSocketExample.js. Matches the removed `.socket__menu` styles.
-  &__bottom-menu {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-
-    li {
-      margin: 0 0 variables.$xsm;
-      padding: 0 variables.$sm;
-      list-style-type: none;
-      color: var(--uiowa-color-text-inverse);
-      font-size: variables.$small-font-size;
-      border-right: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-500);
-
-      // The copyright line fills its own row.
-      &:first-child {
-        flex-basis: 100%;
-        padding-left: 0;
-        border-right: none;
-      }
-
-      &:nth-child(2) {
-        padding-left: 0;
-      }
-
-      &:last-child {
-        padding-right: 0;
-        border-right: none;
-      }
+    &:first-child,
+    &:last-child {
+      border-right: none;
     }
 
-    a {
-      color: variables.$primary;
-      text-decoration: none;
-
-      &:hover,
-      &:focus {
-        text-decoration: underline;
-      }
+    &:last-child {
+      padding-right: 0;
     }
   }
 }

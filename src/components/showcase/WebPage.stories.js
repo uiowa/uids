@@ -189,12 +189,12 @@ const Template = {
         <!-- Story-only wrapper that scopes BrandFooter.stories.scss to the footer examples. -->
         <div class="sb-brand-footer-stories">
           <uids-iowa-footer :healthcare="false" site_name="College of Liberal Arts and Sciences">
-            <div class="sb-brand-footer-stories__contact">
+            <div>
               <p>
                 000 Building Name<br>
                 Iowa City, Iowa 52242<br>
                 <a href="tel:319-000-0000">
-                  <span class="fa-phone fas" aria-hidden="true"></span> 319-000-0000
+                  <span class="fa-phone fas fa-sm fa-fw" aria-hidden="true"></span> 319-000-0000
                 </a>
               </p>
             </div>

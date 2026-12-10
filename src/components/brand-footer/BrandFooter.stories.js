@@ -7,13 +7,12 @@ import brandFooterTokens from '../../tokens/components/brand-footer.json';
 import { componentTokensStory } from '../tokens/componentTokens.js';
 import './BrandFooter.stories.scss';
 
-// Story-only parent site name, then the contact information, for the default slot.
-// Styled by BrandFooter.stories.scss.
+// Example parent site name, then the contact information, for the default slot.
 const FooterParentSiteNameExample = {
   name: 'FooterParentSiteNameExample',
   components: { FooterContactExample },
   template: `
-    <div class="sb-brand-footer-stories__parent-site-name">Office of Strategic Communication</div>
+    <p class="element--light-intro">Office of Strategic Communication</p>
     <footer-contact-example />
   `,
 };

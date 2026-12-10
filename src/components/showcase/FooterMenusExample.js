@@ -1,8 +1,8 @@
 /**
  * Story-only footer menus for the brand footer's right slot, modelled on the
  * SiteNow footer primary, secondary, and tertiary menus. The footer's
- * `.footer__column` styles lay out each menu as a column; everything else is
- * styled by BrandFooter.stories.scss. Not part of UIDS.
+ * `.footer__column` styles lay out each menu as a column. Built from UIDS
+ * classes. Not part of UIDS.
  */
 const menus = [
   {
@@ -28,10 +28,10 @@ export default {
     <nav
       v-for="menu in menus"
       :key="menu.label"
-      class="footer__column sb-brand-footer-stories__nav"
+      class="footer__column"
       :aria-label="menu.label"
     >
-      <ul class="sb-brand-footer-stories__menu">
+      <ul class="element--list-none">
         <li v-for="item in menu.items" :key="item">
           <a href="#">{{ item }}</a>
         </li>
