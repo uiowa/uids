@@ -74,7 +74,6 @@
   --uiowa-typography-font-weight-bold: 700;
   --uiowa-typography-font-weight-heavy: 900;
   --uiowa-typography-font-size-74: 0.7421875rem;
-  --uiowa-typography-font-size-79: 0.791667rem;
   --uiowa-typography-font-size-80: 0.8rem;
   --uiowa-typography-font-size-89: 0.890625rem;
   --uiowa-typography-font-size-90: 0.9rem;
@@ -92,7 +91,6 @@
   --uiowa-typography-font-size-195: 1.95rem;
   --uiowa-typography-font-size-210: 2.1rem;
   --uiowa-typography-font-size-220: 2.2rem;
-  --uiowa-typography-font-size-225: 2.25rem;
   --uiowa-typography-font-size-230: 2.3rem;
   --uiowa-typography-font-size-335: 3.35rem;
   --uiowa-typography-line-height-100: 1;
@@ -107,6 +105,7 @@
   --uiowa-typography-line-height-090: 0.9;
   --uiowa-typography-letter-spacing-normal: 0px;
   --uiowa-typography-small-print-multiple: 0.75;
+  --uiowa-typography-scale-compact: 1; /** Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule. A Headline, Subhead or Subhead 2 can take it. */
   --uiowa-typography-scale-related: 1.5; /** Between closely related elements, such as a heading and its text. */
   --uiowa-typography-scale-break: 2; /** Below display type, and between distinct sections or content groups. */
   --uiowa-typography-highlight-headline-padding: 0.1; /** Added on all four sides of the box, and at the top and bottom of a highlighted headline, so the gaps above and below measure from the box. */
@@ -199,11 +198,9 @@
   --uiowa-typography-body-font-weight: var(--uiowa-typography-font-weight-normal);
   --uiowa-typography-body-line-height: var(--uiowa-typography-line-height-150);
   --uiowa-typography-body-letter-spacing: var(--uiowa-typography-letter-spacing-normal);
-  --uiowa-typography-body-x-small-font-size: var(--uiowa-typography-font-size-79);
   --uiowa-typography-body-small-font-size: var(--uiowa-typography-font-size-100);
   --uiowa-typography-body-medium-font-size: var(--uiowa-typography-font-size-119);
   --uiowa-typography-body-large-font-size: var(--uiowa-typography-font-size-150);
-  --uiowa-typography-body-x-large-font-size: var(--uiowa-typography-font-size-225);
   --uiowa-typography-small-print-font-weight: var(--uiowa-typography-font-weight-normal);
   --uiowa-typography-small-print-line-height: var(--uiowa-typography-line-height-150);
   --uiowa-typography-small-print-letter-spacing: var(--uiowa-typography-letter-spacing-normal);
@@ -227,14 +224,12 @@
   --uiowa-typography-subhead-font-weight: var(--uiowa-typography-font-weight-medium-bold);
   --uiowa-typography-subhead-line-height: var(--uiowa-typography-line-height-110);
   --uiowa-typography-subhead-letter-spacing: var(--uiowa-typography-letter-spacing-normal);
-  --uiowa-typography-subhead-x-small-line-height: var(--uiowa-typography-line-height-125);
   --uiowa-typography-subhead-small-line-height: var(--uiowa-typography-line-height-125);
   --uiowa-typography-subhead-2-font-weight: var(--uiowa-typography-font-weight-normal);
   --uiowa-typography-subhead-2-font-weight-emphasis: var(--uiowa-typography-font-weight-medium); /** Subhead 2's one emphasis: a heading set in Subhead 2, and the line that leads a details group, such as the date. Everything else in Subhead 2 stays at fontWeight. */
   --uiowa-typography-subhead-2-line-height: var(--uiowa-typography-line-height-130);
   --uiowa-typography-subhead-2-letter-spacing: var(--uiowa-typography-letter-spacing-normal);
   --uiowa-typography-subhead-2-large-line-height: var(--uiowa-typography-line-height-120);
-  --uiowa-typography-subhead-2-x-large-line-height: var(--uiowa-typography-line-height-120);
   --uiowa-typography-label-large-font-weight: var(--uiowa-typography-font-weight-medium);
   --uiowa-typography-label-large-font-size: var(--uiowa-typography-font-size-104);
   --uiowa-typography-label-large-line-height: var(--uiowa-typography-line-height-140);
@@ -1020,16 +1015,9 @@ h6:not(:first-child), .h6:not(:first-child) {
   margin-top: var(--uiowa-space-200);
 }
 
-.type-scale--x-small {
-  --uiowa-type-base: var(--uiowa-typography-body-x-small-font-size);
-  --uiowa-type-space-related: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-related));
-  --uiowa-type-space-break: calc(var(--uiowa-typography-body-x-small-font-size) * var(--uiowa-typography-scale-break));
-  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-x-small-line-height);
-  --uiowa-type-subhead-2-line-height: var(--uiowa-typography-subhead-2-line-height);
-}
-
 .type-scale--small {
   --uiowa-type-base: var(--uiowa-typography-body-small-font-size);
+  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-small-font-size) * var(--uiowa-typography-scale-compact));
   --uiowa-type-space-related: calc(var(--uiowa-typography-body-small-font-size) * var(--uiowa-typography-scale-related));
   --uiowa-type-space-break: calc(var(--uiowa-typography-body-small-font-size) * var(--uiowa-typography-scale-break));
   --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-small-line-height);
@@ -1039,6 +1027,7 @@ h6:not(:first-child), .h6:not(:first-child) {
 :where(:root),
 .type-scale--medium {
   --uiowa-type-base: var(--uiowa-typography-body-medium-font-size);
+  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-medium-font-size) * var(--uiowa-typography-scale-compact));
   --uiowa-type-space-related: calc(var(--uiowa-typography-body-medium-font-size) * var(--uiowa-typography-scale-related));
   --uiowa-type-space-break: calc(var(--uiowa-typography-body-medium-font-size) * var(--uiowa-typography-scale-break));
   --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
@@ -1047,18 +1036,11 @@ h6:not(:first-child), .h6:not(:first-child) {
 
 .type-scale--large {
   --uiowa-type-base: var(--uiowa-typography-body-large-font-size);
+  --uiowa-type-space-compact: calc(var(--uiowa-typography-body-large-font-size) * var(--uiowa-typography-scale-compact));
   --uiowa-type-space-related: calc(var(--uiowa-typography-body-large-font-size) * var(--uiowa-typography-scale-related));
   --uiowa-type-space-break: calc(var(--uiowa-typography-body-large-font-size) * var(--uiowa-typography-scale-break));
   --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
   --uiowa-type-subhead-2-line-height: var(--uiowa-typography-subhead-2-large-line-height);
-}
-
-.type-scale--x-large {
-  --uiowa-type-base: var(--uiowa-typography-body-x-large-font-size);
-  --uiowa-type-space-related: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-related));
-  --uiowa-type-space-break: calc(var(--uiowa-typography-body-x-large-font-size) * var(--uiowa-typography-scale-break));
-  --uiowa-type-subhead-line-height: var(--uiowa-typography-subhead-line-height);
-  --uiowa-type-subhead-2-line-height: var(--uiowa-typography-subhead-2-x-large-line-height);
 }
 
 .type-rich-text > :where(p, ul, ol) {
