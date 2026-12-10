@@ -23,10 +23,10 @@ export default {
         300 Plaza Centre One<br>
         Iowa City, Iowa 52242<br>
         <a href="tel:319-384-0019">
-          <span class="fa-phone fas" role="presentation"></span> 319-384-0019
+          <span class="fa-phone fas" aria-hidden="true"></span> 319-384-0019
         </a><br>
         <a href="mailto:osc-brand@uiowa.edu?subject=OSC Contact Email:">
-          <span class="fa-envelope fas" role="presentation"></span> osc-brand@uiowa.edu
+          <span class="fa-envelope fas" aria-hidden="true"></span> osc-brand@uiowa.edu
         </a>
       </p>
       <nav aria-label="Social media">

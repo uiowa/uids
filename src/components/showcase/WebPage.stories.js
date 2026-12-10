@@ -194,7 +194,7 @@ const Template = {
                 000 Building Name<br>
                 Iowa City, Iowa 52242<br>
                 <a href="tel:319-000-0000">
-                  <span class="fa-phone fas" role="presentation"></span> 319-000-0000
+                  <span class="fa-phone fas" aria-hidden="true"></span> 319-000-0000
                 </a>
               </p>
             </div>
