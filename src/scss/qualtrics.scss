@@ -17,6 +17,13 @@ $qx-gutter: 3rem;
 $qx-gutter-phone: 1rem;
 $qx-canvas: 45rem + $qx-gutter * 2;
 
+// Text is set in the Medium type hierarchy: body text, labels at 0.875× the body and small print
+// at 0.75×.
+$body-size: 1.1875rem;
+$body-line-height: 1.5;
+$label-size: $body-size * 0.875;
+$small-print-size: $body-size * 0.75;
+
 // The wordmark at its size in the narrow IOWA bar.
 $wordmark-height: variables.$logo-icon-narrow-height;
 $wordmark-width: $wordmark-height * math.div(logo-art.$iowa-wordmark-width, logo-art.$iowa-wordmark-height);
@@ -42,6 +49,11 @@ $wordmark-width: $wordmark-height * math.div(logo-art.$iowa-wordmark-width, logo
 // Qualtrics declares its variables on :root[data-mode="dark"] and :root:not([data-mode]).
 html:root:root {
   @include form-mixins.form-vars;
+
+  --form-label-font-size: #{$body-size};
+  --form-input-font-size: #{$body-size};
+  --form-input-padding: #{$body-size * 0.5};
+  --form-input-height: #{$body-size * 3};
 
   --qx-bar: #{variables.$primary};
   --qx-bar-line: transparent;
@@ -211,6 +223,16 @@ html:root:root[data-mode='dark'] {
   padding-top: var(--uiowa-space-150);
 }
 
+// Qualtrics pads every question for its error box and adds a margin below it. The
+// padding alone is the gap between questions here.
+#page .question {
+  margin-bottom: 0;
+}
+
+#page .question .question-error-wrapper {
+  padding-block: var(--uiowa-space-100);
+}
+
 // ---- Text ------------------------------------------------------------------------------
 
 // The Header field: the survey's title, then any paragraphs of body text.
@@ -226,15 +248,30 @@ html:root:root[data-mode='dark'] {
   p {
     margin: var(--uiowa-space-50) 0 0;
     font-family: variables.$font-family-sans-serif;
-    font-size: variables.$base-font-size;
+    font-size: $body-size;
     font-weight: variables.$font-weight-normal;
-    line-height: var(--uiowa-typography-body-line-height);
+    line-height: $body-line-height;
   }
 }
 
-// A question is the label of its answers.
+#page .question {
+  line-height: $body-line-height;
+}
+
+// A question's text is the label of its answers: Qualtrics names the answer group by it.
 #page .question .question-display {
-  @include form-mixins.form-label;
+  margin-bottom: var(--uiowa-space-50);
+  color: var(--uiowa-color-text);
+}
+
+// A Text / Graphic question has no answers. It is body text, and bold is its author's to set.
+#page .question.db .question-display {
+  margin-bottom: 0;
+  font-weight: variables.$font-weight-normal;
+}
+
+#page .form .choice-label {
+  font-weight: variables.$font-weight-bold;
 }
 
 #page main a {
@@ -261,6 +298,34 @@ html:root:root[data-mode='dark'] {
   padding-inline: var(--form-item-margin) 0;
 }
 
+// In columns, Qualtrics shrinks the grid to its text, caps the width of each choice and makes
+// every row as tall as the tallest choice. Here the columns share the question's width, and a
+// row is as tall as its own choices, which start at its top.
+#page .mc .choices.columnar {
+  width: 100%;
+  grid-auto-rows: auto;
+  align-items: start;
+  gap: variables.$mobile-width-gutter var(--uiowa-space-150);
+
+  .choice {
+    margin-bottom: 0;
+  }
+
+  .choice .choice-label {
+    max-width: none;
+  }
+
+  // A phone has room for one column of body text. Qualtrics sets the columns inline.
+  @media (max-width: #{$qx-phone}) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+// The mark sits beside the first line of a choice that wraps.
+#page .mc.vertical .choices.columnar .choice-label {
+  align-items: flex-start;
+}
+
 #page .mc .choice.focused .radio-button {
   outline: var(--uiowa-stroke-width-focused) solid var(--uiowa-color-text);
   outline-offset: 2px;
@@ -278,13 +343,245 @@ html:root:root[data-mode='dark'] {
 
 // ---- Fields ----------------------------------------------------------------------------
 
-#page .question:is(.te, .form) :is(.text-input, textarea) {
+// A dropdown's button is a field too.
+#page .question:is(.te, .form) :is(.text-input, textarea),
+#page .select-menu.menu-button {
   @include form-mixins.form-field;
   outline-offset: 0;
 }
 
+#page .select-menu.menu-button {
+  display: flex;
+}
+
 #page .question:is(.te, .form) textarea {
   @include form-mixins.form-textarea;
+}
+
+// A dropdown's list has a hairline edge: its shadow does not show on the dark page.
+#page .select-menu.menu-dropdown {
+  border-color: var(--uiowa-color-hairline);
+
+  .menu-item {
+    font-size: var(--form-input-font-size);
+  }
+}
+
+// ---- Rank order ------------------------------------------------------------------------
+
+// A row to drag is as tall as a text field.
+#page .ro .draggable-list-item .item-wrapper {
+  min-height: var(--form-input-height);
+}
+
+// ---- Scales ----------------------------------------------------------------------------
+// A matrix, a side by side table and a slider set a scale's labels over a hairline.
+
+$scale-line-height: var(--uiowa-typography-line-height-125);
+
+// A hairline along one edge of a box, drawn as a background so that it can stop short of the
+// box's sides.
+@mixin rule($edge, $length: 100%) {
+  background-image: linear-gradient(var(--uiowa-color-hairline), var(--uiowa-color-hairline));
+  background-repeat: no-repeat;
+  background-position: $edge;
+  background-size: $length var(--uiowa-stroke-width-default);
+}
+
+// The points of a scale are supporting text, in small print on tight lines.
+#page .matrix .matrix-scale-points-item,
+#page .sbs .sbs-scale-point {
+  color: var(--uiowa-color-text-supporting);
+  font-size: $small-print-size;
+  font-weight: variables.$font-weight-normal;
+  line-height: $scale-line-height;
+}
+
+// A matrix and a side by side table hang this far over each of the question's edges. Their
+// rules stop at those edges.
+$table-overhang: 1.5rem;
+
+// ---- Matrix ----------------------------------------------------------------------------
+
+// Qualtrics' statement column is too narrow for a sentence of body text. The layouts that
+// set their own columns keep them.
+#page .matrix:not(.bipolar, .max-diff) .matrix-table:not(.statements-above) .matrix-content {
+  grid-template-columns: minmax(6.25rem, 35%) 1fr;
+}
+
+// The header's padding is its overhang.
+#page .matrix .matrix-table .matrix-header-gap,
+#page .matrix .matrix-table .matrix-header {
+  @include rule(bottom);
+  background-origin: content-box;
+}
+
+// A rule between rows. Qualtrics makes either .grid-group or .statement-wrapper the box
+// beside a row's statement.
+#page .matrix .matrix-table .matrix-row + .matrix-row {
+  :is(.matrix-statement-header, .grid-group, .statement-wrapper) {
+    @include rule(left top, calc(100% - #{$table-overhang}));
+  }
+
+  .matrix-statement-header {
+    background-position: right top;
+  }
+}
+
+// ---- Side by side ----------------------------------------------------------------------
+
+#page .sbs .sbs-column-header {
+  padding-bottom: var(--uiowa-space-50);
+  font-size: $small-print-size;
+  font-weight: variables.$font-weight-bold;
+  line-height: $scale-line-height;
+}
+
+#page .sbs .sbs-scale-points {
+  @include rule(top, calc(100% - var(--uiowa-space-100)));
+  margin-top: var(--uiowa-space-50);
+  padding-top: var(--uiowa-space-50);
+}
+
+// The title of a column with no scale, such as a column of dropdowns, sits at the foot of
+// the header, in line with the field under it.
+#page .sbs .column-header-wrapper > .choice-content:only-child {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-inline: var(--uiowa-space-100) 0;
+  text-align: start;
+}
+
+#page .sbs .sbs-column-cell {
+  // Qualtrics' column divider.
+  border-right: 0;
+
+  .select-menu.menu-button {
+    min-width: 8.5em;
+    max-width: none;
+    margin: var(--uiowa-space-50) 0 var(--uiowa-space-50) var(--uiowa-space-100);
+  }
+}
+
+// A rule under the header and between rows. Each stops at the question's edges, and so does
+// what is in the last column.
+#page .sbs .sbs-table {
+  .sticky-header {
+    @include rule(bottom);
+  }
+
+  .sbs-statement + .sbs-statement,
+  .sbs-column-cell + .sbs-column-cell {
+    @include rule(top);
+  }
+
+  .sbs-column:first-child > * {
+    background-position-x: right;
+    background-size: calc(100% - #{$table-overhang}) var(--uiowa-stroke-width-default);
+  }
+
+  .sbs-column:last-child > * {
+    padding-inline-end: $table-overhang;
+    background-position-x: left;
+    background-size: calc(100% - #{$table-overhang}) var(--uiowa-stroke-width-default);
+  }
+}
+
+// ---- Sliders ---------------------------------------------------------------------------
+
+#page .slider .slider-labels {
+  gap: var(--uiowa-space-100);
+  margin-bottom: var(--uiowa-space-100);
+  padding-bottom: var(--uiowa-space-50);
+  border-bottom: var(--uiowa-stroke-width-default) solid var(--uiowa-color-hairline);
+}
+
+#page .slider:not(.star) .slider-labels {
+  align-items: flex-end;
+  font-weight: variables.$font-weight-bold;
+
+  // Seven labels fit a phone only at the small size, with next to no gap.
+  @media (max-width: #{$qx-phone}) {
+    gap: var(--uiowa-space-25);
+    font-size: var(--uiowa-typography-size-small);
+  }
+}
+
+#page .slider .slider-statement {
+  margin-bottom: var(--uiowa-space-150);
+
+  .choice {
+    font-weight: variables.$font-weight-bold;
+  }
+}
+
+// The chosen value, as a gold number. Its slot is there before a value is, so the stars of
+// every row line up.
+$value-size: $body-size * 1.5;
+$star-size: 2rem;
+
+#page .slider .slider-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: $value-size;
+  height: $value-size;
+  margin: #{($star-size - $value-size) * 0.5} 0 0 var(--uiowa-space-50);
+  padding: 0 var(--uiowa-space-25);
+
+  &:not(:empty) {
+    border-radius: var(--uiowa-radius-full);
+    background: var(--uiowa-color-brand-gold);
+    color: var(--uiowa-color-brand-black);
+    font-size: $label-size;
+    font-weight: variables.$font-weight-medium;
+  }
+}
+
+// Labels over stars run on as supporting text, an arrow before each after the first.
+#page .slider.star .slider-labels {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: var(--uiowa-space-25) var(--uiowa-space-50);
+  margin-bottom: 0;
+  padding-inline-end: 0;
+  color: var(--uiowa-color-text-supporting);
+  font-size: $small-print-size;
+  line-height: $scale-line-height;
+}
+
+#page .slider.star .slider-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--uiowa-space-50);
+  text-align: start;
+
+  // After the slash is the arrow's text for a screen reader: none.
+  + .slider-label::before {
+    content: '→';
+    content: '→' / '';
+  }
+}
+
+#page .slider.star .slider-statement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uiowa-space-50) var(--uiowa-space-150);
+  margin-bottom: 0;
+  padding-block: var(--uiowa-space-100);
+
+  + .slider-statement {
+    border-top: var(--uiowa-stroke-width-default) solid var(--uiowa-color-hairline);
+  }
+
+  .choice {
+    flex: 1 1 10rem;
+    min-width: 0;
+    margin-bottom: 0;
+  }
 }
 
 // ---- Buttons ---------------------------------------------------------------------------
