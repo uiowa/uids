@@ -7,20 +7,12 @@ Notable changes to UIDS, grouped by release, newest first. The format follows
 When a change alters a rendered value, list the old value and the new one. A design
 system built from UIDS should be able to catch up using this file alone.
 
-## [5.0.0-alpha.2](https://github.com/uiowa/uids/compare/v5.0.0-alpha.1...v5.0.0-alpha.2)
-
 ### Added
 
 - Grid has a **Fill height** setting (`fill_height`, class `grid--fill-height`).
   An item that is alone in its grid column grows to the column's height, so items
   in one row share a height. Columns holding several items don't change. The
   setting is off by default, so existing grids don't change.
-
-### Changed
-
-- Node 26 is the minimum supported version.
-- The `vue` dependency requires 3.5.42 or later, which fixes an XSS in server-side
-  rendering.
 
 ## [5.0.0-alpha.1](https://github.com/uiowa/uids/compare/v5.0.0-alpha.0...v5.0.0-alpha.1)
 
