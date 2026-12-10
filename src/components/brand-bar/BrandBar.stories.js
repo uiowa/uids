@@ -3,16 +3,11 @@ import UserMenuExample from '../showcase/UserMenuExample.js';
 import BrandBarDocs from './BrandBarDocs.mdx';
 import brandBarTokens from '../../tokens/components/brand-bar.json';
 import { componentTokensStory } from '../tokens/componentTokens.js';
-import './BrandBar.stories.scss';
 
 export default {
   title: 'Components/Branding/Brand Bar',
   component: UidsIowaBar,
   tags: ['autodocs'],
-  // Story-only wrapper that scopes BrandBar.stories.scss to these stories.
-  decorators: [
-    () => ({ template: '<div class="sb-brand-bar-stories"><story /></div>' }),
-  ],
   argTypes: {
     site_name: {
       control: { type: 'text' },
@@ -45,10 +40,6 @@ export default {
     },
   },
   parameters: {
-    // Keep the story-only wrapper out of the HTML tab.
-    html: {
-      root: '.sb-brand-bar-stories',
-    },
     docs: {
       source: {
         code: null,
@@ -120,8 +111,10 @@ export const Large = {
   },
 };
 
-// The second row is story-only markup, styled in BrandBar.stories.scss,
-// recreating the removed `.iowa-bar__below` row. It is not part of UIDS.
+// This story demonstrates a SiteNow convention where the site title
+// is displayed on a second row instead of in the brand bar. This can
+// happen when there is a parent site title or the title of the site
+// is too long to fit.
 const ContentTemplate = {
   render: (args) => ({
     components: { UidsIowaBar, UserMenuExample },
@@ -137,9 +130,9 @@ const ContentTemplate = {
         :site_name_element="args.site_name_element"
       >${args.default}
       </uids-iowa-bar>
-      <div class="sb-brand-bar-stories__row">
-        <div class="sb-brand-bar-stories__row-container">
-          <div class="site-name">Icon Browser</div>
+      <div class="bg--white border--bottom">
+        <div class="page__container padding--block--md">
+          <h2 class="element--light-intro">Icon Browser</h2>
         </div>
       </div>
     `,
