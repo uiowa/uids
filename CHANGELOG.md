@@ -16,8 +16,8 @@ system built from UIDS should be able to catch up using this file alone.
   `site_name_element` to `span` when the page has its own `<h1>`; it accepts `h1`
   (default) or `span`. The default slot now follows the site name.
 - Brand bar `.iowa-bar__content` wrapper around the default slot, rendered only when the
-  slot has content. Below md it stacks under the site name on the bar's gold; at md and
-  up it fills the space after the site name as a flex row.
+  slot has content. It is a flex row at the end of the site name's row at every width,
+  vertically centered; below md the site name wraps to make room for it.
 - Brand bar `.iowa-bar__logo` wrapper around the logo. Below md it fills the row with
   the logo tab's black (`--uiowa-logo-background`); at md and up it is
   `display: contents` and has no effect on layout. Markup copied from the brand bar

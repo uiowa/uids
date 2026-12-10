@@ -3,7 +3,6 @@ import UidsButton from '../button/Button.vue';
 import '../../scss/components/_background.scss';
 import '../../scss/components/_border.scss';
 import '../../scss/components/menu.scss';
-import './UserMenuExample.scss';
 
 /**
  * Story-only faux HawkID user menu for the brand bar, shared by the Brand Bar stories and
