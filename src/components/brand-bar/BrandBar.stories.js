@@ -5,7 +5,7 @@ import brandBarTokens from '../../tokens/components/brand-bar.json';
 import { componentTokensStory } from '../tokens/componentTokens.js';
 
 export default {
-  title: 'Components/Branding/Brand Bar',
+  title: 'Branding/Brand Bar',
   component: UidsIowaBar,
   tags: ['autodocs'],
   argTypes: {

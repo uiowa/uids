@@ -3,7 +3,7 @@ import logoTokens from '../../tokens/components/logo.json';
 import { componentTokensStory } from '../tokens/componentTokens.js';
 
 export default {
-  title: 'Components/Branding/Logo',
+  title: 'Branding/Logo',
   parameters: {
     docs: {
       source: {
