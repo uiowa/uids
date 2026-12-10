@@ -3,7 +3,7 @@ import { kebabCase } from 'change-case';
 import breakpointTokens from '../../tokens/primitives/breakpoints.json';
 import semanticBreakpointTokens from '../../tokens/semantic/breakpoint.json';
 import { breakpointPixels, referencePath, variantSelector } from '../../tokens/resolve.js';
-import { CHANNEL_PROPERTY, computedValue, css } from './tokenDisplay.js';
+import { CHANNEL_PROPERTY, computedValue } from './tokenDisplay.js';
 
 /**
  * A Tokens page for one component, laid out like the Tokens stories. Rows come from the
@@ -147,11 +147,10 @@ export function componentTokensStory(tokenFile) {
         });
         const hasOverrides = rows.some((row) => row.overrides.length);
         const specimenStyle = (row) => ({ [CHANNEL_PROPERTY[row.kind]]: row.css });
-        return { sections, title, hasOverrides, specimenStyle, css };
+        return { sections, title, hasOverrides, specimenStyle };
       },
       template: `
         <div class="tk">
-          <component is="style">{{ css }}</component>
           <h1>{{ title }} tokens</h1>
           <p>Each preview is drawn by the token it references.</p>
           <p v-if="hasOverrides" class="tk__note">

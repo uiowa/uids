@@ -1,7 +1,7 @@
 import { computed, ref, onMounted } from 'vue';
 import breakpointTokens from '../../tokens/primitives/breakpoints.json';
 import semanticBreakpointTokens from '../../tokens/semantic/breakpoint.json';
-import { CHANNEL_PROPERTY, TYPOGRAPHY_CHANNELS, computedValue, css, primitiveOf } from './tokenDisplay.js';
+import { CHANNEL_PROPERTY, TYPOGRAPHY_CHANNELS, computedValue, primitiveOf } from './tokenDisplay.js';
 
 const TYPOGRAPHY_CHANNEL_PATTERN = new RegExp(`-(${TYPOGRAPHY_CHANNELS.map(({ name }) => name).join('|')})$`);
 
@@ -113,11 +113,10 @@ export default {
 export const Colors = {
   render: () => ({
     setup() {
-      return { tokens: useTokens(), primitiveOf, css };
+      return { tokens: useTokens(), primitiveOf };
     },
     template: `
       <div class="tk">
-        <component is="style">{{ css }}</component>
         <h1>Color tokens</h1>
         <p>Each swatch is painted by the token beside it.</p>
 
@@ -171,11 +170,10 @@ export const Typography = {
           })),
         }));
       });
-      return { tokens, styles, specimenStyle, typographyStyle, css };
+      return { tokens, styles, specimenStyle, typographyStyle };
     },
     template: `
       <div class="tk">
-        <component is="style">{{ css }}</component>
         <h1>Typography tokens</h1>
         <p>Each specimen is set by the token beside it.</p>
 
@@ -236,11 +234,10 @@ export const SpaceAndLayout = {
   name: 'Space and layout',
   render: () => ({
     setup() {
-      return { tokens: useTokens(), primitiveOf, breakpoints: BREAKPOINTS, css };
+      return { tokens: useTokens(), primitiveOf, breakpoints: BREAKPOINTS };
     },
     template: `
       <div class="tk">
-        <component is="style">{{ css }}</component>
         <h1>Space and layout tokens</h1>
 
         <h2>Space scale</h2>
@@ -327,11 +324,10 @@ export const BordersAndShapes = {
   name: 'Borders and shapes',
   render: () => ({
     setup() {
-      return { tokens: useTokens(), primitiveOf, css };
+      return { tokens: useTokens(), primitiveOf };
     },
     template: `
       <div class="tk">
-        <component is="style">{{ css }}</component>
         <h1>Border and shape tokens</h1>
         <p>Each specimen is drawn by the token beside it.</p>
 
@@ -385,11 +381,10 @@ export const BordersAndShapes = {
 export const Shadows = {
   render: () => ({
     setup() {
-      return { tokens: useTokens(), colorOf, css };
+      return { tokens: useTokens(), colorOf };
     },
     template: `
       <div class="tk">
-        <component is="style">{{ css }}</component>
         <h1>Shadow tokens</h1>
         <p>Each card is shadowed by the token beside it.</p>
         <h2>Semantic</h2>
@@ -420,11 +415,10 @@ export const Shadows = {
 export const Motion = {
   render: () => ({
     setup() {
-      return { tokens: useTokens(), primitiveOf, css };
+      return { tokens: useTokens(), primitiveOf };
     },
     template: `
       <div class="tk">
-        <component is="style">{{ css }}</component>
         <h1>Motion tokens</h1>
         <p>Point at a track to play it. Each dot moves with the token beside it.</p>
         <p class="tk__note">
