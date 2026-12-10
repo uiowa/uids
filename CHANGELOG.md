@@ -26,6 +26,9 @@ system built from UIDS should be able to catch up using this file alone.
   `medium` (`.iowa-bar--medium`), or `small` (`.iowa-bar--small`). Small is the former
   narrow bar. Medium uses the same compact bar as small, with a site name of 1.45rem
   (`typography.font-size.145`) at every width; small's is 1.2rem.
+- `.border--bottom` utility: a bottom border in the same color as `.border`
+  (`--uiowa-color-border`). SiteNow's `uids_base` defines a class with the same name in
+  `rgba(0, 0, 0, 0.25)` ([#714](https://github.com/uiowa/uids/issues/714)).
 
 #### Design tokens
 
