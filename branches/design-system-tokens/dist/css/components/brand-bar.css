@@ -1,53 +1,40 @@
-.site-name {
-  display: flex;
-  align-items: center;
-  margin: 0 auto 0 0;
-  text-align: left;
-  font-size: 1.8rem;
-  font-weight: 300;
-  line-height: 1;
-  font-family: var(--uiowa-typography-font-family-roboto);
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+:root {
+  --uiowa-brand-bar-site-name-font-family: var(--uiowa-typography-font-family-roboto);
+  --uiowa-brand-bar-site-name-font-weight: var(--uiowa-typography-font-weight-light);
+  --uiowa-brand-bar-site-name-line-height: var(--uiowa-typography-line-height-100);
+  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-165);
+  --uiowa-brand-bar-site-name-color: var(--uiowa-color-link-gold);
+  --uiowa-brand-bar-background: var(--uiowa-color-background-gold); /** Bar fill. */
 }
-.site-name a {
-  color: var(--uiowa-color-brand-black);
-  text-decoration: none;
-}
+
 @media (min-width: 61.25rem) {
-  .site-name {
-    flex-basis: content;
-    margin: 1px 0 0 0;
-    font-size: 2rem;
+  :root {
+    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-195);
   }
 }
 @media (min-width: 84.375rem) {
-  .site-name {
-    margin: 5px 0 0 0;
-    text-align: left;
-    font-size: 2.2rem;
+  :root {
+    --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-220);
   }
+}
+.iowa-bar--small {
+  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-120);
 }
 
-.parent-site-name {
-  font-weight: var(--uiowa-typography-font-weight-light);
-  flex-basis: content;
-  margin: 0 0 -10px 0;
-  padding: var(--uiowa-space-100) 0 0 1.25rem;
-  width: 100%;
-  background: var(--uiowa-color-brand-gold);
+.iowa-bar--medium {
+  --uiowa-brand-bar-site-name-font-size: var(--uiowa-typography-font-size-145);
 }
-.parent-site-name a {
-  color: var(--uiowa-color-brand-black);
-  text-decoration: none;
-}
-@media (min-width: 61.25rem) {
-  .parent-site-name {
-    background: transparent;
-    display: flex;
-    align-items: center;
-    margin: 0;
-    padding: 1px 0 0;
-    width: auto;
-  }
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+:root {
+  --uiowa-logo-text-color: var(--uiowa-color-brand-gold); /** Block Iowa text color. */
+  --uiowa-logo-subtext-color: var(--uiowa-color-text-inverse); /** Subtext color under the Block Iowa text. */
+  --uiowa-logo-background: var(--uiowa-color-background-black); /** Background for the logo tab. */
 }
 
 .iowa-bar {
@@ -55,27 +42,35 @@
   z-index: 2;
   display: block;
   min-height: auto;
-  background: var(--uiowa-color-brand-black);
+  background: var(--uiowa-brand-bar-background);
 }
 @media (min-width: 61.25rem) {
   .iowa-bar {
     min-height: 80px;
-    background: var(--uiowa-color-brand-gold);
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar:not(.iowa-bar--narrow) {
+  .iowa-bar:not(.iowa-bar--small, .iowa-bar--medium) {
     height: 80px;
   }
 }
-@media (min-width: 61.25rem) {
-  .iowa-bar.iowa-bar--healthcare:not(.iowa-bar--narrow) {
-    height: 100px;
+@media (min-width: 84.375rem) {
+  .iowa-bar:not(.iowa-bar--small, .iowa-bar--medium) .logo--tab {
+    padding-top: 7px;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar.iowa-bar--healthcare:not(.iowa-bar--narrow) .logo--tab {
-    padding-top: 27px;
+  .iowa-bar.iowa-bar--healthcare:not(.iowa-bar--small, .iowa-bar--medium) {
+    height: 100px;
+  }
+}
+.iowa-bar__logo {
+  flex-basis: 100%;
+  background: var(--uiowa-logo-background);
+}
+@media (min-width: 61.25rem) {
+  .iowa-bar__logo {
+    display: contents;
   }
 }
 .iowa-bar .logo--tab {
@@ -84,18 +79,29 @@
 @media (min-width: 84.375rem) {
   .iowa-bar .logo--tab {
     margin-left: -12px;
-    padding: 27px 20px 20px;
   }
 }
 .iowa-bar .site-name {
-  width: 100%;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  margin: 0 auto 0 0;
   padding: 1.25rem;
-  background: var(--uiowa-color-brand-gold);
+  text-align: left;
+  font-size: var(--uiowa-brand-bar-site-name-font-size);
+  font-weight: var(--uiowa-brand-bar-site-name-font-weight);
+  line-height: var(--uiowa-brand-bar-site-name-line-height);
+  font-family: var(--uiowa-brand-bar-site-name-font-family);
+  color: var(--uiowa-brand-bar-site-name-color);
+}
+.iowa-bar .site-name a {
+  color: inherit;
+  text-decoration: none;
 }
 @media (min-width: 61.25rem) {
   .iowa-bar .site-name {
-    width: auto;
-    background: transparent;
+    flex: 0 1 auto;
+    margin: 1px 0 0 0;
     padding: 0;
   }
 }
@@ -104,16 +110,21 @@
     margin: 5px 0 0 0;
   }
 }
+.iowa-bar__content {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
 .iowa-bar__container {
   max-width: var(--uiowa-layout-container-max-standard);
   flex-wrap: wrap;
   justify-content: space-between;
+  display: flex;
   margin: 0 auto;
 }
 @media (min-width: 61.25rem) {
   .iowa-bar__container {
     justify-content: flex-start;
-    display: flex;
   }
 }
 @media (min-width: 61.25rem) {
@@ -123,121 +134,59 @@
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow.iowa-bar--healthcare {
+  .iowa-bar--small.iowa-bar--healthcare, .iowa-bar--medium.iowa-bar--healthcare {
     min-height: 50px;
     position: relative;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow.iowa-bar--healthcare .logo--tab {
+  .iowa-bar--small.iowa-bar--healthcare .logo--tab, .iowa-bar--medium.iowa-bar--healthcare .logo--tab {
     height: 70px;
     width: 119px;
-    padding: 15px;
   }
 }
-.iowa-bar--narrow.iowa-bar--healthcare .logo-icon {
-  height: 33px;
-}
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow.iowa-bar--healthcare .logo-icon {
+  .iowa-bar--small.iowa-bar--healthcare .logo-icon, .iowa-bar--medium.iowa-bar--healthcare .logo-icon {
     height: 41px;
   }
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow {
+  .iowa-bar--small, .iowa-bar--medium {
     min-height: 50px;
     position: relative;
   }
 }
-.iowa-bar--narrow .logo--tab {
+.iowa-bar--small .logo--tab, .iowa-bar--medium .logo--tab {
   margin-right: 10px;
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow .logo--tab {
+  .iowa-bar--small .logo--tab, .iowa-bar--medium .logo--tab {
     height: 56px;
     width: 119px;
-    padding: 15px;
   }
 }
 @media (min-width: 84.375rem) {
-  .iowa-bar--narrow .logo--tab {
+  .iowa-bar--small .logo--tab, .iowa-bar--medium .logo--tab {
     margin-bottom: -6px;
   }
 }
-.iowa-bar--narrow .logo-icon {
-  height: 20px;
-}
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow .logo-icon {
+  .iowa-bar--small .logo-icon, .iowa-bar--medium .logo-icon {
     height: 26px;
   }
 }
-@media (min-width: 84.375rem) {
-  .iowa-bar--narrow .parent-site-name {
-    padding: 6px 0 0 0;
-  }
-}
-.iowa-bar--narrow .site-name {
-  font-size: 1rem;
+.iowa-bar--small .site-name, .iowa-bar--medium .site-name {
   margin: 0;
-  padding: 1.25rem;
-  background: var(--uiowa-color-brand-gold);
+  padding: var(--uiowa-space-100) 1.25rem;
 }
 @media (min-width: 61.25rem) {
-  .iowa-bar--narrow .site-name {
-    background: transparent;
-    font-size: 1rem;
+  .iowa-bar--small .site-name, .iowa-bar--medium .site-name {
     padding: 0;
   }
 }
 @media (min-width: 84.375rem) {
-  .iowa-bar--narrow .site-name {
+  .iowa-bar--small .site-name, .iowa-bar--medium .site-name {
     padding: 6px 0 0 0;
-  }
-}
-.iowa-bar__below {
-  z-index: 2;
-  border-bottom: var(--uiowa-stroke-width-default) solid #e6e5e5;
-  background: var(--uiowa-color-background-white);
-}
-.iowa-bar__below .iowa-bar__container {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin-right: 0;
-  margin-left: 0;
-}
-@media (min-width: 61.25rem) {
-  .iowa-bar__below .iowa-bar__container {
-    display: flex;
-    position: unset;
-    min-height: 90px;
-    justify-content: unset;
-    margin-right: auto;
-    padding-left: 1.25rem;
-  }
-}
-@media (min-width: 84.375rem) {
-  .iowa-bar__below .iowa-bar__container {
-    margin-left: auto;
-    padding-left: 0;
-  }
-}
-.iowa-bar__below .site-name {
-  margin: 0;
-  text-align: left;
-  font-size: 1.8rem;
-}
-@media (min-width: 61.25rem) {
-  .iowa-bar__below .site-name {
-    width: 75%;
-    padding: 25px 20px 25px 0;
-    background: transparent;
-    font-size: 2rem;
-  }
-}
-@media (min-width: 84.375rem) {
-  .iowa-bar__below .site-name {
-    font-size: 2.2rem;
   }
 }
 
