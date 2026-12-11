@@ -56,7 +56,6 @@ const Template = {
       <main>
       <brand-bar
         size="small"
-        :healthcare='false'
         site_name="Profiles"
         site_name_element="span"
       >
