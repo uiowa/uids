@@ -3,6 +3,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
 import { breakpointPixels, referencePath, variantSelector as selectorFor } from './src/tokens/resolve.js';
+import { designSystemTokens, recordGroupDescriptions } from './scripts/design-system-tokens.js';
 
 const REM_IN_PIXELS = 16;
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -284,9 +285,14 @@ export default {
   usesDtcg: true,
   source: ['src/tokens/**/*.json'],
   expand: { include: ['typography'] },
+  preprocessors: ['uids/group-descriptions'],
   hooks: {
+    preprocessors: {
+      'uids/group-descriptions': (tokens) => recordGroupDescriptions(tokens),
+    },
     formats: {
       'uids/css-responsive': cssResponsive,
+      'uids/design-system-tokens': designSystemTokens,
     },
     transforms: {
       'uids/fluid-font-size': {
@@ -359,6 +365,14 @@ export default {
           filter: isBreakpoint,
         },
       ],
+    },
+    designSystem: {
+      transformGroup: 'css',
+      transforms: ['uids/fluid-font-size', 'uids/duration-css'],
+      // The artifact turns each token name into a variable, so these match the UIDS stylesheets.
+      prefix: 'uiowa',
+      buildPath: 'dist/claude/',
+      files: [{ destination: 'tokens.json', format: 'uids/design-system-tokens' }],
     },
   },
 };
