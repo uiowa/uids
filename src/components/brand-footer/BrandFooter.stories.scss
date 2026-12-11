@@ -1,0 +1,86 @@
+// Story-only styles for the brand footer examples. Imported by
+// BrandFooter.stories.js and WebPage.stories.js; not compiled into dist or part of UIDS.
+//
+// Once a story loads, these styles stay on the page for every story
+// viewed after it, so every rule is nested under `.sb-brand-footer-stories`,
+// the wrapper that the BrandFooter.stories.js decorator puts around each
+// brand footer story.
+@use '../../scss/abstracts/variables';
+@use '../../scss/abstracts/utilities';
+
+.sb-brand-footer-stories {
+  // Docs previews are narrower than the viewport, so the footer's viewport-based
+  // page-container layout would drop its gutters. Key it to the preview's width.
+  container: sb-brand-footer / inline-size;
+
+  .footer__container {
+    @container sb-brand-footer (width < #{variables.$break-page-container}) {
+      max-width: none;
+      margin: 0 variables.$gutter;
+    }
+  }
+
+  // === Gaps: what the UIDS classes in the examples don't cover === //
+  // The example markup uses only UIDS and Font Awesome classes, so these rules
+  // select by structure instead of adding story-only classes to it.
+
+  // `.element--list-none` drops the bullets but keeps the base list margins.
+  .footer ul.element--list-none {
+    margin: 0;
+
+    li {
+      margin-bottom: 0;
+    }
+  }
+
+  // Contact icons: gray rather than the link's gold.
+  .footer p a .fas {
+    color: var(--uiowa-color-neutral-300);
+  }
+
+  // Social icons: white rather than gold, and the old line height.
+  nav[aria-label='Social media'] {
+    ul {
+      line-height: 2;
+
+      @include utilities.breakpoint(md) {
+        line-height: 1;
+      }
+    }
+
+    a {
+      color: var(--uiowa-color-text-inverse);
+    }
+  }
+
+  // Footer menus: white, light, 1.1rem links rather than the footer's gold links.
+  nav.footer__column a {
+    color: var(--uiowa-color-text-inverse);
+    font-size: 1.1rem;
+    font-weight: variables.$font-weight-light;
+  }
+
+  // Bottom slot: small white text, with dividers and spacing between the policy
+  // links. The copyright line fills its own row (`.flex--break`).
+  .footer__bottom li {
+    padding: 0 variables.$sm;
+    margin-bottom: variables.$xsm;
+    color: var(--uiowa-color-text-inverse);
+    font-size: variables.$small-font-size;
+    border-right: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-500);
+
+    &:first-child,
+    &:nth-child(2) {
+      padding-left: 0;
+    }
+
+    &:first-child,
+    &:last-child {
+      border-right: none;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+}

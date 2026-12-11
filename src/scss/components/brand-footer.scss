@@ -1,19 +1,20 @@
 @use '../abstracts/variables';
 @use '../abstracts/utilities';
+@use '../abstracts/tokens/brand-footer';
 
 .footer {
   position: relative;
-  background: variables.$secondary;
+  background: var(--uiowa-brand-footer-background);
   @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: variables.$xlg, $left: 0);
-
-  @include utilities.breakpoint(md) {
-    @include utilities.padding($top: variables.$xlg, $right: 0, $bottom: 0, $left: 0);
-  }
+  // Default type for everything in the footer. Set sizes on blocks, not links:
+  // links inherit from whatever contains them.
+  font-size: var(--uiowa-brand-footer-font-size);
+  line-height: var(--uiowa-brand-footer-line-height);
 
   a {
-    color: variables.$primary;
+    color: var(--uiowa-brand-footer-link-color);
     text-decoration: none;
-    font-weight: variables.$font-weight-normal;
+    font-weight: var(--uiowa-brand-footer-link-font-weight);
     &:hover,
     &:focus {
       text-decoration: underline;
@@ -21,39 +22,24 @@
   }
 
   p {
-    color: #ccc;
-    line-height: 1.5;
-    font-weight: 100;
+    color: var(--uiowa-brand-footer-text-color);
+    // Base `p` sets its own line height, so this one can't inherit.
+    line-height: var(--uiowa-brand-footer-line-height);
+    font-weight: var(--uiowa-brand-footer-text-font-weight);
     margin-top: variables.$sm-md;
-
-    a {
-      color: variables.$primary;
-      text-decoration: none;
-      font-weight: variables.$font-weight-normal;
-      &:hover,
-      &:focus {
-        text-decoration: underline;
-      }
-
-      i, svg, span {
-        margin-right: variables.$sm;
-        font-size: variables.$small-font-size;
-        color: var(--uiowa-color-neutral-300);
-      }
-
-    }
   }
 
   // Override site-name when it is displayed in the footer.
   .site-name {
-    color: var(--uiowa-color-text-inverse);
-    font-size: 1.7rem;
-    line-height: 1;
-    margin-top: variables.$md;
-    font-weight: variables.$font-weight-heavy;
+    color: var(--uiowa-brand-footer-site-name-color);
+    font-size: var(--uiowa-brand-footer-site-name-font-size);
+    line-height: var(--uiowa-brand-footer-site-name-line-height);
+    font-weight: var(--uiowa-brand-footer-site-name-font-weight);
     margin-bottom: variables.$xsm;
+
     a {
-      color: var(--uiowa-color-text-inverse);
+      color: inherit;
+      font-weight: inherit;
       text-decoration: none;
       &:hover,
       &:focus {
@@ -62,171 +48,45 @@
     }
   }
 
-  // Override parent-site-name when it is displayed in the footer.
-  .parent-site-name {
-    color: #ccc;
-    font-size: 1.4rem;
-    margin-top: 0;
-    font-weight: 300;
-    margin-bottom: .625rem;
-    display: block;
-    background: variables.$secondary;
-    padding: 0;
-    a {
-      color: #ccc;
-      text-decoration: none;
-      &:hover, &:focus {
-        text-decoration: underline;
-      }
-    }
-  }
-
-
   &__container {
-    @include utilities.container-width;;
+    @include utilities.container-width;
 
-    //padding: 0 $gutter;
     @include utilities.breakpoint(page-container) {
       padding: 0;
     }
   }
 
+  // Gaps space the columns only between each other, so nothing trails the last one.
   &__container--flex {
+    display: flex;
+    flex-direction: column;
+    row-gap: variables.$lg;
+
     @include utilities.breakpoint(md) {
-      display: flex;
+      flex-direction: row;
       flex-wrap: wrap;
       column-gap: variables.$md;
     }
   }
 
-  &__links {
-    @include utilities.margin($top: 0, $right: 0, $bottom: variables.$lg);
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 0;
-
-    .menu {
-      margin: 0;
-      @extend %no-ul-list;
-
-      li {
-        /*
-         * %no-ul-list sets display: inline-block; for li,
-         *  which doesn't work for this menu.
-         */
-        display: block;
-      }
-
-      a {
-        font-weight: variables.$font-weight-light;
-        text-decoration: none;
-        color: var(--uiowa-color-text-inverse);
-        font-size: 1.1rem;
-        &:hover,
-        &:focus {
-          text-decoration: underline;
-        }
-      }
-
-      ul {
-        margin: 0;
-
-        li {
-          @extend %no-ul-list;
-
-        }
-      }
-    }
-  }
-
-  &__links--nav {
-    margin-bottom: variables.$xlg;
-
+  &__column {
     @include utilities.breakpoint(md) {
-      display: flex;
+      flex-grow: 1;
+      flex-shrink: 1;
+      flex-basis: 0;
     }
   }
 
-  &__links--contact {
+  // Bottom slot wrapper, below the columns. It renders whenever the bottom slot is
+  // passed, so its space is gated on content: a slot whose content renders nothing,
+  // such as a false `v-if`, leaves only comments, which `:empty` ignores.
+  &__bottom:not(:empty) {
+    padding-top: variables.$lg;
+  }
+
+  &__column--main {
     @include utilities.breakpoint(md) {
       flex-grow: 2;
-    }
-  }
-
-  &__links--icon {
-    /*
-     * Display icon menu as flex since the icons sit
-     *  side-by-side.
-     */
-    .menu {
-      flex-wrap: wrap;
-      display: flex;
-      line-height: 2;
-      @include utilities.breakpoint(md) {
-        line-height: 1;
-      }
-    }
-
-    a {
-      text-decoration: none;
-      color: var(--uiowa-color-text-inverse);
-    }
-
-    i {
-      color: var(--uiowa-color-text-inverse);
-      font-size: var(--uiowa-typography-font-size-160);
-      @include utilities.margin($right: variables.$md);
-    }
-
-    .link-text {
-      @include utilities.element-invisible;
-    }
-
-    ul,
-    li {
-      @extend %no-ul-list;
-    }
-  }
-}
-
-.socket {
-  &__menu {
-    @extend %no-ul-list;
-    display: flex;
-    flex-wrap: wrap;
-
-    li {
-      color: var(--uiowa-color-text-inverse);
-      font-size: variables.$small-font-size;
-      border-right: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-500);
-      margin-bottom: variables.$xsm;
-      @include utilities.padding($top: 0, $right: variables.$sm, $left: variables.$sm);
-
-      &:first-child {
-        flex-basis: 100%;
-        border-right: none;
-      }
-      &:nth-child(2) {
-        padding-left: 0;
-      }
-
-      &:last-child {
-        border-right: none;
-        @include utilities.padding($right: 0);
-      }
-
-      &:first-child {
-        @include utilities.padding($left: 0);
-      }
-
-      a {
-        text-decoration: none;
-        color: variables.$primary;
-        &:hover,
-        &:focus {
-          text-decoration: underline;
-        }
-      }
     }
   }
 }
@@ -242,4 +102,10 @@
   @include utilities.breakpoint(page-container) {
     width: 176px
   }
+}
+
+// Space between the logo and whatever follows it: the site name or slot content.
+// None when the logo is alone, so it doesn't stack with the bottom slot's padding.
+.logo--footer:not(:last-child) {
+  margin-bottom: var(--uiowa-space-100);
 }

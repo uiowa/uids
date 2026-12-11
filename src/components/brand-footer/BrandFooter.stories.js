@@ -1,134 +1,137 @@
-import UidsIowaFooter from './BrandFooter.vue'
+import UidsIowaFooter from './BrandFooter.vue';
+import FooterContactExample from '../showcase/FooterContactExample.js';
+import FooterSocketExample from '../showcase/FooterSocketExample.js';
+import FooterMenusExample from '../showcase/FooterMenusExample.js';
 import BrandFooterDocs from './BrandFooterDocs.mdx';
-import BrandBarDocs from '../brand-bar/BrandBarDocs.mdx';
+import brandFooterTokens from '../../tokens/components/brand-footer.json';
+import { componentTokensStory } from '../tokens/componentTokens.js';
+import './BrandFooter.stories.scss';
 
-const socialLinks = [
-  { icon: 'facebook-square', text: 'Facebook' },
-  { icon: 'twitter-square', text: 'Twitter' },
-  { icon: 'instagram', text: 'Instagram' },
-  { icon: 'snapchat', text: 'Snapchat' },
-  { icon: 'youtube', text: 'Youtube' },
-  { icon: 'linkedin', text: 'LinkedIn' },
-  { icon: 'pinterest', text: 'Pinterest' }
-];
-
-const contactInfo = `
-  <p>
-    300 Plaza Centre One<br>
-    Iowa City, Iowa 52242<br>
-    <a href="tel:319-384-0019">
-      <span class="fa-phone fas" role="presentation"></span> 319-384-0019
-    </a><br>
-    <a href="mailto:osc-brand@uiowa.edu?subject=OSC Contact Email:">
-      <span class="fa-envelope fas" role="presentation"></span> osc-brand@uiowa.edu
-    </a>
-  </p>
-`;
-
-const socialNav = `
-  <nav role="navigation">
-    <ul class="menu">
-      ${socialLinks.map(link => `
-        <li>
-          <a href="https://uiowa.edu/">
-            <i class="fab fa-${link.icon}"></i>
-            <span class="link-text">${link.text}</span>
-          </a>
-        </li>
-      `).join('')}
-    </ul>
-  </nav>
-`;
-
-// Define default args that will be shared across all stories
-const defaultArgs = {
-  default: 'Brand Manual',
-  healthcare: false,
-  parent_site_title: 'Office of Strategic Communication',
-  contact_info: contactInfo + socialNav
+// Example parent site name, then the contact information, for the default slot.
+const FooterParentSiteNameExample = {
+  name: 'FooterParentSiteNameExample',
+  components: { FooterContactExample },
+  template: `
+    <p class="element--light-intro">Office of Strategic Communication</p>
+    <footer-contact-example />
+  `,
 };
 
 export default {
   title: 'Branding/Brand Footer',
   component: UidsIowaFooter,
-  args: defaultArgs, // Set default args at the component level
+  tags: ['autodocs'],
+  // Story-only wrapper that scopes BrandFooter.stories.scss to these stories.
+  decorators: [
+    () => ({ template: '<div class="sb-brand-footer-stories"><story /></div>' }),
+  ],
   argTypes: {
-    default: {
+    site_name: {
       control: { type: 'text' },
-      name: 'Site name'
+      name: 'Site name',
+    },
+    site_url: {
+      control: { type: 'text' },
+      name: 'Site URL',
+    },
+    // Example default slot content: the name of a component the templates register.
+    default: {
+      name: 'Content slot example',
+      options: ['FooterContactExample', 'FooterParentSiteNameExample'],
+      control: {
+        type: 'select',
+        labels: {
+          FooterContactExample: 'Contact information',
+          FooterParentSiteNameExample: 'Parent site name and contact information',
+        },
+      },
+    },
+    // Example bottom slot content: the name of a component the templates register.
+    bottom: {
+      name: 'Bottom slot example',
+      options: ['FooterSocketExample'],
+      control: {
+        type: 'select',
+        labels: {
+          FooterSocketExample: 'Copyright and policy links',
+        },
+      },
+    },
+    // Example right slot content: the name of a component the templates register.
+    right: {
+      name: 'Right slot example',
+      options: ['FooterMenusExample'],
+      control: {
+        type: 'select',
+        labels: {
+          FooterMenusExample: 'Footer menus',
+        },
+      },
     },
     healthcare: {
       control: { type: 'boolean' },
-      name: 'Healthcare'
-    },
-    parent_site_title: {
-      control: { type: 'text' },
-      name: 'Parent site name'
-    },
-    contact_info: {
-      control: { type: 'text' },
-      name: 'Contact information'
+      name: 'Healthcare',
     },
   },
-parameters: {
-  docs: {
-    source: {
-      code: null,
+  parameters: {
+    // Keep the story-only wrapper out of the HTML tab.
+    html: {
+      root: '.sb-brand-footer-stories',
     },
-    page: BrandFooterDocs,
+    docs: {
+      source: {
+        code: null,
+      },
+      page: BrandFooterDocs,
+    },
   },
-},
+};
+
+// First, so it sits right under Docs.
+export const Tokens = {
+  ...componentTokensStory(brandFooterTokens),
+  tags: ['!autodocs', 'noAddonsDrawer'],
 };
 
 const Template = (args) => ({
-  components: { UidsIowaFooter },
+  components: {
+    UidsIowaFooter, FooterContactExample, FooterParentSiteNameExample, FooterSocketExample,
+    FooterMenusExample,
+  },
   setup() {
-    return { args }
+    return { args };
   },
   template: `
-    <uids-iowa-footer :healthcare="args.healthcare">
-      <div v-html="args.default"></div>
-      <div class="footer__links footer__links--icon" v-html="args.contact_info"></div>
+    <uids-iowa-footer :site_name="args.site_name" :site_url="args.site_url" :healthcare="args.healthcare">
+      <component v-if="args.default" :is="args.default" />
+      <template v-if="args.bottom" #bottom>
+        <component :is="args.bottom" />
+      </template>
+      <template #right>
+        <component v-if="args.right" :is="args.right" />
+      </template>
     </uids-iowa-footer>
   `,
-})
+});
 
 export const Default = Template.bind({});
-Default.args = {};
-
-const SiteTitleTemplate = (args) => ({
-  components: { UidsIowaFooter },
-  setup() {
-    return { args }
-  },
-  template: `
-    <uids-iowa-footer :healthcare="args.healthcare">
-      <div class="site-name">{{ args.default }}</div>
-      <div class="footer__links footer__links--icon" v-html="args.contact_info" ></div>
-    </uids-iowa-footer>
-  `
-})
-
-export const WithSiteTitle = SiteTitleTemplate.bind({})
-WithSiteTitle.args = {
-  ...Default.args
+Default.args = {
+  site_name: '',
+  site_url: '',
+  bottom: 'FooterSocketExample',
+  healthcare: false,
 };
 
-const ParentSiteTitleTemplate = (args) => ({
-  components: { UidsIowaFooter },
-  setup() {
-    return { args }
-  },
-  template: `
-    <uids-iowa-footer :healthcare="args.healthcare">
-      <div class="site-name">{{ args.default }}</div>
-      <div class="parent-site-name">{{ args.parent_site_title  }}</div>
-      <div class="footer__links footer__links--icon" v-html="args.contact_info" ></div>
-    </uids-iowa-footer>
-  `
-})
+export const WithSiteTitle = Template.bind({});
+WithSiteTitle.args = {
+  ...Default.args,
+  site_name: 'Brand Manual',
+  site_url: '#',
+};
 
-  export const WithParentSiteTitle = ParentSiteTitleTemplate.bind({})
-  WithParentSiteTitle.args = {
-    ...Default.args
-  };
+export const ContentExamples = Template.bind({});
+ContentExamples.args = {
+  ...WithSiteTitle.args,
+  default: 'FooterContactExample',
+  right: 'FooterMenusExample',
+};
