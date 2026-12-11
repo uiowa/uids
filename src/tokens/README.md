@@ -53,9 +53,8 @@ tokens it uses:
 ```
 
 So `dist/components/brand-bar.css` carries the brand bar's tokens, and `dist/tokens.css`
-and `dist/uids-core.css` carry none. Sass writes a used module once per compilation, so
-`dist/uids.css` declares each component's tokens once. A component token may reference
-core tokens only, not another component's tokens.
+and `dist/uids-core.css` carry none. A component token may reference core tokens only,
+not another component's tokens.
 
 Which tier a component token references depends on what a mode or theme would change:
 
@@ -79,9 +78,6 @@ Leave in SCSS:
 - **Alignment corrections**: nudges, negative margins, and any value derived from
   another element's size.
 - **Layout switches** at a breakpoint, such as `display` or `flex-direction`.
-
-Spacing is undecided. No component has a spacing token yet; revisit this when a
-component with spacing variants, such as the button, is tokenised.
 
 A token is public: each one becomes a `--uiowa-*` custom property that a consumer can
 set. Add one only when the SCSS uses it.
@@ -134,10 +130,7 @@ variants stay out of token names:
 
 The selector defaults to the BEM modifier `.{component}--{variant}`, where the
 component is the token's top-level group. A group can declare `edu.uiowa.variants`
-to map a variant name to a different selector, as above. The generator reads this map
-from the token's JSON file, so tokens passed to Style Dictionary as an object always
-get the default selector. Interactive states remain
-named tokens; give each state token its own variant override.
+to map a variant name to a different selector, as above.
 
 A typography token keys each override by member, so only that member is re-pointed.
 The same applies to `edu.uiowa.responsive`:
