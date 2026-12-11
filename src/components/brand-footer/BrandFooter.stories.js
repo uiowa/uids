@@ -49,7 +49,7 @@ const defaultArgs = {
 };
 
 export default {
-  title: 'Components/Branding/Brand Footer',
+  title: 'Branding/Brand Footer',
   component: UidsIowaFooter,
   args: defaultArgs, // Set default args at the component level
   argTypes: {
