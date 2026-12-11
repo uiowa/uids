@@ -62,9 +62,7 @@ Which tier a component token references depends on what a mode or theme would ch
   component must inherit the change. If no semantic token fits, add the role to the
   semantic tier instead of reaching for a primitive.
 - **Typography** (font family, size, weight, line height) may reference primitives
-  directly. A step on a scale means the same thing in every mode, and UIDS fonts are
-  fixed by the brand rather than swapped by a theme, so a semantic alias would only
-  repeat the primitive. Use a semantic token where one already names the role.
+  directly. Use a semantic token where one already names the role.
 
 Give a component a token for:
 
