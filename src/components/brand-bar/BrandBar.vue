@@ -1,7 +1,7 @@
 <script lang="ts">
-import { computed } from "vue"
-import '../../scss/components/brand-bar.scss'
-import UidsLogo from '../logo/Logo.vue'
+import { computed } from 'vue';
+import '../../scss/components/brand-bar.scss';
+import UidsLogo, { logoUrl } from '../logo/Logo.vue';
 
 /**
  * The UIDS IOWA Bar is the visual starting point for all
@@ -12,57 +12,82 @@ export default {
   components: { UidsLogo },
   props: {
     /**
-     * Determines whether to use the narrow version of the IOWA bar.
+     * The site name, shown next to the logo.
      */
-    narrow: {
-      type: Boolean,
-      default: false,
+    site_name: {
+      type: String,
+      default: '',
     },
+    /**
+     * URL that the site name links to.
+     */
+    site_url: {
+      type: String,
+      default: '',
+    },
+    /**
+     * Element for the site name. Use `h1` only when the page has no other `h1`.
+     */
+    site_name_element: {
+      type: String,
+      default: 'h1',
+      validator: (value: string) => ['h1', 'span'].includes(value),
+    },
+    /**
+     * Size of the IOWA bar. `large` is the full bar; `medium` and `small` use the
+     * compact bar and differ only in site name size.
+     */
+    size: {
+      type: String,
+      default: 'large',
+      validator: (value: string) => ['small', 'medium', 'large'].includes(value),
+    },
+    /**
+     * Determines whether to use the healthcare version of the IOWA Logo.
+     */
     healthcare: {
       type: Boolean,
       default: false,
     },
-
   },
-  setup(props, context) {
-
+  setup(props) {
     /**
      * Get computed classes based on properties of the component.
      */
     const getClasses = computed(() => {
-      let classes = ['iowa-bar']
-      if (props.narrow || context.slots.second_row_content) {
-        classes.push('iowa-bar--narrow')
+      let classes = ['iowa-bar'];
+      // Large is the base bar and takes no modifier.
+      if (props.size !== 'large') {
+        classes.push(`iowa-bar--${props.size}`);
       }
       if (props.healthcare) {
-        classes.push('iowa-bar--healthcare')
+        classes.push('iowa-bar--healthcare');
       }
 
       return classes;
-    })
-
-    const showBottomBar = computed(() => {
-      return context.slots.parent_title && context.slots.parent_title().length || context.slots.bottom_content && context.slots.bottom_content().length
-    })
+    });
 
     return {
       getClasses,
-      showBottomBar,
-    }
-  }
-}
+      logoUrl,
+    };
+  },
+};
 </script>
 
 <template>
   <header :class="getClasses" data-uids-header>
     <div class="iowa-bar__container">
-      <uids-logo :healthcare="healthcare" context="header"></uids-logo>
-      <!-- @slot Default slot shows content next to the logo. -->
-      <slot></slot>
-    </div>
-    <div class="iowa-bar__below" v-if="$slots.second_row_content">
-      <div class="iowa-bar__container">
-        <slot name="second_row_content"></slot>
+      <div class="iowa-bar__logo">
+        <uids-logo :healthcare="healthcare" :url="logoUrl(healthcare)" context="header"></uids-logo>
+      </div>
+      <component :is="site_name_element" v-if="site_name" class="site-name">
+        <a v-if="site_url" :href="site_url">{{ site_name }}</a>
+        <template v-else>{{ site_name }}</template>
+      </component>
+      <div class="iowa-bar__content" v-if="$slots.default">
+        <!-- @slot Default slot shows content after the site name. -->
+        <slot></slot>
       </div>
     </div>
   </header>
