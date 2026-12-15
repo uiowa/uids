@@ -7,6 +7,14 @@ Notable changes to UIDS, grouped by release, newest first. The format follows
 When a change alters a rendered value, list the old value and the new one. A design
 system built from UIDS should be able to catch up using this file alone.
 
+### Added
+
+- `.border--top`, `.border--left` and `.border--right` utilities: a border on one side,
+  in the same color as `.border` (`--uiowa-color-border`), like `.border--bottom`. They
+  add no padding. The left and right borders start at the sm breakpoint (768px), where
+  two-column grids sit side by side; below it, elements stack. The top border applies at
+  every width.
+
 ## [5.0.0-alpha.2](https://github.com/uiowa/uids/compare/v5.0.0-alpha.1...v5.0.0-alpha.2)
 
 ### Added

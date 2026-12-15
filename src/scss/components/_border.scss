@@ -5,8 +5,26 @@
   @include utilities.border;
 }
 
+.border--top {
+  border-top: var(--uiowa-stroke-width-default) solid var(--uiowa-color-border);
+}
+
 .border--bottom {
   border-bottom: var(--uiowa-stroke-width-default) solid var(--uiowa-color-border);
+}
+
+// The left and right borders wait for the sm breakpoint, where two-column grids sit side
+// by side. Below it the element is stacked and has no neighbor to divide from.
+.border--left {
+  @include utilities.breakpoint(sm) {
+    border-left: var(--uiowa-stroke-width-default) solid var(--uiowa-color-border);
+  }
+}
+
+.border--right {
+  @include utilities.breakpoint(sm) {
+    border-right: var(--uiowa-stroke-width-default) solid var(--uiowa-color-border);
+  }
 }
 
 .borderless {
