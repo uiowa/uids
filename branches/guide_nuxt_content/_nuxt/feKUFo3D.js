@@ -1,0 +1,1 @@
+import{$ as e,B as t,W as n,bt as r,q as i,rt as a,yt as o}from"#entry";var s=Object.assign(n({__name:`ProseP`,setup(n){let s=i(`docs-flow`,!0);return(n,i)=>(e(),t(`p`,{class:r(o(s)?`ty-text ty-body`:void 0)},[a(n.$slots,`default`)],2))}}),{__name:`ProseP`});export{s as default};

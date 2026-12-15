@@ -1,0 +1,1 @@
+import{$ as e,B as t,S as n,W as r,r as i}from"#entry";var a={hidden:``},o=Object.assign(r({__name:`UidsCss`,setup(r){let o=n().app.baseURL;return i({link:[`dist/css/uids.css`,`dist/css/components/tabs.css`].map(e=>({rel:`stylesheet`,href:o+e}))}),(n,r)=>(e(),t(`span`,a))}}),{__name:`UidsCss`});export{o as default};

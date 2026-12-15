@@ -1,0 +1,1 @@
+import{$ as e,B as t,W as n,rt as r}from"#entry";var i={class:`sb-embeds`},a=Object.assign(n({__name:`StoryEmbeds`,setup(n){return(n,a)=>(e(),t(`div`,i,[r(n.$slots,`default`)]))}}),{__name:`StoryEmbeds`});export{a as default};
