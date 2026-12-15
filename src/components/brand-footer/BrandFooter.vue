@@ -1,7 +1,7 @@
 <script lang="ts">
-import { computed } from "vue"
-import '../../scss/components/brand-footer.scss'
-import UidsLogo from '../logo/Logo.vue'
+import { computed } from "vue";
+import '../../scss/components/brand-footer.scss';
+import UidsLogo, { logoUrl } from '../logo/Logo.vue';
 
 export default {
   name: 'uids-iowa-footer',
@@ -28,23 +28,24 @@ export default {
     const getYear = new Date().getFullYear();
 
     const getClasses = computed(() => {
-      let classes = ['footer']
+      let classes = ['footer'];
       return classes;
-    })
+    });
 
     return {
       getClasses,
       getYear,
-    }
-  }
-}
+      logoUrl,
+    };
+  },
+};
 </script>
 
 <template>
   <footer :class="getClasses">
     <div class="footer__container footer__container--flex">
       <div class="footer__links footer__links--contact">
-        <uids-logo :healthcare="healthcare" context="footer"></uids-logo>
+        <uids-logo :healthcare="healthcare" :url="logoUrl(healthcare)" context="footer"></uids-logo>
         <!-- @slot Default slot shows content next to the logo. -->
         <slot></slot>
         <div v-if="parent_site_title">

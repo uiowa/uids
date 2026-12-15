@@ -63,7 +63,8 @@ component-name/
 4. Add to `src/components/index.ts` barrel export
 5. Create `src/scss/components/_component-name.scss`
 6. Import in `src/scss/uids.scss`: `@use 'components/component-name';`
-7. Run `yarn storybook` to test and `yarn build` to check the SCSS compiles
+7. If the component has tokens, create `src/tokens/components/component-name.json` with one top-level `component-name` group, and `@use '../abstracts/tokens/component-name';` in its SCSS (see `src/tokens/README.md`)
+8. Run `yarn storybook` to test and `yarn build` to check the SCSS compiles
 
 ## Git Workflow
 
