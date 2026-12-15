@@ -1,0 +1,58 @@
+@scope (html[data-ds-shell]) to (.ds-app) {
+/* What this guide changes in the shell (@ais-public/ais-nuxt-docs 0.1.0-rc.1). A block can go
+   when the shell does the same itself. */
+
+/* ---- Display menu: no Hierarchy setting ---------------------------------------- */
+/* The shell has no setting to leave it out. The control is hidden, and a size a reader saved
+   on another docs site with this shell is ignored. */
+.ds-pop > div:has(> .ds-seg--size) { display: none; }
+:scope[data-ds-hierarchy] { --t: 1; }
+
+/* ---- menu: no site title above it ---------------------------------------------- */
+/* The header already names the site. The nav's label still does for screen readers. */
+.ds-rail-title { display: none; }
+.ds-mm-box { margin-top: calc(var(--ds-read) * 4 - .75rem); }
+
+/* ---- footer: the contact lines, one to a line ---------------------------------- */
+/* The shell's footer takes one string (app.config.ts), not markup, so the phone number and the
+   email address are text and not links. */
+.footer .footer__links--icon p { white-space: pre-line; }
+
+/* ---- UIDS components in a page ------------------------------------------------- */
+/* The shell styles every p, h2, h3, link and .callout in a page. On a UIDS component those are
+   UIDS's to style, and the shell does not leave them out. So UIDS's own values are stated again
+   here, from UIDS's stylesheet. A rule can go when the shell leaves its class alone. */
+
+/* .element--bold-intro (base/_paragraph.scss) */
+.ds-doc p.element--bold-intro { font: var(--uiowa-typography-intro-bold-font-weight) var(--uiowa-typography-intro-bold-font-size) / var(--uiowa-typography-intro-bold-line-height) var(--uiowa-typography-intro-bold-font-family); }
+
+/* .card p (components/card.scss) */
+.ds-doc .card p { font: var(--uiowa-typography-body-font-weight) 1rem / 1.7 var(--uiowa-typography-body-font-family); }
+
+/* .headline: UIDS's h2 and h3, then components/headline.scss and card.scss */
+.ds-doc h2.headline { font: var(--uiowa-typography-heading-h2-font-weight) var(--uiowa-typography-heading-h2-font-size) / 1 var(--uiowa-typography-heading-h2-font-family); margin: 0 0 var(--uiowa-space-25); }
+.ds-doc h3.headline { font: var(--uiowa-typography-heading-h3-font-weight) var(--uiowa-typography-heading-h3-font-size) / 1 var(--uiowa-typography-heading-h3-font-family); margin: 0 0 var(--uiowa-space-25); }
+.ds-doc .card header .headline { font-size: 1.5rem; }
+
+/* .bttn and a.card: not underlined */
+.ds-doc a:is(.bttn, .card) { text-decoration: none; }
+
+/* .callout: the shell has an info box of the same name. UIDS's is padding and nothing else. */
+.ds-shell .callout.border--left { position: static; margin: 0; padding: var(--callout-spacing-md); border: 0; border-radius: 0; background: none; font: inherit; }
+.ds-shell .callout.border--left::before { content: none; }
+.ds-shell .callout.border--left > ul:last-child { margin-bottom: 1.05rem; }
+
+/* ---- Storybook embeds: the gaps frame.css and pages.css give them --------------- */
+.ds-doc h2.ty-h + .sb-embeds { margin-top: var(--uiowa-space-200); }
+/* The shell sets --ty-gap from a layout token that is not on UIDS's next branch. */
+.ds-doc.ty { --ty-gap: initial; }
+
+/* ---- heading permalinks: out of the line ---------------------------------------- */
+/* The shell puts a permalink after each heading's text. In the line, it wraps to a line of its
+   own on a narrow screen and doubles the heading's height. */
+.ds-doc :is(h2, h3, h4) .header-anchor { position: absolute; }
+
+/* ---- a Storybook embed where there is no Storybook build ----------------------- */
+.ds-doc .sb-missing { padding: 1rem 1.25rem; border: 1px dashed var(--c-line); background: var(--ds-stripe); }
+.ds-doc .sb-missing p { margin: 0; }
+}

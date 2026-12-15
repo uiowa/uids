@@ -1,0 +1,19 @@
+/*
+ * The guide's styles, in the order they apply:
+ *
+ *   the shell      the AIS docs layer's frame: header, menu, outline, footer, page type
+ *   uids-tokens    UIDS's tokens, built from this repository's src/scss/tokens.scss, so the
+ *                  guide shows this version's values and not the copy the shell ships with
+ *   frame.css      the shell's type and spacing, set from tokens that are on UIDS's next branch
+ *   pages.css      what the guide's pages add: Storybook embeds and the Fonts page
+ *   guide.css      what this guide changes in the shell
+ *
+ * The shell's rules are inside `@scope (html[data-ds-shell]) to (.ds-app)`, and a scoped rule
+ * beats an unscoped one of the same weight. So frame.css, pages.css and guide.css are in the
+ * same wrapper: there the later rule wins.
+ */
+@import '@ais-public/ais-nuxt-docs/docs.css';
+@import './uids-tokens.css';
+@import './frame.css';
+@import './pages.css';
+@import './guide.css';

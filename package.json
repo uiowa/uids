@@ -34,7 +34,7 @@
     "prepack": "yarn build",
     "dev": "yarn build:tokens && node scripts/copy-images.js dist && sass --watch src/scss:dist",
     "build": "yarn build:tokens && sass src/scss:dist && node scripts/copy-images.js dist",
-    "production": "yarn build:tokens && storybook build -o www && sass src/scss:www/dist/css && node scripts/copy-images.js www/dist/css",
+    "production": "yarn build:tokens && STORYBOOK_SUBDIR=storybook/ storybook build -o www/storybook && sass src/scss:www/dist/css && node scripts/copy-images.js www/dist/css && yarn guide:build && cp -R guide/.output/public/. www/",
     "preview": "vite preview --port 5050",
     "test:unit": "yarn build:tokens && vitest --environment jsdom",
     "test:e2e": "start-server-and-test preview http://127.0.0.1:5050/ 'cypress open'",
@@ -42,7 +42,11 @@
     "typecheck": "vue-tsc --noEmit -p tsconfig.vitest.json --composite false",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "storybook": "yarn build:tokens && storybook dev -p 6006",
-    "build-storybook": "yarn build:tokens && storybook build"
+    "build-storybook": "yarn build:tokens && storybook build",
+    "guide:tokens": "yarn build:tokens && sass --no-source-map src/scss/tokens.scss guide/app/assets/css/uids-tokens.css",
+    "guide:install": "cd guide && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack pnpm install --frozen-lockfile",
+    "guide:build": "yarn guide:tokens && yarn guide:install && cd guide && NUXT_APP_BASE_URL=${BASE_URL:-/} corepack pnpm generate",
+    "guide": "yarn guide:tokens && yarn guide:install && cd guide && corepack pnpm dev"
   },
   "dependencies": {
     "vue": "^3.5.42"

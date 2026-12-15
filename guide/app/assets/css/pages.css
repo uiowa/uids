@@ -1,0 +1,194 @@
+@scope (html[data-ds-shell]) to (.ds-app) {
+.sb-embeds { display: grid; gap: var(--ty-gap, 1rem); margin: 1rem 0; }
+.sb-embed { margin: 0; }
+.sb-embed iframe { display: block; width: 100%; height: 8rem; border: 0; background: #fff; }
+.sb-embed figcaption { font-size: .85rem; }
+
+/* ---- Typography page --------------------------------------------------------- */
+.ds-doc.ty {
+  --ty-read: var(--ds-read);
+  --ty-rel: var(--ds-space-related);
+  --ty-brk: var(--ds-space-break);
+  --ty-band: calc(var(--ty-read) * 4);
+  --ty-rule: var(--uiowa-color-border-default);
+  padding-top: var(--ty-band);
+  padding-bottom: var(--ty-band);
+}
+
+.ds-doc.ty hr {
+  height: 0;
+  margin: var(--ty-band) 0;
+  border: 0;
+  border-top: var(--uiowa-stroke-width-default) solid var(--ty-rule);
+  background: none;
+}
+.ds-doc.ty hr.ty-divider {
+  width: calc(var(--ds-read) * 7);
+  height: var(--uiowa-space-50);
+  border: 0;
+  background: var(--uiowa-color-brand-gold);
+  margin: var(--ty-brk) 0;
+}
+
+.ds-doc .ty-title {
+  font: var(--uiowa-typography-heading-h1-font-weight) var(--uiowa-typography-heading-h1-font-size) / var(--uiowa-typography-heading-h1-line-height) var(--uiowa-typography-heading-h1-font-family);
+  letter-spacing: var(--uiowa-typography-heading-h1-letter-spacing);
+}
+.ds-doc .ty-h {
+  font: var(--uiowa-typography-heading-h2-font-weight) var(--uiowa-typography-heading-h2-font-size) / var(--uiowa-typography-heading-h2-line-height) var(--uiowa-typography-heading-h2-font-family);
+  letter-spacing: var(--uiowa-typography-heading-h2-letter-spacing);
+}
+.ds-doc .ty-text {
+  font: var(--uiowa-typography-body-font-weight) var(--ds-read) / var(--uiowa-typography-body-line-height) var(--uiowa-typography-body-font-family);
+  letter-spacing: var(--uiowa-typography-body-letter-spacing);
+}
+.ds-doc .ty-label {
+  font: var(--uiowa-typography-font-weight-medium) var(--uiowa-typography-font-size-100) / var(--uiowa-typography-line-height-125) var(--uiowa-typography-font-family-roboto);
+  letter-spacing: 0.06em;   /* 6%, the frame's Section label style; UIDS's letter-spacing tokens are all 0 */
+  text-transform: uppercase;
+}
+.ds-doc.ty strong { font-weight: var(--uiowa-typography-font-weight-medium-bold); }
+.ds-doc :is(.ty-label, .ty-body, .ty-title, .ty-h, .element--bold-intro) { text-box: trim-both cap alphabetic; }
+.ds-doc :is(.ty-label, .ty-body, .element--bold-intro) { margin: 0 0 var(--ty-rel); }
+.ds-doc .ty-body { max-width: 72ch; }
+.ds-doc h1.ty-title { margin: 0; padding: 0; background: none; }
+.ds-doc h2.ty-h { margin: var(--ty-brk) 0 0; }
+.ds-doc h2.ty-h:first-child { margin-top: 0; }
+.ds-doc .ty-h + .ty-body { margin-top: var(--ty-rel); }
+.ds-doc.ty ul li { line-height: var(--uiowa-typography-body-line-height); }
+
+.ds-doc .ty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uiowa-space-100);
+  margin: var(--ty-brk) 0;
+  max-width: none;
+}
+.ds-doc .ty-action { margin: var(--ty-brk) 0 0; max-width: none; }
+.ds-doc .ty-md-status { align-self: center; font-weight: var(--uiowa-typography-font-weight-medium); }
+
+.ds-doc .ty-crumbs ol {
+  list-style: none;
+  margin: 0 0 var(--ds-space-related);
+  padding: 0;
+  font-size: var(--uiowa-typography-font-size-90);
+  text-box: trim-both cap alphabetic;
+}
+.ds-doc .ty-crumbs li { display: inline; margin: 0; }
+.ds-doc .ty-crumbs li:not(:last-child)::after { content: "/"; margin: 0 var(--uiowa-space-100); color: var(--uiowa-color-brand-gold); }
+.ds-doc .ty-crumbs a { color: inherit; text-decoration: none; }
+.ds-doc .ty-crumbs a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.ds-doc .ty-roles .list-container { margin-top: var(--ty-brk); }
+.ds-doc .ty-before-start { margin-top: var(--ty-brk); }
+/* Headings in callouts sit a compact step above their own text: the callout sets them tight. */
+.ds-doc .callout h3 { margin: 0 0 var(--ds-space-compact); }
+.ds-doc .callout h3 + ul { margin-top: 0; }
+.ds-doc .ty-ex { margin-top: var(--ty-brk); }
+.ds-doc .ty-use { margin-top: var(--ty-band); padding: var(--uiowa-space-300); background: var(--uiowa-color-background-gray); }
+/* Each "Use in your work" panel is a white box that starts right at the tab rule, as the
+   Figma frame draws it, so the tab list drops UIDS's -0.1rem overlap. */
+.ds-doc .ty-use [role="tablist"] { margin-bottom: 0; }
+.ds-doc .ty-use [role="tabpanel"] {
+  padding: 1rem 1.25rem;
+  background: var(--uiowa-color-background-white);
+  border: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-175);
+}
+.ds-doc .ty-use [role="tabpanel"]:not([hidden]) { display: flex; flex-direction: column; gap: 1rem; }
+.ds-doc .ty-use [role="tabpanel"] > * { margin: 0; max-width: none; }
+.ds-doc .ty-use pre.ty-code { padding: 1rem 1.25rem; background: var(--uiowa-color-background-gray); border: 0; }
+.ds-doc .ty-use .ty-ref { width: 100%; border-collapse: collapse; }
+.ds-doc .ty-use .ty-ref :is(th, td) {
+  padding: .5rem 1rem .5rem 0;
+  border-bottom: var(--uiowa-stroke-width-default) solid var(--uiowa-color-neutral-175);
+  text-align: left;
+  vertical-align: middle;
+}
+.ds-doc .ty-use .ty-ref :is(th, tr) { background: none; }   /* no UIDS gold head or row stripes; the frame has neither */
+.ds-doc .ty-use .ty-ref thead th { font: var(--uiowa-typography-font-weight-medium) var(--uiowa-typography-font-size-90) / var(--uiowa-typography-line-height-125) var(--uiowa-typography-font-family-roboto); }
+.ds-doc .ty-use .ty-ref td:nth-child(2) code { white-space: nowrap; }
+.ds-doc .ty-use .ty-ref code { padding: 0; border: 0; background: none; font-size: 1rem; overflow-wrap: break-word; }
+
+/* "Each font plays a role": each card opens on a gold band of the font's letterforms,
+   edge to edge across the card's 2rem padding. The type shrinks with the band, so the
+   widest face (Roboto) still fits a phone-width card. */
+.ds-doc .ty-letters {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 8.25rem;
+  margin: -2rem -2rem 2rem;
+  background: var(--uiowa-color-brand-gold);
+  color: var(--uiowa-color-brand-black);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.ds-doc .ty-letters span { font-size: min(3.625rem, 12cqi); }
+
+/* Alphabet sample bands and weight lists. The frame measures these gaps between
+   full line boxes (its text isn't trimmed), so the label and the intro's last
+   line keep their line height here. */
+.ds-doc .spX {
+  display: flex;
+  flex-direction: column;
+  margin: var(--ty-brk) 0;
+}
+.ds-doc .ty-body:has(+ .spX) { text-box-trim: trim-start; }
+.ds-doc .spX-alpha {
+  order: -1;
+  margin: 0 0 var(--ty-brk);
+  padding: var(--uiowa-space-125) var(--uiowa-space-150);
+  background: var(--uiowa-color-neutral-100);
+  font-family: inherit;
+  font-size: var(--uiowa-typography-heading-h2-font-size);
+  font-weight: var(--uiowa-typography-body-font-weight);
+  line-height: var(--uiowa-typography-heading-h2-line-height);
+  letter-spacing: var(--uiowa-typography-body-letter-spacing);
+}
+.ds-doc .spX .ty-label { margin: 0 0 var(--uiowa-space-50); text-box: normal; }
+.ds-doc ul.spX-w { list-style: none; margin: 0; padding: 0; }
+.ds-doc ul.spX-w li {
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--uiowa-typography-size-large);
+  line-height: var(--uiowa-typography-body-line-height);
+}
+.ds-doc .spX-w i { margin: 0; }
+/* UIDS has no token for Special Gothic yet; uids-bridge.css loads it from Google Fonts. */
+.ds-doc .spX--special-gothic-condensed { font-family: 'Special Gothic Condensed', 'Special Gothic', sans-serif; }
+.ds-doc .spX--roboto { font-family: var(--uiowa-typography-font-family-roboto); }
+.ds-doc .spX--zilla-slab { font-family: var(--uiowa-typography-font-family-zilla-slab); }
+.ds-doc .spX--lora { font-family: var(--uiowa-typography-font-family-lora); }
+/* Each line shows the weight it names. Thin (100) has no weight token. */
+.ds-doc .spX-weight--thin { font-weight: 100; }
+.ds-doc .spX-weight--light { font-weight: var(--uiowa-typography-font-weight-light); }
+.ds-doc .spX-weight--normal { font-weight: var(--uiowa-typography-font-weight-normal); }
+.ds-doc .spX-weight--medium { font-weight: var(--uiowa-typography-font-weight-medium); }
+.ds-doc .spX-weight--semibold { font-weight: var(--uiowa-typography-font-weight-medium-bold); }
+.ds-doc .spX-weight--bold { font-weight: var(--uiowa-typography-font-weight-bold); }
+.ds-doc .spX-weight--heavy { font-weight: var(--uiowa-typography-font-weight-heavy); }
+
+/* Font Awesome style rows. */
+.ds-doc .faS-row {
+  display: flex;
+  align-items: center;
+  gap: var(--uiowa-space-200);
+  margin: 0 0 var(--uiowa-space-50);
+}
+.ds-doc .faS-row .nm {
+  width: calc(var(--uiowa-space-200) * 3);
+  font-family: var(--uiowa-typography-font-family-roboto);
+  font-size: var(--uiowa-typography-size-large);
+  line-height: var(--uiowa-typography-body-line-height);
+}
+.ds-doc .faS-row .ic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uiowa-space-200);
+  font-size: var(--uiowa-typography-heading-h3-font-size);
+}
+
+/* Use in your work: the page as Markdown, wrapped, in a box that scrolls */
+.ds-doc pre.ty-md { max-height: 32rem; overflow: auto; white-space: pre-wrap; }
+}
