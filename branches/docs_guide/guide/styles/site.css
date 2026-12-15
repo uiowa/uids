@@ -98,8 +98,8 @@ h1 {
   margin: .4rem 0 0;
 }
 h1::after { content: ""; display: block; width: 75px; height: 6px; margin-top: 14px; background: var(--c-accent); }
-h2 { font-weight: 300; font-size: clamp(1.45rem, 1.2vw + 1rem, 1.8rem); margin: 2.6rem 0 .4rem; line-height: 1.25; scroll-margin-top: 1rem; }
-h3 { font-weight: 500; font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
+h2:where(:not(.headline, [class*="type-"])) { font-weight: 300; font-size: clamp(1.45rem, 1.2vw + 1rem, 1.8rem); margin: 2.6rem 0 .4rem; line-height: 1.25; scroll-margin-top: 1rem; }
+h3:where(:not(.headline, [class*="type-"])) { font-weight: 500; font-size: 1.1rem; margin: 1.6rem 0 .4rem; }   /* UIDS headlines and type roles keep their own */
 p { margin: .5rem 0 .9rem; max-width: 72ch; }
 
 .eyebrow {
@@ -486,7 +486,7 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
 
 /* ---- rail: a title, then UIDS menus, each under a small group head ----------------- */
 /* hidden below 50rem, where the drawer's head names the rail */
-.ds-rail-title { display: none; margin: 0 0 1rem; padding: 0 1.1rem; font: var(--uiowa-typography-eyebrow-medium-font-weight) var(--uiowa-typography-eyebrow-medium-font-size) / var(--uiowa-typography-eyebrow-medium-line-height) var(--uiowa-typography-eyebrow-medium-font-family); text-transform: uppercase; color: var(--c-fg); }
+.ds-rail-title { display: none; margin: 0 0 1rem; padding: 0 1.1rem; font: var(--uiowa-typography-eyebrow-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-eyebrow-multiple)) / var(--uiowa-typography-eyebrow-line-height) var(--uiowa-typography-eyebrow-font-family); text-transform: uppercase; color: var(--c-fg); }
 .ds-menu-head { margin: 1.5rem 0 .25rem; padding: 0 1.1rem; color: var(--c-fg-2); font-size: calc(var(--ds-nav-fs) * .75); font-weight: 500; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
 .ds-menu { list-style: none; margin: 0; padding: 0; }
 .ds-menu:last-child { padding-bottom: 2rem; }
@@ -525,7 +525,7 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
 /* One bar per section at the window's edge, a subsection's shorter; the sections read
    so far are dark. Hover, click or Enter opens the list, which slides in over the bars. */
 .ds-mm .ds-ol-title { margin: 1.25rem 1.5rem 0; }
-.ds-mm-box { position: relative; margin-top: calc(var(--uiowa-typography-base-font-size) * 4 - .75rem); }   /* first bar on the rail title's cap line, less the button's padding */
+.ds-mm-box { position: relative; margin-top: calc(var(--uiowa-type-base) * 4 - .75rem); }   /* first bar on the rail title's cap line, less the button's padding */
 .ds-mm-btn {
   display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; width: 100%; max-height: 50vh; overflow: hidden;
   padding: .75rem 1.25rem; border: 0; background: none; cursor: pointer; transition: opacity .2s;
@@ -562,7 +562,7 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
 :where(.ds-doc) > :is(p, ul:not(.cards), ol:not(.steps), dl) { max-width: 72ch; }   /* card grids use the column */
 :where(.ds-doc) .lede { color: var(--c-fg); max-width: 40ch; }
 /* links are underlined in 5.x */
-:where(.ds-doc) a:not(.card, .anchor) { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: from-font; }
+:where(.ds-doc) a:not(.card, .anchor, .bttn) { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: from-font; }
 
 /* ---- 5.x components ---------------------------------------------------------- */
 /* tables.scss: gold header row, 1rem cells (floor 12.8px), 1rem padding, stripes */
@@ -578,17 +578,17 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
 .ds-shell .ds-status--final       { background: var(--ds-badge-info); }
 .ds-shell .ds-status--reference   { background: transparent; color: var(--c-fg-2); border-color: var(--c-fg-3); }  /* a note, not a status */
 /* alert.scss for callouts: status surface, 1px border, a round status icon */
-.ds-shell .callout { position: relative; border: 1px solid var(--c-line); border-radius: 2px; background: var(--c-tint-info); padding: 1.5rem 1.5rem 1.5rem 4.25rem; line-height: 1.6; font-size: calc(1.2rem * var(--t)); margin: 1rem 0; }
-.ds-shell .callout::before { content: "i"; position: absolute; left: 1.5rem; top: 1.45rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--c-info); color: #fff; font: 700 1rem/1 var(--font-serif); }
-.ds-shell .callout--warn { background: var(--c-tint-warning); }
-.ds-shell .callout--warn::before { content: "!"; background: var(--c-warning); font-family: var(--font-sans); }
-.ds-shell .callout--ok { background: var(--c-tint-success); }
-.ds-shell .callout--ok::before { content: "\2713"; background: var(--c-success); font-family: var(--font-sans); }
-.ds-shell .callout p { font-size: inherit; }
-.ds-shell .callout > :first-child { margin-top: 0; }
-.ds-shell .callout > :last-child { margin-bottom: 0; }
-@media (prefers-color-scheme: dark) { :root[data-ds-shell]:not([data-theme="light"]) .callout:is(.callout--warn, .callout--ok)::before { color: #000; } }
-:root[data-ds-shell][data-theme="dark"] .callout:is(.callout--warn, .callout--ok)::before { color: #000; }
+.ds-shell .ds-callout { position: relative; border: 1px solid var(--c-line); border-radius: 2px; background: var(--c-tint-info); padding: 1.5rem 1.5rem 1.5rem 4.25rem; line-height: 1.6; font-size: calc(1.2rem * var(--t)); margin: 1rem 0; }
+.ds-shell .ds-callout::before { content: "i"; position: absolute; left: 1.5rem; top: 1.45rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--c-info); color: #fff; font: 700 1rem/1 var(--font-serif); }
+.ds-shell .ds-callout--warn { background: var(--c-tint-warning); }
+.ds-shell .ds-callout--warn::before { content: "!"; background: var(--c-warning); font-family: var(--font-sans); }
+.ds-shell .ds-callout--ok { background: var(--c-tint-success); }
+.ds-shell .ds-callout--ok::before { content: "\2713"; background: var(--c-success); font-family: var(--font-sans); }
+.ds-shell .ds-callout p { font-size: inherit; }
+.ds-shell .ds-callout > :first-child { margin-top: 0; }
+.ds-shell .ds-callout > :last-child { margin-bottom: 0; }
+@media (prefers-color-scheme: dark) { :root[data-ds-shell]:not([data-theme="light"]) .ds-callout:is(.ds-callout--warn, .ds-callout--ok)::before { color: #000; } }
+:root[data-ds-shell][data-theme="dark"] .ds-callout:is(.ds-callout--warn, .ds-callout--ok)::before { color: #000; }
 /* card.scss */
 .ds-shell ul.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .ds-shell ul.cards .card { border-radius: 0; padding: 2rem; display: flex; flex-direction: column; gap: .5rem; }
