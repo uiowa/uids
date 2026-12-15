@@ -138,6 +138,23 @@
 .ds-doc .ty-use .ty-ref td:nth-child(2) code { white-space: nowrap; }
 .ds-doc .ty-use .ty-ref code { padding: 0; border: 0; background: none; font-size: 1rem; overflow-wrap: break-word; }
 
+/* "Each font plays a role": each card opens on a gold band of the font's letterforms,
+   edge to edge across the card's 2rem padding. The type shrinks with the band, so the
+   widest face (Roboto) still fits a phone-width card. */
+.ds-doc .ty-letters {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 8.25rem;
+  margin: -2rem -2rem 2rem;
+  background: var(--uiowa-color-brand-gold);
+  color: var(--uiowa-color-brand-black);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.ds-doc .ty-letters span { font-size: min(3.625rem, 12cqi); }
+
 /* Alphabet sample bands and weight lists. The frame measures these gaps between
    full line boxes (its text isn't trimmed), so the label and the intro's last
    line keep their line height here. */
@@ -166,7 +183,7 @@
   font-size: var(--uiowa-typography-size-large);
   line-height: var(--uiowa-typography-body-line-height);
 }
-.ds-doc .spX-w i { margin-left: var(--uiowa-space-100); }
+.ds-doc .spX-w i { margin: 0; }
 /* UIDS has no token for Special Gothic yet; uids-bridge.css loads it from Google Fonts. */
 .ds-doc .spX--special-gothic-condensed { font-family: 'Special Gothic Condensed', 'Special Gothic', sans-serif; }
 .ds-doc .spX--roboto { font-family: var(--uiowa-typography-font-family-roboto); }
