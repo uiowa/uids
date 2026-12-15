@@ -39,38 +39,46 @@
   --font-caps: var(--uiowa-typography-font-family-antonio);
 }
 
-/* ---- type: the UIDS roles at Hierarchy 4× ------------------------------- */
+/* ---- type: the UIDS roles (#1099) ------------------------------------------ */
 
 
-:root[data-ds-shell] { --uiowa-typography-base-font-size: calc(var(--uiowa-typography-font-size-120) * var(--t)); }
+/* The reading size and gaps of the hierarchy the Display menu picks, as uids-core's
+   .type-scale--* classes set them (Medium is the default). The roles below are multiples of it. */
+:root[data-ds-shell] {
+  --uiowa-type-base: var(--uiowa-typography-body-medium-font-size);
+  --uiowa-type-space-related: calc(var(--uiowa-type-base) * var(--uiowa-typography-scale-related));
+  --uiowa-type-space-break: calc(var(--uiowa-type-base) * var(--uiowa-typography-scale-break));
+}
+:root[data-ds-shell][data-ds-hierarchy="s"] { --uiowa-type-base: var(--uiowa-typography-body-small-font-size); }
+:root[data-ds-shell][data-ds-hierarchy="l"] { --uiowa-type-base: var(--uiowa-typography-body-large-font-size); }
 
-.ds-doc .eyebrow { font: var(--uiowa-typography-eyebrow-medium-font-weight) var(--uiowa-typography-eyebrow-medium-font-size) / var(--uiowa-typography-eyebrow-medium-line-height) var(--uiowa-typography-eyebrow-medium-font-family); }
-.ds-doc h1 { font: var(--uiowa-typography-headline-small-font-weight) var(--uiowa-typography-headline-small-font-size) / var(--uiowa-typography-headline-small-line-height) var(--uiowa-typography-headline-small-font-family); }
-.ds-doc .lede { font: var(--uiowa-typography-subhead-medium-font-weight) var(--uiowa-typography-subhead-medium-font-size) / var(--uiowa-typography-subhead-medium-line-height) var(--uiowa-typography-subhead-medium-font-family); }
-.ds-doc p, .ds-doc > :is(ul, ol), .ds-shell .callout { font: var(--uiowa-typography-body-medium-font-weight) var(--uiowa-typography-body-medium-font-size) / var(--uiowa-typography-body-medium-line-height) var(--uiowa-typography-body-medium-font-family); }
-.ds-doc h2 { font: var(--uiowa-typography-subhead-small-font-weight) var(--uiowa-typography-subhead-small-font-size) / var(--uiowa-typography-subhead-small-line-height) var(--uiowa-typography-subhead-small-font-family); }
-.ds-doc h3, .ds-shell ol.steps > li > h3 { font: var(--uiowa-typography-subhead-2-small-font-weight) var(--uiowa-typography-subhead-2-small-font-size) / var(--uiowa-typography-subhead-2-small-line-height) var(--uiowa-typography-subhead-2-small-font-family); }
+.ds-doc .eyebrow { font: var(--uiowa-typography-eyebrow-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-eyebrow-multiple)) / var(--uiowa-typography-eyebrow-line-height) var(--uiowa-typography-eyebrow-font-family); }
+.ds-doc h1 { font: var(--uiowa-typography-headline-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-multiple)) / var(--uiowa-typography-headline-line-height) var(--uiowa-typography-headline-font-family); }
+.ds-doc .lede { font: var(--uiowa-typography-subhead-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-multiple)) / var(--uiowa-typography-subhead-line-height) var(--uiowa-typography-subhead-font-family); }
+.ds-doc p:where(:not(.card p, .element--intro, [class*="type-"])), .ds-doc > :is(ul, ol), .ds-shell .ds-callout { font: var(--uiowa-typography-body-font-weight) var(--uiowa-type-base) / var(--uiowa-typography-body-line-height) var(--uiowa-typography-body-font-family); }
+.ds-doc h2:where(:not(.headline, [class*="type-"])) { font: var(--uiowa-typography-subhead-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-multiple)) / var(--uiowa-typography-subhead-line-height) var(--uiowa-typography-subhead-font-family); }
+.ds-doc h3:where(:not(.headline, [class*="type-"])), .ds-shell ol.steps > li > h3 { font: var(--uiowa-typography-subhead-2-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-2-multiple)) / var(--uiowa-typography-subhead-2-line-height) var(--uiowa-typography-subhead-2-font-family); }
 .ds-doc h4 { font: var(--uiowa-typography-label-large-font-weight) var(--uiowa-typography-label-large-font-size) / var(--uiowa-typography-label-large-line-height) var(--uiowa-typography-label-large-font-family); }
 .ds-doc h5 { font: var(--uiowa-typography-label-medium-font-weight) var(--uiowa-typography-label-medium-font-size) / var(--uiowa-typography-label-medium-line-height) var(--uiowa-typography-label-medium-font-family); }
 .ds-doc h6 { font: var(--uiowa-typography-label-small-font-weight) var(--uiowa-typography-label-small-font-size) / var(--uiowa-typography-label-small-line-height) var(--uiowa-typography-label-small-font-family); }
-.ds-shell ul.cards .card-title { font: var(--uiowa-typography-subhead-small-font-weight) var(--uiowa-typography-subhead-small-font-size) / var(--uiowa-typography-subhead-small-line-height) var(--uiowa-typography-subhead-small-font-family); }
+.ds-shell ul.cards .card-title { font: var(--uiowa-typography-subhead-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-multiple)) / var(--uiowa-typography-subhead-line-height) var(--uiowa-typography-subhead-font-family); }
 
 
 
-.ds-doc .eyebrow { letter-spacing: .04em; text-transform: uppercase; margin: 0 0 var(--uiowa-typography-space-related); }
+.ds-doc .eyebrow { letter-spacing: .04em; text-transform: uppercase; margin: 0 0 var(--uiowa-type-space-related); }
 /* site.css draws the h1 bar as a block ::after, which stops text-box trimming the
    title's bottom; here it is painted in the padding. */
-.ds-doc h1 { margin: 0 0 var(--uiowa-typography-space-related); padding-bottom: calc(var(--uiowa-typography-space-break) + 6px); background: linear-gradient(var(--c-accent), var(--c-accent)) left bottom / 75px 6px no-repeat; }
+.ds-doc h1 { margin: 0 0 var(--uiowa-type-space-related); padding-bottom: calc(var(--uiowa-type-space-break) + 6px); background: linear-gradient(var(--c-accent), var(--c-accent)) left bottom / 75px 6px no-repeat; }
 .ds-doc h1::after { content: none; }
 .ds-doc :is(.eyebrow, h1, .lede) { text-box: trim-both cap alphabetic; }
-.ds-doc .lede { margin: 0 0 var(--uiowa-typography-space-related); }
-.ds-doc .meta-row { margin: 0 0 var(--uiowa-typography-space-related); font: var(--uiowa-typography-label-medium-font-weight) var(--uiowa-typography-label-medium-font-size) / var(--uiowa-typography-label-medium-line-height) var(--uiowa-typography-label-medium-font-family); }
-.ds-doc :is(h2, h3, h4, h5, h6) { margin: var(--uiowa-typography-space-break) 0 var(--uiowa-typography-space-related); }
+.ds-doc .lede { margin: 0 0 var(--uiowa-type-space-related); }
+.ds-doc .meta-row { margin: 0 0 var(--uiowa-type-space-related); font: var(--uiowa-typography-label-medium-font-weight) var(--uiowa-typography-label-medium-font-size) / var(--uiowa-typography-label-medium-line-height) var(--uiowa-typography-label-medium-font-family); }
+.ds-doc :is(h2, h3, h4, h5, h6):where(:not(.headline, [class*="type-"])) { margin: var(--uiowa-type-space-break) 0 var(--uiowa-type-space-related); }
 .ds-doc :is(h2, h3, h4, h5, h6) + * { margin-top: 0; }
 
 .ds-shell table.ref :is(th, td), .ds-shell ul.cards .card p, .ds-shell .caption, .ds-doc .tk-note,
 .ds-doc :is(input[type=text], input[type=search], input[type=number], select) {
-  font: var(--uiowa-typography-body-small-font-weight) var(--uiowa-typography-body-small-font-size) / var(--uiowa-typography-body-small-line-height) var(--uiowa-typography-body-small-font-family);
+  font: var(--uiowa-typography-body-font-weight) calc(var(--uiowa-typography-body-small-font-size) * var(--t)) / var(--uiowa-typography-body-line-height) var(--uiowa-typography-body-font-family);
 }
 .ds-shell table.ref tr:first-child th { font-weight: 600; }
 .ds-shell .ds-status, .ds-shell :is(.ctl-label, .ds-pop-label) {
@@ -79,7 +87,7 @@
 .ds-shell :is(.ctl-label, .ds-pop-label) { text-transform: uppercase; letter-spacing: .08em; }
 /* Body text at the label-medium size: smaller than the page's text, as a side outline. */
 .ds-shell .ds-ol {
-  font: var(--uiowa-typography-body-small-font-weight) var(--uiowa-typography-label-medium-font-size) / var(--uiowa-typography-body-small-line-height) var(--uiowa-typography-body-small-font-family);
+  font: var(--uiowa-typography-body-font-weight) var(--uiowa-typography-label-medium-font-size) / var(--uiowa-typography-body-line-height) var(--uiowa-typography-body-font-family);
 }
 /* As the page's .ty-label ("Guidance", "When to use"). */
 .ds-shell .ds-ol-title {
@@ -126,7 +134,7 @@
 .ds-shell ol.steps > li { column-gap: var(--ds-gutter); }
 .ds-doc .tk-swatches { gap: var(--ds-gutter); }
 
-.ds-doc :is(.tablewrap, pre, .callout, ul.cards, ol.steps, .tk-swatches, .sb-embeds) { margin-block: var(--uiowa-layout-space-separated); }
+.ds-doc :is(.tablewrap, pre, .ds-callout, ul.cards, ol.steps, .tk-swatches, .sb-embeds) { margin-block: var(--uiowa-layout-space-separated); }
 .ds-doc .tablewrap table.ref { margin: 0; }
 .ds-doc :is(.tk-note, .caption) { margin-block: var(--uiowa-layout-space-related) var(--uiowa-layout-space-separated); }
 .ds-doc :is(.tablewrap, pre, ul.cards, .tk-swatches, .sb-embeds):has(+ :is(.tk-note, .caption)) { margin-bottom: 0; }
@@ -137,7 +145,7 @@
 
 /* ---- footer: UIDS base type (reset, paragraph, lists), which the docs body doesn't use ---- */
 .footer { line-height: 1.15; }
-.footer p { font-size: var(--uiowa-typography-body-font-size); line-height: var(--uiowa-typography-body-line-height); }
+.footer p { font-size: var(--uiowa-typography-body-medium-font-size); line-height: var(--uiowa-typography-body-line-height); }
 .footer li { line-height: 1.6; }
 
 /* ---- header: the brand bar's container ---------------------------------------- */
@@ -146,9 +154,20 @@
    uses the same cap (--ds-frame), so the logo and the rail line up. */
 @media (min-width: 50rem) {
   /* The rail's and outline's titles cap on the line where a page's first cap sits. */
-  .ds-rail-title, .ds-ol-title { margin-top: calc(var(--uiowa-typography-base-font-size) * 4); text-box: trim-both cap alphabetic; }
+  .ds-rail-title, .ds-ol-title { margin-top: calc(var(--uiowa-type-base) * 4); text-box: trim-both cap alphabetic; }
   .ds-rail-title { display: block; }
   .ds-head, .footer .footer__container { padding-left: max(1.25rem, calc((100% - var(--ds-frame)) / 2)); padding-right: max(1rem, calc((100% - var(--ds-frame)) / 2)); }
   /* The UIDS footer (dist/css/components/brand-footer.css) on the header's measure, so their logos line up. */
   .footer .footer__container { max-width: none; margin: 0; box-sizing: border-box; }
+}
+
+/* Cards in a UIDS grid share their row's height. Card already fills a flex
+   parent (flex: 1 1 0% in card.scss), but UIDS's .grid__column is not one.
+   Stand-in until UIDS's grid styles have it. */
+.ds-doc .grid__column:has(> .card) { display: flex; flex-direction: column; }
+
+/* UIDS's grid--gap__sm narrows only the column gap; rows keep the 3rem gutter.
+   Stand-in so rows match the columns, until UIDS's grid styles decide it. */
+@media (min-width: 48rem) {
+  .ds-doc [class*="grid"].grid--gap__sm .list-container__inner { row-gap: var(--uiowa-space-125); }
 }

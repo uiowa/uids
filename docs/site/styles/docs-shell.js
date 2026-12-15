@@ -324,16 +324,18 @@
     if (!navigator.clipboard) return legacy();
     return navigator.clipboard.writeText(text).catch(legacy);
   }
-  function copyMarkdown() {
-    document.querySelectorAll('[data-copy-md]').forEach(function (btn) {
+  // Copy buttons copy their panel's pre: the Markdown (kept hidden) or the code example.
+  // When the copy fails, the hidden Markdown is shown so it can be selected by hand.
+  function copyButtons() {
+    document.querySelectorAll('[data-copy-md], [data-copy-code]').forEach(function (btn) {
       var panel = btn.closest('[role="tabpanel"]') || document;
-      var md = panel.querySelector('pre.ty-md');
+      var pre = panel.querySelector(btn.hasAttribute('data-copy-md') ? 'pre.ty-md' : 'pre.ty-code');
       var status = btn.parentNode.querySelector('.ty-md-status');
       function say(t) { if (status) status.textContent = t; }
       on(btn, 'click', function () {
         say('');
-        copyText(md.textContent).then(function () { say('Copied.'); },
-                                      function () { say('Could not copy. Select the Markdown below and copy it.'); });
+        copyText(pre.textContent).then(function () { say('Copied.'); },
+                                       function () { pre.hidden = false; say('Could not copy. Select the text below and copy it.'); });
       });
     });
   }
@@ -349,7 +351,7 @@
     // too, not only the header.
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sticky(); if (items.length) spy(); });
     groups();
-    copyMarkdown();
+    copyButtons();
     drawer();
     outline();
     sticky();
