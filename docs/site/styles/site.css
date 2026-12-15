@@ -279,7 +279,7 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
   --ds-rail: calc(var(--ds-nav-fs) * 14.5);   /* follows the nav text */
   --ds-toc: 4.5rem;               /* the outline minimap */
   --ds-frame: calc(var(--ds-page) + var(--ds-toc));   /* the outline column adds width, it doesn't take it from the content */
-  --t: 1;                         /* hierarchy: Medium, the UIDS reading size */
+  --t: 1;                         /* the shell's text scale */
   --ds-nav-fs: 1.1rem;
   color-scheme: light;
 }
@@ -314,9 +314,6 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
   --ds-input-line: rgba(255,255,255,.325); --ds-input-glow: rgba(255,205,0,.35);
   color-scheme: dark;
 }
-/* Hierarchy Small and Large: body 16px and 24px. The page's roles follow; the rail does not. */
-:root[data-ds-hierarchy="s"] { --t: calc(16 / 19.2); }
-:root[data-ds-hierarchy="l"] { --t: 1.25; }
 :root[data-ds-shell] { scroll-padding-top: calc(var(--ds-sticky, var(--ds-hh)) + 1rem); scrollbar-gutter: stable; }
 /* The scroll padding places every jump target; the base h2 margin would add to it. */
 .ds-shell [id] { scroll-margin-top: 0; }
@@ -396,15 +393,6 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
 }
 .ds-seg button:hover { color: var(--c-fg); }
 .ds-seg button[aria-pressed="true"] { background: var(--c-bg); color: var(--c-fg); box-shadow: inset 0 0 0 1px var(--c-fg-3); font-weight: 600; }
-/* Hierarchy: each A on one shared baseline (Roboto's sits .153em above a
-   line-height:1 box bottom), the size name centred below. */
-.ds-seg--size button { flex-direction: column; justify-content: flex-end; gap: .3rem; height: 3.4rem; padding: .3rem 0 .4rem; }
-.ds-seg--size .ds-a { display: flex; align-items: flex-end; height: 1.3rem; line-height: 1; font-weight: 500; position: relative; top: .153em; }
-.ds-seg--size button:nth-child(1) .ds-a { font-size: .8rem; }
-.ds-seg--size button:nth-child(2) .ds-a { font-size: .95rem; }
-.ds-seg--size button:nth-child(3) .ds-a { font-size: 1.2rem; }
-.ds-seg--size .ds-n { font-size: .7rem; line-height: 1; color: var(--c-fg-3); letter-spacing: .04em; }
-.ds-seg--size button[aria-pressed="true"] .ds-n { color: var(--c-fg); }
 .ds-pop-hint { margin: .4rem 0 0; font-size: .8rem; color: var(--c-fg-3); }
 .ds-swatch { width: .9rem; height: .9rem; border: 1px solid var(--c-fg-3); }
 .ds-pop-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .7rem; border-top: 1px solid var(--c-line); font-size: .8rem; color: var(--c-fg-3); }
@@ -486,7 +474,7 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
 
 /* ---- rail: a title, then UIDS menus, each under a small group head ----------------- */
 /* hidden below 50rem, where the drawer's head names the rail */
-.ds-rail-title { display: none; margin: 0 0 1rem; padding: 0 1.1rem; font: var(--uiowa-typography-eyebrow-font-weight) calc(var(--uiowa-type-base) * var(--uiowa-typography-eyebrow-multiple)) / var(--uiowa-typography-eyebrow-line-height) var(--uiowa-typography-eyebrow-font-family); text-transform: uppercase; color: var(--c-fg); }
+.ds-rail-title { display: none; margin: 0 0 1rem; padding: 0 1.1rem; font: var(--uiowa-typography-font-weight-bold) var(--uiowa-typography-size-large) / var(--uiowa-typography-line-height-115) var(--uiowa-typography-font-family-antonio); letter-spacing: .04em; text-transform: uppercase; color: var(--c-fg); }
 .ds-menu-head { margin: 1.5rem 0 .25rem; padding: 0 1.1rem; color: var(--c-fg-2); font-size: calc(var(--ds-nav-fs) * .75); font-weight: 500; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
 .ds-menu { list-style: none; margin: 0; padding: 0; }
 .ds-menu:last-child { padding-bottom: 2rem; }
@@ -525,7 +513,7 @@ ul.cards .card p { margin: 0; font-size: .86rem; color: var(--c-fg-2); max-width
 /* One bar per section at the window's edge, a subsection's shorter; the sections read
    so far are dark. Hover, click or Enter opens the list, which slides in over the bars. */
 .ds-mm .ds-ol-title { margin: 1.25rem 1.5rem 0; }
-.ds-mm-box { position: relative; margin-top: calc(var(--uiowa-type-base) * 4 - .75rem); }   /* first bar on the rail title's cap line, less the button's padding */
+.ds-mm-box { position: relative; margin-top: calc(var(--ds-read) * 4 - .75rem); }   /* first bar on the rail title's cap line, less the button's padding */
 .ds-mm-btn {
   display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; width: 100%; max-height: 50vh; overflow: hidden;
   padding: .75rem 1.25rem; border: 0; background: none; cursor: pointer; transition: opacity .2s;

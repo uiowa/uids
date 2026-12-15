@@ -2,7 +2,7 @@
    docs-shell.js — behaviour for the docs shell in site.css.
 
    Load it in <head> WITHOUT defer, after the stylesheets: the saved theme and
-   hierarchy are applied before first paint (a deferred load flashes the
+   background are applied before first paint (a deferred load flashes the
    defaults first); everything else waits for DOMContentLoaded.
 
    The page works without it: the nav and links are plain HTML and the theme
@@ -31,8 +31,7 @@
        <div class="ds-scrim"></div>
 
    Saved per browser in localStorage: ais-docs-theme (system | light | dark,
-   shared with the toolkit's own docs), ais-docs-hierarchy (s | m | l) and
-   ais-docs-bg (white | gray) and ais-docs-outline (off: lines that open the list | on: the list always shown).
+   shared with the toolkit's own docs), ais-docs-bg (white | gray) and ais-docs-outline (off: lines that open the list | on: the list always shown).
    ============================================================================= */
 
 (function () {
@@ -40,9 +39,6 @@
 
   var root = document.documentElement;
   var THEMES = ['system', 'light', 'dark'];
-  // The type hierarchies of Tokens (roles) > Style Library, named by their body size.
-  var SIZES = ['s', 'm', 'l'];
-  var SIZE_NAME = { s: 'Small, body 16px', m: 'Medium, body 19px (default)', l: 'Large, body 24px' };
   var BGS = ['white', 'gray'];
   var BG_HEX = { white: '#FFFFFF', gray: '#F3F3F3' };
   var OUTLINES = ['on', 'off'];
@@ -54,14 +50,12 @@
   function write(key, v) { try { localStorage.setItem(key, v); } catch (e) { /* not kept; works for this visit */ } }
 
   var theme = read('ais-docs-theme', THEMES, 'system');
-  var size = read('ais-docs-hierarchy', SIZES, 'm');
   var bg = read('ais-docs-bg', BGS, 'white');
   var outlinePref = read('ais-docs-outline', OUTLINES, 'off');
   function applyTheme() { if (theme === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme); }
-  function applySize() { if (size === 'm') root.removeAttribute('data-ds-hierarchy'); else root.setAttribute('data-ds-hierarchy', size); }
   function applyBg() { if (bg === 'white') root.removeAttribute('data-ds-bg'); else root.setAttribute('data-ds-bg', bg); }
   function applyOutline() { if (outlinePref === 'off') root.removeAttribute('data-ds-outline'); else root.setAttribute('data-ds-outline', outlinePref); }
-  applyTheme(); applySize(); applyBg(); applyOutline();
+  applyTheme(); applyBg(); applyOutline();
 
   var ICON = {
     gear: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8.6 1.8h2.8l.4 2.3a6.2 6.2 0 011.6.9l2.2-.8 1.4 2.4-1.8 1.5a6.3 6.3 0 010 1.8l1.8 1.5-1.4 2.4-2.2-.8a6.2 6.2 0 01-1.6.9l-.4 2.3H8.6l-.4-2.3a6.2 6.2 0 01-1.6-.9l-2.2.8L3 12.4l1.8-1.5a6.3 6.3 0 010-1.8L3 7.6l1.4-2.4 2.2.8a6.2 6.2 0 011.6-.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
@@ -73,7 +67,7 @@
   };
 
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
-  // Height of the sticky chrome. It changes only with the width, the hierarchy or the
+  // Height of the sticky chrome. It changes only with the width or the
   // fonts, so it is measured then and cached: measuring on every scroll frame forces
   // layout and restyles the whole document.
   var stickyPx = 0;
@@ -84,7 +78,7 @@
     return px;
   }
 
-  // ---- Display: theme + hierarchy in one popover ---------------------------------
+  // ---- Display: theme, background and outline in one popover ---------------------------------
   function display(box) {
     var id = 'ds-display-pop';
     box.innerHTML =
@@ -95,9 +89,6 @@
         '<div><p class="ds-pop-label" id="' + id + '-th">Theme</p><div class="ds-seg ds-seg--3" role="group" aria-labelledby="' + id + '-th">' +
           THEMES.map(function (t) { return '<button type="button" data-theme-pick="' + t + '">' + ICON[t] + '<span>' + t.charAt(0).toUpperCase() + t.slice(1) + '</span></button>'; }).join('') +
         '</div></div>' +
-        '<div><p class="ds-pop-label" id="' + id + '-ts">Hierarchy</p><div class="ds-seg ds-seg--3 ds-seg--size" role="group" aria-labelledby="' + id + '-ts">' +
-          SIZES.map(function (s) { return '<button type="button" data-size-pick="' + s + '" aria-label="' + SIZE_NAME[s] + '"><span class="ds-a" aria-hidden="true">A</span><span class="ds-n" aria-hidden="true">' + s.toUpperCase() + '</span></button>'; }).join('') +
-        '</div><p class="ds-pop-hint"></p></div>' +
         '<div><p class="ds-pop-label" id="' + id + '-bg">Background</p><div class="ds-seg ds-seg--2" role="group" aria-labelledby="' + id + '-bg">' +
           BGS.map(function (b) { return '<button type="button" data-bg-pick="' + b + '"><span class="ds-swatch" style="background:' + BG_HEX[b] + '" aria-hidden="true"></span><span>' + b.charAt(0).toUpperCase() + b.slice(1) + '</span></button>'; }).join('') +
         '</div><p class="ds-pop-hint">In the light theme.</p></div>' +
@@ -110,11 +101,9 @@
 
     function sync() {
       pop.querySelectorAll('[data-theme-pick]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-pick') === theme)); });
-      pop.querySelectorAll('[data-size-pick]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-size-pick') === size)); });
       pop.querySelectorAll('[data-bg-pick]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bg-pick') === bg)); });
       pop.querySelectorAll('[data-toc-pick]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-toc-pick') === outlinePref)); });
-      pop.querySelector('.ds-pop-hint').textContent = SIZE_NAME[size];
-      pop.querySelector('.ds-pop-reset').disabled = theme === 'system' && size === 'm' && bg === 'white' && outlinePref === 'off';
+      pop.querySelector('.ds-pop-reset').disabled = theme === 'system' && bg === 'white' && outlinePref === 'off';
     }
     function open(v) {
       pop.hidden = !v; btn.setAttribute('aria-expanded', String(v));
@@ -123,13 +112,12 @@
     on(btn, 'click', function () { open(pop.hidden); });
     on(pop.querySelector('.ds-pop-x'), 'click', function () { open(false); });
     on(pop, 'click', function (e) {
-      var t = e.target.closest('[data-theme-pick], [data-size-pick], [data-bg-pick], [data-toc-pick], .ds-pop-reset');
+      var t = e.target.closest('[data-theme-pick], [data-bg-pick], [data-toc-pick], .ds-pop-reset');
       if (!t) return;
       if (t.hasAttribute('data-theme-pick')) { theme = t.getAttribute('data-theme-pick'); write('ais-docs-theme', theme); applyTheme(); }
       else if (t.hasAttribute('data-bg-pick')) { bg = t.getAttribute('data-bg-pick'); write('ais-docs-bg', bg); applyBg(); }
       else if (t.hasAttribute('data-toc-pick')) { outlinePref = t.getAttribute('data-toc-pick'); write('ais-docs-outline', outlinePref); applyOutline(); }
-      else if (t.hasAttribute('data-size-pick')) { size = t.getAttribute('data-size-pick'); write('ais-docs-hierarchy', size); applySize(); sticky(); if (items.length) spy(); }
-      else { theme = 'system'; size = 'm'; bg = 'white'; outlinePref = 'off'; write('ais-docs-theme', theme); write('ais-docs-hierarchy', size); write('ais-docs-bg', bg); write('ais-docs-outline', outlinePref); applyTheme(); applySize(); applyBg(); applyOutline(); sticky(); if (items.length) spy(); pop.querySelector('[data-theme-pick="system"]').focus(); }
+      else { theme = 'system'; bg = 'white'; outlinePref = 'off'; write('ais-docs-theme', theme); write('ais-docs-bg', bg); write('ais-docs-outline', outlinePref); applyTheme(); applyBg(); applyOutline(); sticky(); if (items.length) spy(); pop.querySelector('[data-theme-pick="system"]').focus(); }
       sync();
     });
     on(document, 'click', function (e) { if (!pop.hidden && !box.contains(e.target)) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
