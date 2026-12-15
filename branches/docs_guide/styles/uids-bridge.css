@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,400..700&display=swap');
+
+/* The shell's --c-* and --ds-* names, set from UIDS tokens. The selector
+   matches the shell's light block; its dark blocks are more specific and
+   still apply. */
+
+:root[data-ds-shell] {
+  --c-bg: var(--uiowa-color-background-white);
+  --c-panel: var(--uiowa-color-background-white);
+  --c-fg: var(--uiowa-color-text-default);
+  --c-line: var(--uiowa-color-border-default);
+  --c-link: var(--uiowa-color-link-default);
+  --c-focus: var(--uiowa-color-neutral-500);
+  --c-info: var(--uiowa-color-info);
+  --c-success: var(--uiowa-color-success);
+  --c-warning: var(--uiowa-color-warning);
+  --c-danger: var(--uiowa-color-danger);
+  --c-tint-info: var(--uiowa-color-info-surface);
+  --c-tint-success: var(--uiowa-color-success-surface);
+  --c-tint-warning: var(--uiowa-color-warning-surface);
+  --c-tint-danger: var(--uiowa-color-danger-surface);
+
+  --ds-gold: var(--uiowa-color-brand-gold);
+  --ds-black: var(--uiowa-color-brand-black);
+  --ds-stripe: var(--uiowa-color-neutral-100);
+  --ds-input-line: var(--uiowa-color-neutral-200);
+  --ds-input-glow: var(--uiowa-color-neutral-200);
+  --ds-nav-active: var(--uiowa-color-neutral-200);
+  --ds-badge-info: var(--uiowa-color-info);
+  --ds-badge-warning: var(--uiowa-color-warning);
+  --ds-badge-success: var(--uiowa-color-success);
+  --ds-badge-danger: var(--uiowa-color-danger);
+  --ds-on-badge: var(--uiowa-color-text-inverse);
+  --ds-wide: var(--uiowa-layout-container-max-narrow);
+  --ds-page: var(--uiowa-layout-container-max-standard);
+
+  --font-sans: var(--uiowa-typography-font-family-roboto);
+  --font-serif: var(--uiowa-typography-font-family-zilla-slab);
+  --font-caps: var(--uiowa-typography-font-family-antonio);
+}
+
+/* ---- type: UIDS's heading, intro and body roles ------------------------------ */
+
+/* The reading size, and the gaps between blocks of text. */
+:root[data-ds-shell] {
+  --ds-read: var(--uiowa-typography-body-font-size);
+  --ds-space-compact: var(--uiowa-space-100);
+  --ds-space-related: var(--uiowa-space-150);
+  --ds-space-break: var(--uiowa-space-200);
+}
+
+/* UIDS has no eyebrow role; Antonio in capitals, as .headline--uppercase sets it. */
+.ds-doc .eyebrow { font: var(--uiowa-typography-font-weight-bold) var(--uiowa-typography-size-large) / var(--uiowa-typography-line-height-115) var(--uiowa-typography-font-family-antonio); }
+.ds-doc h1 { font: var(--uiowa-typography-heading-h1-font-weight) var(--uiowa-typography-heading-h1-font-size) / var(--uiowa-typography-heading-h1-line-height) var(--uiowa-typography-heading-h1-font-family); }
+/* As .element--bold-intro, which the Overview's stylesheets don't load. */
+.ds-doc .lede { font: var(--uiowa-typography-intro-bold-font-weight) var(--uiowa-typography-intro-bold-font-size) / var(--uiowa-typography-intro-bold-line-height) var(--uiowa-typography-intro-bold-font-family); }
+.ds-doc p:where(:not(.card p, .element--bold-intro)), .ds-doc > :is(ul, ol), .ds-shell .ds-callout { font: var(--uiowa-typography-body-font-weight) var(--ds-read) / var(--uiowa-typography-body-line-height) var(--uiowa-typography-body-font-family); }
+.ds-doc h2:where(:not(.headline)) { font: var(--uiowa-typography-heading-h2-font-weight) var(--uiowa-typography-heading-h2-font-size) / var(--uiowa-typography-heading-h2-line-height) var(--uiowa-typography-heading-h2-font-family); }
+.ds-doc h3:where(:not(.headline)), .ds-shell ol.steps > li > h3 { font: var(--uiowa-typography-heading-h3-font-weight) var(--uiowa-typography-heading-h3-font-size) / var(--uiowa-typography-heading-h3-line-height) var(--uiowa-typography-heading-h3-font-family); }
+.ds-doc h4 { font: var(--uiowa-typography-heading-h4-font-weight) var(--uiowa-typography-heading-h4-font-size) / var(--uiowa-typography-heading-h4-line-height) var(--uiowa-typography-heading-h4-font-family); }
+.ds-doc h5 { font: var(--uiowa-typography-heading-h5-font-weight) var(--uiowa-typography-heading-h5-font-size) / var(--uiowa-typography-heading-h5-line-height) var(--uiowa-typography-heading-h5-font-family); }
+.ds-doc h6 { font: var(--uiowa-typography-heading-h6-font-weight) var(--uiowa-typography-heading-h6-font-size) / var(--uiowa-typography-heading-h6-line-height) var(--uiowa-typography-heading-h6-font-family); }
+.ds-shell ul.cards .card-title { font: var(--uiowa-typography-heading-h3-font-weight) var(--uiowa-typography-heading-h3-font-size) / var(--uiowa-typography-heading-h3-line-height) var(--uiowa-typography-heading-h3-font-family); }
+
+
+
+.ds-doc .eyebrow { letter-spacing: .04em; text-transform: uppercase; margin: 0 0 var(--ds-space-related); }
+/* site.css draws the h1 bar as a block ::after, which stops text-box trimming the
+   title's bottom; here it is painted in the padding. */
+.ds-doc h1 { margin: 0 0 var(--ds-space-related); padding-bottom: calc(var(--ds-space-break) + 6px); background: linear-gradient(var(--c-accent), var(--c-accent)) left bottom / 75px 6px no-repeat; }
+.ds-doc h1::after { content: none; }
+.ds-doc :is(.eyebrow, h1, .lede) { text-box: trim-both cap alphabetic; }
+.ds-doc .lede { margin: 0 0 var(--ds-space-related); }
+.ds-doc .meta-row { margin: 0 0 var(--ds-space-related); font: var(--uiowa-typography-font-weight-medium) var(--uiowa-typography-font-size-90) / var(--uiowa-typography-line-height-125) var(--uiowa-typography-font-family-roboto); }
+.ds-doc :is(h2, h3, h4, h5, h6):where(:not(.headline)) { margin: var(--ds-space-break) 0 var(--ds-space-related); }
+.ds-doc :is(h2, h3, h4, h5, h6) + * { margin-top: 0; }
+
+.ds-shell table.ref :is(th, td), .ds-shell ul.cards .card p, .ds-shell .caption, .ds-doc .tk-note,
+.ds-doc :is(input[type=text], input[type=search], input[type=number], select) {
+  font: var(--uiowa-typography-body-font-weight) calc(var(--uiowa-typography-font-size-100) * var(--t)) / var(--uiowa-typography-body-line-height) var(--uiowa-typography-body-font-family);
+}
+.ds-shell table.ref tr:first-child th { font-weight: 600; }
+.ds-shell .ds-status, .ds-shell :is(.ctl-label, .ds-pop-label) {
+  font: var(--uiowa-typography-font-weight-medium) var(--uiowa-typography-font-size-90) / var(--uiowa-typography-line-height-125) var(--uiowa-typography-font-family-roboto);
+}
+.ds-shell :is(.ctl-label, .ds-pop-label) { text-transform: uppercase; letter-spacing: .08em; }
+/* Body text at the labels' size: smaller than the page's text, as a side outline. */
+.ds-shell .ds-ol {
+  font: var(--uiowa-typography-body-font-weight) var(--uiowa-typography-font-size-90) / var(--uiowa-typography-body-line-height) var(--uiowa-typography-body-font-family);
+}
+/* As the page's .ty-label ("Guidance", "When to use"). */
+.ds-shell .ds-ol-title {
+  font: var(--uiowa-typography-font-weight-medium) var(--uiowa-typography-font-size-100) / var(--uiowa-typography-line-height-125) var(--uiowa-typography-font-family-roboto);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--c-fg);
+}
+
+/* ---- lists: base/_lists.scss --------------------------------------------- */
+.ds-doc ul:not(.cards, .tk-swatches, .ty-icons) { list-style: disc outside; margin: 1.05rem 0 1.05rem 1.875rem; padding-left: 0; }
+.ds-doc ol { list-style-position: outside; margin: var(--uiowa-space-100) 0 var(--uiowa-space-100) var(--uiowa-space-200); padding-left: 0; }
+.ds-doc :is(ul:not(.cards, .tk-swatches, .ty-icons), ol) li { margin-bottom: .5rem; }
+.ds-doc ul ul { list-style-type: circle; }
+.ds-doc ul ul ul { list-style-type: square; }
+.ds-doc :is(ol ol, ol ul, ul ol, ul ul) { margin-block: .75rem; }
+.ds-doc .element--list-none, .ds-doc .element--list-none li { list-style: none; }
+
+/* ---- layout: margins, gutters and padding by width ------------------------------ */
+
+:root[data-ds-shell] {
+  --ds-margin: var(--uiowa-space-100);
+  --ds-gutter: var(--uiowa-space-100);
+  --ds-padding: var(--uiowa-space-100);
+}
+@media (min-width: 48rem) {
+  :root[data-ds-shell] {
+    --ds-margin: var(--uiowa-space-200);
+    --ds-gutter: var(--uiowa-space-100);
+    --ds-padding: var(--uiowa-space-100);
+  }
+}
+@media (min-width: 61.25rem) {
+  :root[data-ds-shell] {
+    --ds-margin: var(--uiowa-space-200);
+    --ds-gutter: var(--uiowa-space-150);
+    --ds-padding: var(--uiowa-space-150);
+  }
+}
+
+.ds-shell main.ds-main { --ds-mx: var(--ds-margin); }
+.ds-doc { padding-top: var(--uiowa-space-150); }
+
+.ds-shell ul.cards { gap: var(--ds-gutter); }
+.ds-shell ul.cards .card { padding: var(--ds-padding); gap: var(--uiowa-space-50); }
+.ds-shell ol.steps > li { column-gap: var(--ds-gutter); }
+.ds-doc .tk-swatches { gap: var(--ds-gutter); }
+
+.ds-doc :is(.tablewrap, pre, .ds-callout, ul.cards, ol.steps, .tk-swatches, .sb-embeds) { margin-block: var(--uiowa-space-200); }
+.ds-doc .tablewrap table.ref { margin: 0; }
+.ds-doc :is(.tk-note, .caption) { margin-block: var(--uiowa-space-150) var(--uiowa-space-200); }
+.ds-doc :is(.tablewrap, pre, ul.cards, .tk-swatches, .sb-embeds):has(+ :is(.tk-note, .caption)) { margin-bottom: 0; }
+.ds-doc .sb-embed figcaption { padding: var(--uiowa-space-50) 0 0; }
+
+.ds-pn { margin-top: var(--uiowa-space-300); gap: var(--ds-gutter); }
+.ds-pn { display: none; }
+
+/* ---- footer: UIDS base type (reset, paragraph, lists), which the docs body doesn't use ---- */
+.footer { line-height: 1.15; }
+.footer p { font-size: var(--uiowa-typography-body-font-size); line-height: var(--uiowa-typography-body-line-height); }
+.footer li { line-height: 1.6; }
+
+/* ---- header: the brand bar's container ---------------------------------------- */
+/* As the UIDS brand bar: the bar spans the window and its content sits in the
+   standard container, centred once the window is wider than it. The page grid
+   uses the same cap (--ds-frame), so the logo and the rail line up. */
+@media (min-width: 50rem) {
+  /* The rail's and outline's titles cap on the line where a page's first cap sits. */
+  .ds-rail-title, .ds-ol-title { margin-top: calc(var(--ds-read) * 4); text-box: trim-both cap alphabetic; }
+  .ds-rail-title { display: block; }
+  .ds-head, .footer .footer__container { padding-left: max(1.25rem, calc((100% - var(--ds-frame)) / 2)); padding-right: max(1rem, calc((100% - var(--ds-frame)) / 2)); }
+  /* The UIDS footer (dist/css/components/brand-footer.css) on the header's measure, so their logos line up. */
+  .footer .footer__container { max-width: none; margin: 0; box-sizing: border-box; }
+}
+
+/* Cards in a UIDS grid share their row's height. Card already fills a flex
+   parent (flex: 1 1 0% in card.scss), but UIDS's .grid__column is not one.
+   Stand-in until UIDS's grid styles have it. */
+.ds-doc .grid__column:has(> .card) { display: flex; flex-direction: column; }
+
+/* UIDS's grid--gap__sm narrows only the column gap; rows keep the 3rem gutter.
+   Stand-in so rows match the columns, until UIDS's grid styles decide it. */
+@media (min-width: 48rem) {
+  .ds-doc [class*="grid"].grid--gap__sm .list-container__inner { row-gap: var(--uiowa-space-125); }
+}
