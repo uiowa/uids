@@ -97,6 +97,8 @@ system built from UIDS should be able to catch up using this file alone.
 - The footer site name (`.footer .site-name`) sets its own line height of 1. It looks
   the same whether or not `brand-bar.css` is loaded. Without `brand-bar.css` its line
   height was the body's 1.15.
+- **Accordion** gains `heading_level` (`h2` to `h6`, default `h2`) for the summary heading, so an
+  accordion inside a section can keep the page outline in order.
 - The Storybook Tokens page lists the semantic breakpoints `breakpoint.xxsm` to
   `breakpoint.standard` in place of `layout.breakpoint.standard`.
 - Node 26 is the minimum supported version.
@@ -149,8 +151,6 @@ writes them to Sass, in rem.
 - Stat text inherits the nearest background’s text color. Titles on black change from
   gold to white; supporting text changes from gray to white on black and black on white.
   Nested stats follow the nearest background instead of matching an outer black ancestor.
-- **Accordion** gains `heading_level` (`h2` to `h6`, default `h2`) for the summary heading, so an
-  accordion inside a section can keep the page outline in order.
 - Tables establish their own default link token. Links in white cells stay blue
   regardless of the surrounding background.
 - `.button--small` and `.button--full-width` use the small and full-width button
