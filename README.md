@@ -94,10 +94,11 @@ differ only in their logo files, which are in `src/assets/images/qualtrics/`:
 | IOWA | `iowa-light.png` | `iowa-dark.png` |
 | Health Care | `health-care-light.png` | `health-care-dark.png` |
 
-Each file is a picture of the whole tab as the narrow brand bar draws it. The file's shape
-sets the height of the tab and of the bar, so a new logo file must keep the tab's shape,
-which `scripts/qualtrics.test.js` checks. Qualtrics shows the dark mode logo in dark mode, and
-follows the system setting when a survey sets no mode.
+Each file is a picture of the whole tab as the narrow brand bar draws it: 119 by 56px for
+IOWA and 119 by 70px for Health Care, at eight times that size. The file's shape sets the
+height of the tab and of the bar, so a new logo file must keep the tab's shape. Qualtrics
+shows the dark mode logo in dark mode, and follows the system setting when a survey sets no
+mode.
 
 The theme styles the survey's Header field as its title: a heading, then any paragraphs as
 body text.
