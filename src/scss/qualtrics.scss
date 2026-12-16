@@ -62,14 +62,14 @@ html:root:root {
 
   --qx-gutter: #{$qx-gutter};
   --qx-inset: max(var(--qx-gutter), calc((100% - #{$qx-canvas}) / 2 + var(--qx-gutter)));
-  --qx-bar-gap: var(--uiowa-space-300);
+  --qx-bar-gap: var(--uiowa-space-200);
 
   // Qualtrics' variables, pointed at UIDS.
   --background-color: var(--uiowa-color-background);
   --questions-container-color: var(--uiowa-color-background);
   --font-family: #{variables.$font-family-sans-serif};
   --question-text-size: var(--form-label-font-size);
-  --question-text-weight: #{variables.$font-weight-bold};
+  --question-text-weight: #{variables.$font-weight-normal};
   --answer-text-size: var(--form-input-font-size);
   --answer-text-weight: #{variables.$font-weight-normal};
 
@@ -123,11 +123,9 @@ html:root:root {
   @include qx-pair(colors-primary-for-border, var(--uiowa-color-hairline));
 }
 
-// Phones keep the bar and take a narrower gutter and a smaller gap under the bar.
 @media (max-width: #{$qx-phone}) {
   html:root:root {
     --qx-gutter: #{$qx-gutter-phone};
-    --qx-bar-gap: var(--uiowa-space-200);
   }
 }
 
@@ -216,7 +214,7 @@ html:root:root[data-mode='dark'] {
 // Qualtrics styles the survey header with #page too, so :root breaks the tie.
 :root #page #header-container {
   min-height: 0;
-  padding: 0 var(--qx-gutter) var(--uiowa-space-200);
+  padding: 0 var(--qx-gutter);
 }
 
 #page #survey-canvas {
@@ -258,20 +256,20 @@ html:root:root[data-mode='dark'] {
   line-height: $body-line-height;
 }
 
-// A question's text is the label of its answers: Qualtrics names the answer group by it.
 #page .question .question-display {
   margin-bottom: var(--uiowa-space-50);
   color: var(--uiowa-color-text);
 }
 
-// A Text / Graphic question has no answers. It is body text, and bold is its author's to set.
+// Text / Graphic questions.
 #page .question.db .question-display {
   margin-bottom: 0;
-  font-weight: variables.$font-weight-normal;
 }
 
-#page .form .choice-label {
-  font-weight: variables.$font-weight-bold;
+:root #page #footer,
+#end-of-survey {
+  font-size: $body-size;
+  line-height: $body-line-height;
 }
 
 #page main a {
@@ -393,8 +391,17 @@ $scale-line-height: var(--uiowa-typography-line-height-125);
 #page .sbs .sbs-scale-point {
   color: var(--uiowa-color-text-supporting);
   font-size: $small-print-size;
-  font-weight: variables.$font-weight-normal;
   line-height: $scale-line-height;
+}
+
+// Qualtrics marks the column under the pointer with lines in the table's header.
+#page .matrix .matrix-scale-points-item.hover,
+#page .sbs .sbs-scale-point.hover {
+  border-color: transparent;
+}
+
+#page .sbs .sbs-column-header.hover {
+  box-shadow: none;
 }
 
 // A matrix and a side by side table hang this far over each of the question's edges. Their
@@ -433,7 +440,6 @@ $table-overhang: 1.5rem;
 #page .sbs .sbs-column-header {
   padding-bottom: var(--uiowa-space-50);
   font-size: $small-print-size;
-  font-weight: variables.$font-weight-bold;
   line-height: $scale-line-height;
 }
 
@@ -509,10 +515,6 @@ $table-overhang: 1.5rem;
 
 #page .slider .slider-statement {
   margin-bottom: var(--uiowa-space-150);
-
-  .choice {
-    font-weight: variables.$font-weight-bold;
-  }
 }
 
 // The chosen value, as a gold number. Its slot is there before a value is, so the stars of
@@ -638,7 +640,15 @@ $star-size: 2rem;
   }
 }
 
+#page #navigation :is(#next-button, #previous-button) svg:only-child {
+  margin: 0;
+}
+
 // ---- Progress bar ----------------------------------------------------------------------
+
+#page #header-container ~ #progress-bar {
+  margin-top: var(--uiowa-space-150);
+}
 
 // Two rows: the label, then the track with the percentage beside it.
 #page #progress-bar.progress-bar-verbose {
@@ -670,4 +680,10 @@ $star-size: 2rem;
 #page #progress-bar #progress-bar-percent {
   grid-area: 2 / 2;
   color: var(--uiowa-color-text);
+}
+
+// Qualtrics' progress element for screen readers.
+#page #progress-bar progress {
+  left: 0;
+  max-width: 100%;
 }
