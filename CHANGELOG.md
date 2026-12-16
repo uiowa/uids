@@ -29,6 +29,9 @@ system built from UIDS should be able to catch up using this file alone.
 - `.border--bottom` utility: a bottom border in the same color as `.border`
   (`--uiowa-color-border`). SiteNow's `uids_base` defines a class with the same name in
   `rgba(0, 0, 0, 0.25)` ([#714](https://github.com/uiowa/uids/issues/714)).
+- Card `headline_level` prop. It sets the heading element of the card's title and
+  accepts `h2` (default) to `h6`, so a card inside a section can keep the page outline
+  in order.
 
 #### Design tokens
 
@@ -94,6 +97,8 @@ system built from UIDS should be able to catch up using this file alone.
 - The footer site name (`.footer .site-name`) sets its own line height of 1. It looks
   the same whether or not `brand-bar.css` is loaded. Without `brand-bar.css` its line
   height was the body's 1.15.
+- **Accordion** gains `heading_level` (`h2` to `h6`, default `h2`) for the summary heading, so an
+  accordion inside a section can keep the page outline in order.
 - The Storybook Tokens page lists the semantic breakpoints `breakpoint.xxsm` to
   `breakpoint.standard` in place of `layout.breakpoint.standard`.
 - Node 26 is the minimum supported version.
