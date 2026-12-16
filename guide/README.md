@@ -16,12 +16,15 @@ From the repository root, on Node 26:
 yarn guide
 ```
 
-This builds UIDS's tokens, installs the guide's packages and starts a dev server at
+This builds UIDS's tokens and CSS, installs the guide's packages and starts a dev server at
 <http://localhost:5051>. The guide has its own packages and lockfile (pnpm, through Corepack).
 The rest of the repository stays on Yarn.
 
-Storybook embeds and the Fonts page need the root build's Storybook and CSS. Run
-`yarn production` once to make them in `www/`. The dev server serves them from there.
+The CSS goes to `www/dist/css/`, and the dev server serves it from there. It is built once, at
+the start. After a change to UIDS's SCSS, run `yarn guide:css` and reload the page.
+
+Storybook embeds need the root build's Storybook. Run `yarn production` once to make it in
+`www/storybook/`. Until then, an embed shows a note in place of its story.
 
 ## Build it
 

@@ -3,6 +3,8 @@
 //
 // The site's base path is Nuxt's `app.baseURL`: '/' for a release, '/branches/<branch>/' for a
 // pull request's preview. The root `guide:build` script sets it from UIDS's BASE_URL.
+import { fileURLToPath } from 'node:url';
+
 export default defineNuxtConfig({
   extends: ['@ais-public/ais-nuxt-docs'],
 
@@ -66,8 +68,13 @@ export default defineNuxtConfig({
     },
   },
 
-  // The Fonts page loads UIDS's tabs script from src/, above this folder.
-  vite: { server: { fs: { allow: ['..'] } } },
+  // Pages use UIDS's components, styles and tabs script from src/, above this folder. The dev
+  // server serves only the folders named here, so name the repository root.
+  vite: {
+    server: {
+      fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },
+    },
+  },
 
   // The Fonts page's sections put their h2 inside a component, which the outline should reach.
   content: { build: { markdown: { toc: { searchDepth: 4 } } } },
