@@ -18,6 +18,20 @@ it("draws the wordmark from the Logo component's own path", () => {
   expect(sassPath).toBe(paths.join(''));
 });
 
+it('keeps each logo file in the shape of its narrow tab', () => {
+  const shape = (name) => {
+    const png = readFileSync(join(repository, 'src/assets/images/qualtrics', name));
+    const width = png.readUInt32BE(16);
+    const height = png.readUInt32BE(20);
+    return width / height;
+  };
+
+  expect(shape('iowa-light.png')).toBe(119 / 56);
+  expect(shape('iowa-dark.png')).toBe(119 / 56);
+  expect(shape('health-care-light.png')).toBe(119 / 70);
+  expect(shape('health-care-dark.png')).toBe(119 / 70);
+});
+
 it('builds a Qualtrics theme with the tokens and both of its dark states', () => {
   const { css } = sass.compile(join(repository, 'src/scss/qualtrics.scss'));
 

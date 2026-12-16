@@ -1,11 +1,9 @@
 // University of Iowa theme for Qualtrics surveys (New Survey Taking Experience).
 // Compiles to dist/qualtrics.css. See "Qualtrics theme" in README.md.
 
-@use 'sass:math';
 @use 'abstracts/variables';
 @use 'abstracts/utilities';
 @use 'abstracts/form-mixins';
-@use 'abstracts/logo-art';
 @use 'abstracts/tokens-dark-mixin-generated' as dark-tokens;
 @use 'abstracts/tokens-generated';
 
@@ -24,10 +22,6 @@ $body-line-height: 1.5;
 $label-size: $body-size * 0.875;
 $small-print-size: $body-size * 0.75;
 
-// The wordmark at its size in the narrow IOWA bar.
-$wordmark-height: variables.$logo-icon-narrow-height;
-$wordmark-width: $wordmark-height * math.div(logo-art.$iowa-wordmark-width, logo-art.$iowa-wordmark-height);
-
 // Qualtrics has most of its color variables twice, as --name and --name-on-bg.
 @mixin qx-pair($name, $value) {
   --#{$name}: #{$value};
@@ -42,8 +36,6 @@ $wordmark-width: $wordmark-height * math.div(logo-art.$iowa-wordmark-width, logo
   @include dark-tokens.dark-mode;
   --qx-bar: #{variables.$secondary};
   --qx-bar-line: var(--uiowa-color-hairline);
-  --qx-tab: #{variables.$primary};
-  --qx-iowa: #{variables.$secondary};
 }
 
 // Qualtrics declares its variables on :root[data-mode="dark"] and :root:not([data-mode]).
@@ -57,8 +49,6 @@ html:root:root {
 
   --qx-bar: #{variables.$primary};
   --qx-bar-line: transparent;
-  --qx-tab: #{variables.$secondary};
-  --qx-iowa: #{variables.$uiowa-gold};
 
   --qx-gutter: #{$qx-gutter};
   --qx-inset: max(var(--qx-gutter), calc((100% - #{$qx-canvas}) / 2 + var(--qx-gutter)));
@@ -149,49 +139,20 @@ html:root:root[data-mode='dark'] {
   z-index: 2;
   align-items: flex-start;
   width: 100%;
-  height: variables.$iowa-bar-narrow-height;
   // The tab hangs below the bar into this space.
   margin-bottom: var(--qx-bar-gap);
   padding: 0 var(--qx-inset);
   background: var(--qx-bar);
   box-shadow: inset 0 calc(var(--uiowa-stroke-width-default) * -1) 0 var(--qx-bar-line);
 
-  // The tab, drawn behind the wordmark. It hangs below the bar as it does in UIDS.
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: var(--qx-inset);
-    width: variables.$logo-tab-narrow-width;
-    height: variables.$logo-tab-narrow-height;
-    background: var(--qx-tab);
-  }
-
-  &.position-center::before {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  &.position-right::before {
-    right: var(--qx-inset);
-    left: auto;
-  }
-
+  // The logo uploaded to the theme is a picture of the whole tab.
   img {
     flex: none;
-    box-sizing: border-box;
-    width: $wordmark-width;
+    width: variables.$logo-tab-narrow-width;
     max-width: none;
-    // Qualtrics sets img { height: auto !important }.
-    height: $wordmark-height !important;
     max-height: none;
-    margin: variables.$logo-tab-narrow-padding variables.$logo-tab-narrow-padding 0;
-    // Hides the logo uploaded to the theme.
-    padding: 0 0 0 $wordmark-width;
-    background-color: var(--qx-iowa);
-    -webkit-mask: logo-art.iowa-wordmark-mask() center / 100% 100% no-repeat;
-    mask: logo-art.iowa-wordmark-mask() center / 100% 100% no-repeat;
+    // The tab hangs below the bar.
+    margin: 0 0 (variables.$iowa-bar-narrow-height - variables.$logo-tab-narrow-height);
   }
 }
 

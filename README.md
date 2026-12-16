@@ -79,15 +79,28 @@ selectors.
 To update the theme after a design system change:
 
 1. Run `yarn build`.
-2. In Qualtrics, replace the theme's custom CSS with the contents of `dist/qualtrics.css`.
-3. Check the theme's preview in light and dark, on desktop and on a phone.
+2. In Qualtrics, replace each theme's custom CSS with the contents of `dist/qualtrics.css`.
+3. Check each theme's preview in light and dark, on desktop and on a phone.
 
 Storybook Showcase › Qualtrics survey shows the theme on a stand-in for a survey page. The
 stand-in does not carry Qualtrics' own stylesheet, so step 3 is the real check.
 
-In Qualtrics, keep a logo uploaded to the theme: the theme draws the narrow IOWA bar and its
-tab itself, with no site name, and the uploaded logo supplies the alternative text. The theme
-styles the survey's Header field as its title: a heading, then any paragraphs as body text.
+The theme draws the narrow IOWA bar, with no site name, and shows the logo uploaded to the
+theme as the bar's tab. So the IOWA theme and the Health Care theme share one stylesheet and
+differ only in their logo files, which are in `src/assets/images/qualtrics/`:
+
+| Theme | Logo | Dark mode logo |
+| --- | --- | --- |
+| IOWA | `iowa-light.png` | `iowa-dark.png` |
+| Health Care | `health-care-light.png` | `health-care-dark.png` |
+
+Each file is a picture of the whole tab as the narrow brand bar draws it. The file's shape
+sets the height of the tab and of the bar, so a new logo file must keep the tab's shape,
+which `scripts/qualtrics.test.js` checks. Qualtrics shows the dark mode logo in dark mode, and
+follows the system setting when a survey sets no mode.
+
+The theme styles the survey's Header field as its title: a heading, then any paragraphs as
+body text.
 With Qualtrics' default labels, arrows, the Next and Previous buttons show Qualtrics' arrow
 icons alone. When a survey sets its own text, a button shows that text with its icon.
 

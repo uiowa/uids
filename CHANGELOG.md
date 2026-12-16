@@ -41,8 +41,10 @@ writes them to Sass, in rem.
 - `dist/qualtrics.css`, a theme for Qualtrics surveys (New Survey Taking Experience), built
   from `src/scss/qualtrics.scss`. It carries the tokens and draws the survey with the narrow
   IOWA bar's sizes and the form and button mixins, in light and dark. The bar is the narrow
-  IOWA bar at every width, with no site name. Rebuild and paste it into the theme again
-  after a design system change. See "Qualtrics theme" in the README.
+  IOWA bar at every width, with no site name. Its tab is the logo uploaded to the theme, so
+  the IOWA theme and the Health Care theme share the stylesheet; their logo files are in
+  `src/assets/images/qualtrics/`. Rebuild and paste it into the theme again after a design
+  system change. See "Qualtrics theme" in the README.
   Storybook Showcase › Qualtrics survey shows it on a stand-in for a survey page.
 
 ### Changed

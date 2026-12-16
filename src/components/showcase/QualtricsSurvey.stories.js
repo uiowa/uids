@@ -1,5 +1,14 @@
 import { computed } from 'vue';
 import theme from '../../scss/qualtrics.scss?inline';
+import healthCareDark from '../../assets/images/qualtrics/health-care-dark.png';
+import healthCareLight from '../../assets/images/qualtrics/health-care-light.png';
+import iowaDark from '../../assets/images/qualtrics/iowa-dark.png';
+import iowaLight from '../../assets/images/qualtrics/iowa-light.png';
+
+const LOGOS = {
+  iowa: { light: iowaLight, dark: iowaDark },
+  healthCare: { light: healthCareLight, dark: healthCareDark },
+};
 
 // Qualtrics' default labels for the Next and Previous buttons.
 const ARROW = ' → ';
@@ -10,8 +19,13 @@ export default {
   tags: ['!autodocs'],
   args: {
     nextText: ARROW,
+    healthcare: false,
   },
   argTypes: {
+    healthcare: {
+      description: 'Shows the Health Care theme\'s logo files. The stylesheet is the same.',
+      control: 'boolean',
+    },
     nextText: {
       description: 'The Next button\'s label. A survey can set its own text.',
       control: 'text',
@@ -117,10 +131,10 @@ const question = (id, type, text, content) => `
     <div class="question-content">${content}</div>
   </div></div></div></div></section>`;
 
-const page = (nextText) => `
+const page = (nextText, logo) => `
   <div id="page">
     <header>
-      <div class="position-left" id="logo-container"><img alt="logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+      <div class="position-left" id="logo-container"><img alt="logo" src="${logo}"></div>
       <div id="header-container"><div id="header">
         <h1>Pre-Approval Form</h1>
         <p>Use this form to ask for approval before you start. It takes about five minutes.</p>
@@ -148,20 +162,26 @@ const page = (nextText) => `
     </main>
   </div>`;
 
+// The logo file Qualtrics shows for the mode.
+const logoFor = (mode, healthcare) => {
+  const dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  return (healthcare ? LOGOS.healthCare : LOGOS.iowa)[dark ? 'dark' : 'light'];
+};
+
 // The toolbar's Theme control sets data-mode.
-const survey = (mode, nextText) => `<!doctype html>
+const survey = (mode, nextText, healthcare) => `<!doctype html>
 <html lang="en"${mode === 'system' ? '' : ` data-mode="${mode}"`}>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>${standInCss}</style>
 <style>${theme}</style>
 </head>
-<body>${page(nextText)}</body>
+<body>${page(nextText, logoFor(mode, healthcare))}</body>
 </html>`;
 
 const Template = {
   render: (args, context) => ({
     setup() {
-      return { doc: computed(() => survey(context.globals.theme, args.nextText)) };
+      return { doc: computed(() => survey(context.globals.theme, args.nextText, args.healthcare)) };
     },
     template: `
       <iframe
@@ -188,5 +208,12 @@ export const NextButtonText = {
   ...Template,
   args: {
     nextText: 'Next',
+  },
+};
+
+export const HealthCare = {
+  ...Template,
+  args: {
+    healthcare: true,
   },
 };
