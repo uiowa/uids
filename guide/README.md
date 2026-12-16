@@ -48,6 +48,10 @@ python3 -m http.server 5050 --directory www
 - A block that Markdown cannot write is a component in `app/components/content/`. A page uses
   it by name: `::font-section` is `FontSection.vue`. Each component's first comment says what
   it takes.
+- A component can use UIDS's own Vue components from `src/components/`, as `FontRoles.vue`
+  does with Card and Grid. Import them in the component, not in Markdown: text that Markdown
+  passes to a component is wrapped in a paragraph. Their styles are compiled with the root's
+  Sass, so the root's packages must be installed (`yarn`).
 - Images go in `public/images/`.
 
 ## Styles

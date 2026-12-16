@@ -1,6 +1,11 @@
 <script setup lang="ts">
-// The Fonts page's opening section: its heading and text (the slot), then a UIDS card for each
-// font. A card opens on a band of letters in that font and links to the font's section.
+// The Fonts page's opening section: its heading and text (the slot), then a card for each
+// font. The cards and their grid are UIDS's own Vue components. A card's media is a band of
+// letters in that font, and the card links to the font's section.
+import UidsCard from '../../../../src/components/card/Card.vue';
+import UidsGrid from '../../../../src/components/grid/Grid.vue';
+import UidsGridItem from '../../../../src/components/grid/GridItem.vue';
+
 defineProps<{
   fonts: { id: string; name: string; weight: string; text: string }[];
 }>();
@@ -9,14 +14,18 @@ defineProps<{
 <template>
   <section class="ty-roles">
     <slot />
-    <div class="list-container grid--twocol--50-50">
-      <div class="list-container__inner">
-        <div
-          v-for="f in fonts"
-          :key="f.id"
-          class="grid__column"
+    <UidsGrid type="twocol--50-50">
+      <UidsGridItem
+        v-for="f in fonts"
+        :key="f.id"
+      >
+        <UidsCard
+          :url="`#${f.id}`"
+          :button_align_bottom="true"
+          headline_level="h3"
+          media_shape="no-crop"
         >
-          <div class="card card--button-align-bottom click-container">
+          <template #media>
             <div
               class="ty-letters"
               :class="[`spX--${f.id}`, `spX-weight--${f.weight}`]"
@@ -24,29 +33,11 @@ defineProps<{
             >
               <span>AaBbCcDd 1234</span>
             </div>
-            <div class="card__body">
-              <header>
-                <h3 class="headline">
-                  <a
-                    class="click-target"
-                    :href="`#${f.id}`"
-                    >{{ f.name }}</a
-                  >
-                </h3>
-              </header>
-              <p>{{ f.text }}</p>
-              <footer>
-                <div
-                  class="bttn bttn--primary bttn--medium bttn--transparent bttn--light-font bttn--circle bttn--no-text"
-                  aria-hidden="true"
-                >
-                  <i class="fa-solid fa-arrow-right" />
-                </div>
-              </footer>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          </template>
+          <template #title>{{ f.name }}</template>
+          <p>{{ f.text }}</p>
+        </UidsCard>
+      </UidsGridItem>
+    </UidsGrid>
   </section>
 </template>
