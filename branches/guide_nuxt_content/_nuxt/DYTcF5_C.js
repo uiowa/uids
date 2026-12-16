@@ -1,0 +1,1 @@
+import{$ as e,B as t,W as n}from"#entry";import{t as r}from"./BXkeWBqb.js";var i={class:`element--bold-intro`},a=Object.assign(n({__name:`BoldIntro`,setup(n){return(n,a)=>(e(),t(`p`,i,[r(n.$slots,`default`,{mdcUnwrap:`p`})]))}}),{__name:`BoldIntro`});export{a as default};
