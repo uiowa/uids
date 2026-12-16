@@ -23,6 +23,17 @@ const props = defineProps({
   },
 
   /**
+   * Heading level of the title.
+   */
+  headline_level: {
+    type: String,
+    default: 'h2',
+    validator: (value: string) => {
+      return ['h2', 'h3', 'h4', 'h5', 'h6'].indexOf(value) !== -1;
+    },
+  },
+
+  /**
    * A URL to the resource that the card represents.
    */
   url: {
@@ -215,7 +226,7 @@ onMounted(() => {
         <slot name="pre_title"></slot>
       </div>
       <header v-if="$slots.title">
-        <uids-headline :text_style="headline_style">
+        <uids-headline :level="headline_level" :text_style="headline_style">
           <!-- @slot The title of the card. HTML is allowed. -->
           <a v-if="headlineLink" :href="headlineLink" class="click-target">
             <slot name="title">Title</slot>

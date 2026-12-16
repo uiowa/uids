@@ -29,6 +29,9 @@ system built from UIDS should be able to catch up using this file alone.
 - `.border--bottom` utility: a bottom border in the same color as `.border`
   (`--uiowa-color-border`). SiteNow's `uids_base` defines a class with the same name in
   `rgba(0, 0, 0, 0.25)` ([#714](https://github.com/uiowa/uids/issues/714)).
+- Card `headline_level` prop. It sets the heading element of the card's title and
+  accepts `h2` (default) to `h6`, so a card inside a section can keep the page outline
+  in order.
 
 #### Design tokens
 
