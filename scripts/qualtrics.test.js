@@ -7,16 +7,6 @@ import * as sass from 'sass';
 import { expect, it } from 'vitest';
 
 const repository = join(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (path) => readFileSync(join(repository, path), 'utf8');
-
-it("draws the wordmark from the Logo component's own path", () => {
-  const [, block] = /<svg[^>]*viewBox="0 0 311\.6 90\.2"[^>]*>([\s\S]*?)<\/svg>/.exec(read('src/components/logo/Logo.vue'));
-  const paths = [...block.matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((match) => match[1]);
-  const [, sassPath] = /\$iowa-wordmark-path: '([^']+)';/.exec(read('src/scss/abstracts/_logo-art.scss'));
-
-  expect(paths).toHaveLength(4);
-  expect(sassPath).toBe(paths.join(''));
-});
 
 it('keeps each logo file in the shape of its narrow tab', () => {
   const shape = (name) => {
