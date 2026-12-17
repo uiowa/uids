@@ -80,10 +80,9 @@ that leads a details group. A highlight on chosen headline words is a box from c
   site, such as a web chat: the hierarchy each format takes, each hierarchy's styles in px and pt with
   their classes, its gaps, and one Google Fonts link for the faces. They're kept by hand in `llms/`, and
   Storybook serves them at its root.
-- Storybook Tokens (typography) pages: Document outline, Token diff, Formats, Hierarchy, Highlight, Landing Page,
-  Make it your day, Before and After, Design system research, Applying typography, and Hierarchy examples: an
-  article, an application, a landing page and a job search page on Small, Medium and Large, with the buttons and
-  forms following the hierarchy as proposed for a later release.
+- A Storybook Tokens (typography) page, Applying typography: each hierarchy's formats, body size and roles with
+  their classes and tokens, the gaps and where each goes, the document outline with a sample, and the rules for
+  rich text, body text and weights.
 - Storybook Tokens pages for Borders and shapes, Shadows, and Motion. Space and layout
   gains form heights, the logo minimum, and the breakpoints.
 
