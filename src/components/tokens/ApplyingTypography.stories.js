@@ -105,6 +105,9 @@ const GAP_ROWS = ['compact', 'related', 'break'].map((gap) => ({
   sizes: HIERARCHIES.map((size) => ({ size, px: round(roleSpec('body', size).px * T.scale[gap].$value) })),
   use: T.scale[gap].$description,
 }));
+// The gap under each headline on Medium: half the headline's own size.
+const UNDER_HEADLINE = ['headline', 'headline-6x', 'headline-8x']
+  .map((family) => `${round(roleSpec(family, 'medium').px * T.scale['under-headline'].$value)}px`);
 
 const RICH_TEXT_CODE = `<div class="type-rich-text">
   <h2>Before you arrive</h2>
@@ -196,7 +199,7 @@ export const ApplyingTypography = {
     components: { Pairs },
     setup() {
       return {
-        css, hierarchies: HIERARCHY_ROWS, rolePanels: ROLE_PANELS, gapRows: GAP_ROWS, weightPairs: WEIGHT_PAIRS,
+        css, hierarchies: HIERARCHY_ROWS, rolePanels: ROLE_PANELS, gapRows: GAP_ROWS, underHeadline: UNDER_HEADLINE, weightPairs: WEIGHT_PAIRS,
         richTextCode: RICH_TEXT_CODE,
         hierarchyCode: HIERARCHY_CODE, fontsLink: FONTS_LINK,
       };
@@ -273,6 +276,11 @@ export const ApplyingTypography = {
           </tbody>
         </table>
         </div>
+        <p>
+          Under a headline the gap is half the headline's own size, <code>typography.scale.under-headline</code>: on
+          Medium, {{ underHeadline[0] }} under the Headline, the same as Break, {{ underHeadline[1] }} under Headline 6×
+          and {{ underHeadline[2] }} under 8×.
+        </p>
 
         <h2>Rich text</h2>
         <p>
@@ -286,8 +294,8 @@ export const ApplyingTypography = {
         <p>
           Rich text takes the hierarchy it sits in: Medium, unless a hierarchy class on it or around it sets another. The
           class styles only its own children: components inside rich text keep their own styles, and a role class on a heading, such as
-          <code>type-headline</code>, still wins. Between blocks the gap is Related; below the h1 and above a heading that
-          starts a section, it's Break.
+          <code>type-headline</code>, still wins. Between blocks the gap is Related, and Compact between a paragraph and
+          the list it introduces; below the h1 it's half the h1, and above a heading that starts a section, Break.
         </p>
 
         <h2>Body text</h2>

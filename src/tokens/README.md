@@ -49,7 +49,8 @@ hierarchy; X-Small and X-Large, for print and slides only, have no tokens, and `
 The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
 spacing, and a `multiple`, so a role's size in a hierarchy is that hierarchy's body size times the multiple. A
 hierarchy group inside a role holds only what differs in that hierarchy. The gaps are the body size times
-`typography.scale.compact`, `.related` and `.break`. Use one hierarchy's styles together. Each body size's description lists
+`typography.scale.compact`, `.related` and `.break`; under a headline, the gap is half the headline's own size,
+`typography.scale.under-headline`. Use one hierarchy's styles together. Each body size's description lists
 its formats. `typography.headline-6x` and `headline-8x` are bigger steps of the Headline. The Labels are one set
 for every hierarchy, `large`, `medium` and `small`, measured from Body Medium and written as plain sizes, so they
 don't follow it if it changes.
@@ -65,7 +66,7 @@ component sets the body size every role inside it multiplies. Medium is the defa
 ```
 
 The nearest hierarchy class wins, so a section or a component can take its own. The hierarchy classes also
-set the gaps as `--uiowa-type-space-related` and `--uiowa-type-space-break`. The Labels are
+set the gaps as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`. The Labels are
 `.type-label--large`, `--medium` and `--small`. Subhead 2's emphasis weight is `.type-subhead-2--emphasis`, on the
 element or on a span for part of a line; a `strong` or `b` inside `.type-subhead-2` takes it too. The intro under a
 page's title is `.element--intro`: Subhead 2 at its regular weight, at the Subhead's size, so the intro is the h2's
@@ -109,8 +110,9 @@ classes:
 ```
 
 `.type-rich-text` styles only its own children, so components inside it keep their own styles, and a role class on a
-heading still wins. Between blocks the gap is Related; below the h1 and above a heading that starts a section, it is
-Break. Rich text takes the hierarchy it sits in: Medium, unless a hierarchy class on it or around it sets another.
+heading still wins. Between blocks the gap is Related, and Compact between a paragraph and the list it introduces;
+below the h1 it is half the h1, and above a heading that starts a section, Break. Rich text takes the hierarchy it
+sits in: Medium, unless a hierarchy class on it or around it sets another.
 
 Outside rich text, put each level's role class on it: `type-headline` on the h1, `type-subhead` on the h2, and
 `type-subhead-2 type-subhead-2--emphasis` on h3 to h6.

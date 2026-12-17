@@ -15,7 +15,8 @@ const countTokens = (node) => Object.entries(node).filter(([key]) => !key.starts
   .reduce((n, [, child]) => n + ('$value' in child ? 1 : countTokens(child)), 0);
 const HIERARCHIES = Object.keys(SEMANTIC.body).filter((key) => SEMANTIC.body[key]?.fontSize);
 const ROLES = ['body', ...Object.keys(SEMANTIC).filter((key) => SEMANTIC[key]?.multiple)];
-const GAPS = Object.keys(SEMANTIC.scale).filter((key) => !key.startsWith('$'));
+// The gaps the hierarchy classes set from the body size; under-headline multiplies a headline's size instead.
+const GAPS = Object.keys(SEMANTIC.scale).filter((key) => !key.startsWith('$') && key !== 'under-headline');
 const COUNT = {
   tokens: ROLES.reduce((n, role) => n + countTokens(SEMANTIC[role]), 0) + countTokens(SEMANTIC.label),
   named: NAMED_COUNT.total,
@@ -104,11 +105,14 @@ const DIFF_NOTES = {
     {
       at: '+    "scale": {',
       note: `<p><strong>New: the three gaps</strong>, as multipliers of the body size: <code>compact</code>, 1, between
-        a heading and its own text where a component sets them tight, <code>related</code>, 1.5, between closely
-        related elements, and <code>break</code>, 2, between sections. In each hierarchy a gap is its body size times
-        one of these, so no gap needs a token per hierarchy. The hierarchy classes set them as
-        <code>--uiowa-type-space-compact</code>, <code>--uiowa-type-space-related</code> and
-        <code>--uiowa-type-space-break</code>.</p>`,
+        a heading and its own text where a component sets them tight and between a paragraph and the list it
+        introduces, <code>related</code>, 1.5, between closely related elements, and <code>break</code>, 2, between
+        sections. In each hierarchy a gap is its body size times one of these, so no gap needs a token per hierarchy.
+        The hierarchy classes set them as <code>--uiowa-type-space-compact</code>,
+        <code>--uiowa-type-space-related</code> and <code>--uiowa-type-space-break</code>.</p>
+        <p><strong>And the gap under a headline</strong>, <code>under-headline</code>, 0.5: a multiple of the
+        headline's own size, not the body's. Under the Headline it equals Break, and it grows with Headline 6× and
+        8×.</p>`,
     },
     {
       at: '+    "highlight": {',
@@ -236,9 +240,9 @@ const DIFF_NOTES = {
         level. Its own children take the document outline with no classes: the h1 the Headline, the h2 the Subhead, h3
         to h6 Subhead 2 at its emphasis weight, and paragraphs and lists Body, all in the hierarchy it sits in.</p>
         <p>The element rules sit in <code>:where()</code>, so they carry only the container's specificity and come before
-        the role classes: a role class on a heading still wins. The gaps are Related between blocks and Break under the
-        h1 and above a heading that starts a section; the heading selectors outweigh the base
-        <code>h2:not(:first-child)</code> margins.</p>`,
+        the role classes: a role class on a heading still wins. The gaps are Related between blocks, Compact between a
+        paragraph and the list it introduces, half the h1 under the h1, and Break above a heading that starts a section;
+        the heading selectors outweigh the base <code>h2:not(:first-child)</code> margins.</p>`,
     },
     { at: '+.type-body {', note: '<p>Body\'s class: its size is the base itself.</p>' },
     {

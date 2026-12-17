@@ -83,6 +83,8 @@ const FIELD_LABELS = { button: 'label-large', meta: 'label-medium' };
 const roleOf = (field, hierarchy = 'medium') => FIELD_LABELS[field] || roleIn(FIELD_FAMILIES[field], hierarchy);
 // The headline steps: 4× is the hierarchy's Headline, and 6× or 8× its Headline 6× or 8× for a bigger statement.
 const STEPS = [4, 6, 8];
+// The gap under a headline, as a multiple of the headline's size.
+const UNDER_HEADLINE = semantic.typography.scale['under-headline'].$value;
 const titleKey = (hierarchy, step) => roleIn(step === 4 ? 'headline' : `headline-${step}x`, hierarchy);
 const headlineSize = (hierarchy, step) => styleOf(titleKey(hierarchy, step)).fontSize;
 const titleStyle = (hierarchy, step) => styleOf(titleKey(hierarchy, step));
@@ -183,7 +185,7 @@ const css = `
   .tr__fig figcaption { margin-bottom: 8px; font: var(--tr-f-body); font-weight: 700; color: var(--uiowa-color-neutral-900); }
   .tr__fig figcaption span { display: block; font: var(--tr-f-small); color: var(--uiowa-color-neutral-500); }
   /* Every block of text is trimmed to its cap height and baseline (text-box), so a gap is exactly its
-     hierarchy's token: typography.space.related (1.5x) or typography.space.break (2x). On the Hierarchy
+     hierarchy's token: typography.scale.related (1.5x) or typography.scale.break (2x). On the Hierarchy
      page the gaps are blocks the Spacing toggle tints and labels; on the pages they are margins. */
   .tr__comp :is(h1, h2, h3, p, :where(.tr__eb)) { text-box: trim-both cap alphabetic; }
   .tr__comp { display: flex; flex-direction: column; padding: 48px; box-shadow: inset 0 0 0 1px var(--uiowa-color-neutral-200); color: var(--uiowa-color-neutral-900); }
@@ -192,7 +194,7 @@ const css = `
   .tr__gap { display: flex; align-items: center; justify-content: center; height: var(--tr-related); background: color-mix(in srgb, var(--uiowa-color-blue) 14%, transparent); font: 700 0.75rem/1 var(--uiowa-typography-font-family-roboto); color: var(--uiowa-color-neutral-900); }
   .tr__gap--break { height: var(--tr-break); }
   /* Under the title: half the title, never less than Break. */
-  .tr__gap--title { height: max(calc(var(--tr-title) * 0.5), var(--tr-break)); background: color-mix(in srgb, var(--uiowa-color-gold) 35%, transparent); }
+  .tr__gap--title { height: max(calc(var(--tr-title) * var(--uiowa-typography-scale-under-headline)), var(--tr-break)); background: color-mix(in srgb, var(--uiowa-color-gold) 35%, transparent); }
   .tr--hide .tr__gap { background: none; }
   .tr--hide .tr__gap span { visibility: hidden; }
   .tr__t { overflow-wrap: anywhere; }
@@ -393,7 +395,7 @@ export const Hierarchy = {
       const labels = computed(() => ({
         related: `1.5× · ${px(1.5)}px`,
         breakGap: `2× · ${px(2)}px`,
-        titleGap: `½ headline · ${px(Math.max(step.value * 0.5, 2))}px`,
+        titleGap: `½ headline · ${px(Math.max(step.value * UNDER_HEADLINE, 2))}px`,
       }));
       return { css, rows, cols, sizeNames: SIZE_NAMES, hierarchy, steps: STEPS, step, stepName: STEP_NAME, pick, gaps, styles, vars, labels, styleRows, root, rendered, code, codeCss, pieceLines, pieceCss: PIECE_CSS };
     },
@@ -601,7 +603,7 @@ export const Highlight = {
       const px = computed(() => hlPx(hierarchy.value, step.value));
       const labels = computed(() => {
         const body = (by) => round(SPECS[`body-${hierarchy.value}`].px * by);
-        return { related: `1.5× · ${body(1.5)}px`, breakGap: `2× · ${body(2)}px`, titleGap: `½ headline · ${body(Math.max(step.value * 0.5, 2))}px` };
+        return { related: `1.5× · ${body(1.5)}px`, breakGap: `2× · ${body(2)}px`, titleGap: `½ headline · ${body(Math.max(step.value * UNDER_HEADLINE, 2))}px` };
       });
       return { css, hlCss, codeCss, rows, hierarchy, others, steps: STEPS, step, stepName: STEP_NAME, hl, bg, band, words, gaps, styles, vars, pick, px, labels, hlTokens: HL_TOKENS, hlHtml: linesOf(HL_HTML), hlCssLines: linesOf(HL_CSS) };
     },
@@ -744,7 +746,6 @@ const gapLabels = (body) => ({
   '--gap-compact': `"Compact · 1× · ${round(body)}px"`,
   '--gap-related': `"Related · 1.5× · ${round(body * 1.5)}px"`,
   '--gap-break': `"Break · 2× · ${round(body * 2)}px"`,
-  '--gap-list': `"One reading size · 1× · ${round(body)}px"`,
 });
 const BAND_FAMILIES = { heading: 'subhead', item: 'subhead-2' };
 // Item headings take Subhead 2's emphasis weight, Roboto Medium, so they read apart from the Regular lead-in above them.
@@ -894,20 +895,20 @@ const lpCss = `
   .lp__stack > * { margin: 0; }
   .lp__stack :is(h1, h2, h3, h4, p, :where(.lp__eb)), .lp__list { text-box: trim-both cap alphabetic; }
   .lp .lp__stack > * + * { margin-top: var(--tr-related); }
-  .lp__stack > .lp__t + * { margin-top: max(calc(var(--tr-title) * 0.5), var(--tr-break)); }
-  .lp__stack > .lp__hl + * { margin-top: max(calc(var(--lp-hl) * 0.5), var(--tr-break)); }
+  .lp__stack > .lp__t + * { margin-top: max(calc(var(--tr-title) * var(--uiowa-typography-scale-under-headline)), var(--tr-break)); }
+  .lp__stack > .lp__hl + * { margin-top: max(calc(var(--lp-hl) * var(--uiowa-typography-scale-under-headline)), var(--tr-break)); }
   .lp__stack > .lp__lead + *, .lp__stack > .lp__go, .lp__entries > * + *, .lp__stack + .lp__entries, .lp__entries + .lp__small { margin-top: var(--tr-break); }
-  .lp__stack > .lp__list { margin-top: var(--tr-body); }
+  .lp__stack > .lp__list { margin-top: var(--tr-compact); }
   .lp__grid--two > .lp__entries { margin-top: 0; }
   /* A compact heading, the title of an item in a list, card or schedule, sits a Compact step, 1× body, above its
      own text. The items are a Break apart. */
   .lp .lp__stack > .lp__h + * { margin-top: var(--tr-compact); }
   /* Spacing, shown: each gap painted on the element below it, its height the margin and its label the rule. */
   .lp .lp__stack > * + * { --gap-h: var(--tr-related); --gap-label: var(--gap-related); }
-  .lp__stack > .lp__hl + * { --gap-h: max(calc(var(--lp-hl) * 0.5), var(--tr-break)); --gap-label: var(--gap-hl); }
-  .lp__stack > .lp__t + * { --gap-h: max(calc(var(--tr-title) * 0.5), var(--tr-break)); --gap-label: var(--gap-hl); }
+  .lp__stack > .lp__hl + * { --gap-h: max(calc(var(--lp-hl) * var(--uiowa-typography-scale-under-headline)), var(--tr-break)); --gap-label: var(--gap-hl); }
+  .lp__stack > .lp__t + * { --gap-h: max(calc(var(--tr-title) * var(--uiowa-typography-scale-under-headline)), var(--tr-break)); --gap-label: var(--gap-hl); }
   .lp__stack > .lp__lead + *, .lp__stack > .lp__go, .lp__entries > * + *, .lp__entries + .lp__small { --gap-h: var(--tr-break); --gap-label: var(--gap-break); }
-  .lp__stack > .lp__list { --gap-h: var(--tr-body); --gap-label: var(--gap-list); }
+  .lp__stack > .lp__list { --gap-h: var(--tr-compact); --gap-label: var(--gap-compact); }
   .lp .lp__stack > .lp__h + * { --gap-h: var(--tr-compact); --gap-label: var(--gap-compact); }
   .lp--gaps :is(.lp__stack > *, .lp__entries > *, .lp__entries + .lp__small) { position: relative; }
   /* Spacing, shown: the gap above an element is filled with a solid blue band exactly its height, from the
@@ -970,7 +971,7 @@ export const LandingPage = {
         const vars = { ...hierarchyVars(h, steps.hero), ...gapLabels(body) };
         const headline = band === 'hero' ? { role: titleKey(h, steps.hero) } : H.value[band].headline;
         if (headline) {
-          const under = Math.max(SPECS[headline.role].px / 2, body * 2);
+          const under = Math.max(SPECS[headline.role].px * UNDER_HEADLINE, body * 2);
           vars['--lp-hl'] = styleOf(headline.role).fontSize;
           vars['--gap-hl'] = `"Half the headline · ${round(under)}px"`;
         }
@@ -1485,18 +1486,18 @@ const dayCss = `
   .myd .myd__design section > * + * { margin-top: var(--gap-h); }
   .myd .myd__design ul { padding: 0; list-style: none; }  .myd .myd__design li { position: relative; margin: 0; padding-left: 1.15em; }
   .myd .myd__design li::before { content: "•"; position: absolute; left: 0; }
-  /* The schedule: Related under the heading, a Break before an item and before the small print, one reading size
-     before a list, and Compact under each item heading. */
+  /* The schedule: Related under the heading, a Break before an item and before the small print, and Compact
+     before a list and under each item heading. */
   .myd .myd__s section > * + * { --gap-h: var(--uiowa-type-space-related); --gap-label: var(--gap-related); }
   .myd .myd__s section > :is(p, ul) + h3, .myd .myd__s section > * + .type-small-print { --gap-h: var(--uiowa-type-space-break); --gap-label: var(--gap-break); }
-  .myd .myd__s section > p + ul { --gap-h: var(--uiowa-type-base); --gap-label: var(--gap-list); }
+  .myd .myd__s section > p + ul { --gap-h: var(--uiowa-type-space-compact); --gap-label: var(--gap-compact); }
   .myd .myd__s section > h3 + * { --gap-h: var(--uiowa-type-space-compact); --gap-label: var(--gap-compact); }
   /* The Banner: Related, half the headline under it but never less than Break, and a Break under the Subhead and
      above the buttons. */
   .myd .myd__b section > * + * { --gap-h: var(--uiowa-type-space-related); --gap-label: var(--gap-related); }
-  .myd .myd__b section > .type-headline + * { --gap-h: max(calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-multiple) / 2), var(--uiowa-type-space-break)); --gap-label: var(--gap-hl); }
-  .myd .myd__b section > .type-headline-6x + * { --gap-h: max(calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-6x-multiple) / 2), var(--uiowa-type-space-break)); --gap-label: var(--gap-hl); }
-  .myd .myd__b section > .type-headline-8x + * { --gap-h: max(calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-8x-multiple) / 2), var(--uiowa-type-space-break)); --gap-label: var(--gap-hl); }
+  .myd .myd__b section > .type-headline + * { --gap-h: max(calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-multiple) * var(--uiowa-typography-scale-under-headline)), var(--uiowa-type-space-break)); --gap-label: var(--gap-hl); }
+  .myd .myd__b section > .type-headline-6x + * { --gap-h: max(calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-6x-multiple) * var(--uiowa-typography-scale-under-headline)), var(--uiowa-type-space-break)); --gap-label: var(--gap-hl); }
+  .myd .myd__b section > .type-headline-8x + * { --gap-h: max(calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-8x-multiple) * var(--uiowa-typography-scale-under-headline)), var(--uiowa-type-space-break)); --gap-label: var(--gap-hl); }
   .myd .myd__b section > .type-subhead + *, .myd .myd__b section > div:has(> a) { --gap-h: var(--uiowa-type-space-break); --gap-label: var(--gap-break); }
   .myd .myd__b h1 { overflow-wrap: anywhere; }
   .myd .myd__b section > div:has(> a) { display: flex; flex-wrap: wrap; gap: calc(var(--uiowa-type-base) * 0.75); }
@@ -1528,7 +1529,7 @@ export const MakeItYourDay = {
       const labelVars = computed(() => {
         const body = SPECS[`body-${hierarchy.value}`].px;
         const headline = SPECS[titleKey(hierarchy.value, heroStep.value)].px;
-        return { ...gapLabels(body), '--gap-hl': `"Half the headline · ${round(Math.max(headline / 2, body * 2))}px"` };
+        return { ...gapLabels(body), '--gap-hl': `"Half the headline · ${round(Math.max(headline * UNDER_HEADLINE, body * 2))}px"` };
       });
       // The specs, read from each design once it's drawn.
       const scheduleEl = ref(null);
@@ -1574,8 +1575,10 @@ export const MakeItYourDay = {
           </p>
           <p class="tr__note">
             The bands, the gaps between blocks and the buttons' boxes are this page's CSS, not part of the HTML. The
-            gaps read <code>--uiowa-type-space-related</code>, <code>--uiowa-type-space-break</code> and
-            <code>--uiowa-type-base</code>, which the hierarchy class sets.
+            gaps read <code>--uiowa-type-space-compact</code>, <code>--uiowa-type-space-related</code> and
+            <code>--uiowa-type-space-break</code>, which the hierarchy class sets; the gap under the headline is
+            <code>--uiowa-type-base</code> times the headline's multiple and
+            <code>--uiowa-typography-scale-under-headline</code>.
           </p>
           <div class="myd__picks">
             <fieldset class="tr__pick"><legend>Hierarchy</legend>

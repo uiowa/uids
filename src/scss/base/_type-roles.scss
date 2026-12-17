@@ -71,8 +71,9 @@
     letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
   }
 
-  // The gaps: Related between blocks, Break below the h1 and above a heading that starts a section. The heading
-  // selectors outweigh the base h2:not(:first-child) margins.
+  // The gaps: Related between blocks, Compact between a paragraph and the list it introduces, half the h1 below the
+  // h1, and Break above a heading that starts a section. The heading selectors outweigh the base h2:not(:first-child)
+  // margins.
   > * {
     margin-block: 0;
   }
@@ -82,7 +83,28 @@
     margin-block-start: var(--uiowa-type-space-related);
   }
 
-  > h1 + *,
+  > p + :is(ul, ol) {
+    margin-block-start: var(--uiowa-type-space-compact);
+  }
+
+  > h1 + * {
+    margin-block-start: calc(
+      var(--uiowa-type-base) * var(--uiowa-typography-headline-multiple) * var(--uiowa-typography-scale-under-headline)
+    );
+  }
+
+  > h1.type-headline-6x + * {
+    margin-block-start: calc(
+      var(--uiowa-type-base) * var(--uiowa-typography-headline-6x-multiple) * var(--uiowa-typography-scale-under-headline)
+    );
+  }
+
+  > h1.type-headline-8x + * {
+    margin-block-start: calc(
+      var(--uiowa-type-base) * var(--uiowa-typography-headline-8x-multiple) * var(--uiowa-typography-scale-under-headline)
+    );
+  }
+
   > :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
     margin-block-start: var(--uiowa-type-space-break);
   }

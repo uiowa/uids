@@ -25,7 +25,7 @@ system built from UIDS should be able to catch up using this file alone.
 | Colors | `color.border.strong`, `color.border.strong-inverse`; `color.alpha.black-150`, `black-200`, `black-425`, `white-425`; `color.accent.blue` |
 | Data visualization | `color.data-visualization.categorical.1` to `.12`, assigned in numerical order, each pointing at a palette color; the palette gains `color.green-light`, `purple`, `cyan`, `olive`, `rose`, `gray-warm`, and `gray-cool` for them |
 | Logo | `logo.minWidth` (85px) |
-| Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these |
+| Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these; `typography.scale.under-headline` (0.5): the gap under a headline, half the headline's own size |
 | Highlight | `typography.highlight.headline.padding` (0.1) and `.leading` (0.05); `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
 | Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small`, Subhead 2's in `large`); `typography.body`, the Body role's values and the three body sizes `small`, `medium` and `large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
 | Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.89`, `.104`, `.119`, `.150`; `typography.line-height.090`, `.100`, `.110`, `.120`, `.150` |
@@ -52,26 +52,27 @@ Condensed, Subhead Zilla Slab, and Subhead 2, Body, Small Print and Label Roboto
 (`typography.headline.multiple` is 4), with a hierarchy group only where a value differs, so the 27 styles take
 60 tokens, Labels included. The Labels' sizes
 are written as plain sizes. Body text gets bigger or smaller only by picking
-another hierarchy. Text is spaced with the hierarchy's three gaps, its body size times `typography.scale.compact`, `.related` and `.break`, measured from baseline to cap height: Related between things that belong together, Break between groups, and Compact between a heading and its own text where a component sets them tight. The gap
-under a title is half the title; a heading is a Related step above its own text, or a Compact step where a
+another hierarchy. Text is spaced with the hierarchy's three gaps, its body size times `typography.scale.compact`, `.related` and `.break`, measured from baseline to cap height: Related between things that belong together, Break between groups, and Compact between a heading and its own text where a component sets them tight, and between a paragraph and the list it introduces. The gap
+under a title is half the title (`typography.scale.under-headline`); a heading is a Related step above its own text, or a Compact step where a
 component sets it tight, such as the title of an item in a list, card or schedule; and repeating
 sections are a Break apart. Subhead 2 is Regular by default (`fontWeight`); its
 `fontWeightEmphasis`, Medium, is an option for a line the designer wants to stand out, such as the date
 that leads a details group. A highlight on chosen headline words is a box from cap height to baseline plus 0.1× the headline size on all four sides, with 0.05× more leading per line; the subhead's band runs from 0.32× the subhead size above the baseline to 0.16× below it, 0.08× past the text.
 
-- The typography roles as classes. A hierarchy class, `.type-scale--small`, `--medium` or `--large`,
-  on a design, a section or a component sets the body size, the gaps (`--uiowa-type-space-related` and
-  `--uiowa-type-space-break`) and the values that hierarchy overrides; Medium's also sit on `:root`, so Medium
-  is the default and needs no class, and the nearest hierarchy class wins. A role class, `.type-headline`
-  through `.type-small-print`, is its role's family, weight, size, line height and letter spacing, the size
-  being the body size times the role's multiple. The Labels are `.type-label--large`, `--medium` and
-  `--small`. No role class sets a margin. The eyebrow class adds uppercase. `.type-subhead-2--emphasis` sets
-  Subhead 2's emphasis weight, and a `strong` or `b` inside `.type-subhead-2` takes it too. The classes are
-  written in `src/scss/base/_type-roles.scss`. Headings keep their own styles, except inside `.type-rich-text`,
-  the container for rich text: there, with no classes, the h1 is the Headline, the h2 the Subhead, and h3 to h6
-  Subhead 2 at its emphasis weight, all in the hierarchy the rich text sits in, Medium by default; paragraphs
-  and lists are Body; and the gaps between blocks are Related, with Break below the h1 and above a heading that
-  starts a section.
+- The typography roles as classes. A hierarchy class, `.type-scale--small`, `--medium` or `--large`, on a
+  design, a section or a component sets the body size, the gaps (`--uiowa-type-space-compact`,
+  `--uiowa-type-space-related` and `--uiowa-type-space-break`) and the values that hierarchy overrides;
+  Medium's also sit on `:root`, so Medium is the default and needs no class, and the nearest hierarchy class
+  wins. A role class, `.type-headline` through `.type-small-print`, is its role's family, weight, size, line
+  height and letter spacing, the size being the body size times the role's multiple. The Labels are
+  `.type-label--large`, `--medium` and `--small`. No role class sets a margin. The eyebrow class adds
+  uppercase. `.type-subhead-2--emphasis` sets Subhead 2's emphasis weight, and a `strong` or `b` inside
+  `.type-subhead-2` takes it too. The classes are written in `src/scss/base/_type-roles.scss`. Headings keep
+  their own styles, except inside `.type-rich-text`, the container for rich text: there, with no classes, the
+  h1 is the Headline, the h2 the Subhead, and h3 to h6 Subhead 2 at its emphasis weight, all in the hierarchy
+  the rich text sits in, Medium by default; paragraphs and lists are Body; and the gaps between blocks are
+  Related, with Compact between a paragraph and the list it introduces, half the h1 below the h1, and Break
+  above a heading that starts a section.
 - `.element--intro`, the intro under a page's title: Subhead 2 at its regular weight at the Subhead's size, in the
   hierarchy it sits in, Roboto 400 at 38px (2.375rem) / 1.3 on Medium, the h2's size. It replaces
   `.element--light-intro` and `.element--bold-intro`, which set the same style: see Deprecated.
