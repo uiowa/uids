@@ -38,9 +38,10 @@ Special Gothic Condensed is Google's Special Gothic at width 75, weight 600.
 - Subhead 2: Details and short headings (h3 to h6): a date and place, a card's title.
 - Intro: The text under a page's title (h1) that introduces the page: Subhead 2 at its regular weight, at the Subhead's size. Its class is `element--intro`; `element--light-intro` and `element--bold-intro` are deprecated names for it. A banner's or poster's lead-in is the Subhead.
 - Small print: Credits, dates and fine print under body text.
-- Compact space: Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule. A Headline, Subhead or Subhead 2 can take it.
+- Compact space: Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule; a Headline, Subhead or Subhead 2 can take it. Also between a paragraph and the list it introduces.
 - Related space: Between closely related elements, such as a heading and its text.
-- Break space: Below display type, and between distinct sections or content groups.
+- Break space: Between distinct sections or content groups.
+- Under-headline space: The gap under a headline: half its own size, so the gap grows with Headline 6× and 8×. Under the Headline it equals Break.
 
 ## Small hierarchy
 
@@ -58,7 +59,7 @@ For dense application screens and data tools, never pages people read, and for l
 | Body | `type-body` | Roboto | 400 | 16px (12pt) | 1.5 (24px, 18pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 12px (9pt) | 1.5 (18px, 13.5pt) | 0 |
 
-Space between text: compact 16px (12pt); related 24px (18pt); break 32px (24pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 16px (12pt); related 24px (18pt); break 32px (24pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`. Under a headline, half its size: 32px (24pt) under the Headline, 48px (36pt) under 6× and 64px (48pt) under 8×.
 
 ## Medium hierarchy
 
@@ -76,7 +77,7 @@ For web pages and applications, video, the letter-size flyer and poster. Body si
 | Body | `type-body` | Roboto | 400 | 19px (14.25pt) | 1.5 (28.5px, 21.38pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 14.25px (10.69pt) | 1.5 (21.38px, 16.03pt) | 0 |
 
-Space between text: compact 19px (14.25pt); related 28.5px (21.38pt); break 38px (28.5pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 19px (14.25pt); related 28.5px (21.38pt); break 38px (28.5pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`. Under a headline, half its size: 38px (28.5pt) under the Headline, 57px (42.75pt) under 6× and 76px (57pt) under 8×.
 
 ## Large hierarchy
 
@@ -94,7 +95,7 @@ For the digital ad, web banner, digital signs and 11 × 17 poster. Body size 24p
 | Body | `type-body` | Roboto | 400 | 24px (18pt) | 1.5 (36px, 27pt) | 0 |
 | Small print | `type-small-print` | Roboto | 400 | 18px (13.5pt) | 1.5 (27px, 20.25pt) | 0 |
 
-Space between text: compact 24px (18pt); related 36px (27pt); break 48px (36pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`.
+Space between text: compact 24px (18pt); related 36px (27pt); break 48px (36pt). The hierarchy class sets them as `--uiowa-type-space-compact`, `--uiowa-type-space-related` and `--uiowa-type-space-break`. Under a headline, half its size: 48px (36pt) under the Headline, 72px (54pt) under 6× and 96px (72pt) under 8×.
 
 ## Print and slides: X-Small and X-Large
 
@@ -116,7 +117,7 @@ For programs, program flyers, mini flyers, brochures and Word documents. Body si
 | Body | Roboto | 400 | 9.5pt (12.67px) | 1.5 (14.25pt, 19px) | 0 |
 | Small print | Roboto | 400 | 7.13pt (9.5px) | 1.5 (10.69pt, 14.25px) | 0 |
 
-Space between text: compact 9.5pt (12.67px); related 14.25pt (19px); break 19pt (25.33px).
+Space between text: compact 9.5pt (12.67px); related 14.25pt (19px); break 19pt (25.33px). Under a headline, half its size: 19pt (25.33px) under the Headline, 28.5pt (38px) under 6× and 38pt (50.67px) under 8×.
 
 ### X-Large
 
@@ -134,7 +135,7 @@ For slides, the research poster and the directional poster, read at a distance. 
 | Body | Roboto | 400 | 27pt (36px) | 1.5 (40.5pt, 54px) | 0 |
 | Small print | Roboto | 400 | 20.25pt (27px) | 1.5 (30.38pt, 40.5px) | 0 |
 
-Space between text: compact 27pt (36px); related 40.5pt (54px); break 54pt (72px).
+Space between text: compact 27pt (36px); related 40.5pt (54px); break 54pt (72px). Under a headline, half its size: 54pt (72px) under the Headline, 81pt (108px) under 6× and 108pt (144px) under 8×.
 
 ## Label
 
@@ -159,7 +160,7 @@ Inside `type-rich-text`, each heading level takes a role with no class, all in o
 
 In another hierarchy the levels take that hierarchy's Headline, Subhead, Subhead 2 and Body, from its table above.
 
-Space between blocks: related 28.5px (21.38pt); break 38px (28.5pt), below the h1 and above a heading that starts a section. In another hierarchy, that hierarchy's.
+Space between blocks: related 28.5px (21.38pt); compact 19px (14.25pt) between a paragraph and the list it introduces; half the h1, 38px (28.5pt), below the h1; and break 38px (28.5pt) above a heading that starts a section. In another hierarchy, that hierarchy's.
 
 ## Highlight
 
