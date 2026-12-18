@@ -31,7 +31,7 @@ export default {
       </p>
       <nav aria-label="Social media">
         <ul class="element--list-none flex flex--wrap">
-          <li v-for="link in socialLinks" :key="link.icon" class="element--margin__right">
+          <li v-for="link in socialLinks" :key="link.icon">
             <a href="https://uiowa.edu/">
               <i :class="'fab fa-lg fa-' + link.icon" aria-hidden="true"></i>
               <span class="element-invisible">{{ link.text }}</span>
