@@ -88,9 +88,10 @@ Releases use [Semantic Versioning](https://semver.org/). The release workflow bu
 tagged source and attaches an installable package to the GitHub release. Do not run
 `npm pack` or upload the tarball manually.
 
-`package.json` and the top section of `CHANGELOG.md` always name the next release. After
-each release, the first PR with a changelog entry opens a section for the next version and
-bumps `package.json` to match. SemVer prerelease versions such as `5.0.0-alpha.1` are valid.
+`package.json`, the top section of `CHANGELOG.md` and the UIDS version in
+`llms/typography.md` always name the next release. After each release, the first PR with a
+changelog entry opens a section for the next version and bumps `package.json` and
+`llms/typography.md` to match. SemVer prerelease versions such as `5.0.0-alpha.1` are valid.
 
 1. Create a GitHub release from the latest commit on `5.x`. Tag it with the `package.json`
    version prefixed with `v`, so version `5.0.0-alpha.1` gets tag `v5.0.0-alpha.1`.
