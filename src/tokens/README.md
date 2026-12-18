@@ -143,8 +143,9 @@ selector sets it on the element itself.
 ## Typography roles
 
 The roles are base + multiples. Body Small, Medium and Large
-(`typography.body.small`, `.medium`, `.large`) are the three body sizes, and each names a
-hierarchy; X-Small and X-Large, for print and slides only, have no tokens, and `llms/typography.md` lists them.
+(`typography.body.small`, `.medium`, `.large`) are body sizes, and each names a hierarchy with a class. X-Small and
+X-Large (`.x-small`, `.x-large`), 9.5pt and 27pt, are for print and slides only and have no class: X-Small's line
+heights are references to Small's, and X-Large's to Large's.
 The other roles, the Labels aside, are each held once: their own family, weight, line height and letter
 spacing, and a `multiple`, so a role's size in a hierarchy is that hierarchy's body size times the multiple. A
 hierarchy group inside a role holds only what differs in that hierarchy. The gaps are the body size times
@@ -181,9 +182,6 @@ headline words is a box from cap height to baseline plus `typography.highlight.h
 sides, and the headline takes `.leading` more leading per line; the subhead's band runs from
 `typography.highlight.subhead.above` above the baseline to `.below` below it, and `.bleed` past the text at each
 end.
-
-`llms/llms.txt` and `llms/typography.md` give the typography as plain text, for readers that can't run the docs
-site. They're kept by hand: when a typography token changes, change `llms/typography.md` with it.
 
 ## Document outline
 

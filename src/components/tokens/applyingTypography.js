@@ -27,8 +27,8 @@ const deref = (value) => {
 const tokenValue = (path) => deref(at(path).$value);
 const toPx = ({ value, unit }) => (unit === 'px' ? value : value * 16);
 
-// The hierarchies, Small to Large: the keys under typography.body that hold a body size.
-const HIERARCHIES = Object.keys(T.body).filter((key) => T.body[key]?.fontSize);
+// The hierarchies with a class, Small to Large; X-Small and X-Large are body sizes for print and slides only.
+const HIERARCHIES = ['small', 'medium', 'large'];
 
 // A style's face, weight, leading, multiple of the body size, and size in px.
 const roleSpec = (family, size) => {

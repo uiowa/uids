@@ -40,8 +40,8 @@ system built from UIDS should be able to catch up using this file alone.
 | Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the site name keeps its line height of 1 |
 | Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these; `typography.scale.under-headline` (0.5): the gap under a headline, half the headline's own size |
 | Highlight | `typography.highlight.headline.padding` (0.1) and `.leading` (0.05); `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
-| Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small`, Subhead 2's in `large`); `typography.body`, the Body role's values and the three body sizes `small`, `medium` and `large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
-| Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.89`, `.104`, `.119`, `.150`; `typography.line-height.090`, `.110`, `.120`, `.150` |
+| Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small` and `x-small`, Subhead 2's in `large` and `x-large`); `typography.body`, the Body role's values and the five body sizes `x-small`, `small`, `medium`, `large` and `x-large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
+| Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.79`, `.89`, `.104`, `.119`, `.150`, `.225`; `typography.line-height.090`, `.110`, `.120`, `.150` |
 
 - Token extensions for component authors: `edu.uiowa.variant` re-points a token under a
   variant's selector, `edu.uiowa.variants` maps a variant to a selector other than
@@ -62,14 +62,15 @@ leading 0.9), and Label in Large, Medium and Small: 27 styles. Eyebrow, the labe
 Condensed in uppercase, which `.type-eyebrow` sets. They sit beside today's heading, intro and size tokens, and
 `typography.body` is now the Body role: see Changed. No component uses them yet. UIDS's CSS does not load Special Gothic
 Condensed: it is Google's Special Gothic at width 75, weight 600, which Storybook loads with
-`https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap`. Body Small, Medium and Large are the three body sizes, 16px, 19px and 24px (12,
+`https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap`. Body Small, Medium and Large are 16px, 19px and 24px (12,
 14.25 and 18pt), and each names a hierarchy that every design chooses from:
 the Small, Medium or Large of every other family is a multiple of the body size
 of the same name, so a hierarchy's styles are used together and the math is done. Small is
 for dense application screens and data tools, and letters, forms and covers in print, Medium for web
 pages and applications, video, the letter-size flyer and poster, and Large for the digital ad, web banner,
 digital signs and 11 × 17 poster. Print and slides also use X-Small (a 9.5pt body) and X-Large (27pt),
-which have no tokens or classes: `llms/typography.md` lists their sizes. Headline 4×, Eyebrow 1.5×, Subhead 2×, Subhead 2 1.5× and Small Print 0.75×; the Labels are
+which have tokens, `typography.body.x-small` and `x-large`, but no classes: their styles are the same multiples of
+their body size, with Small's line heights for X-Small and Large's for X-Large. Headline 4×, Eyebrow 1.5×, Subhead 2×, Subhead 2 1.5× and Small Print 0.75×; the Labels are
 one set for every hierarchy, 0.875×, 0.75× and 0.625× of Body Medium. Headline is Special Gothic
 Condensed, Subhead Zilla Slab, and Subhead 2, Body, Small Print and Label Roboto. Each role is held once, as base + multiples: its own tokens and a multiple of the body size
 (`typography.headline.multiple` is 4), with a hierarchy group only where a value differs, so the 27 styles take
@@ -102,10 +103,6 @@ that leads a details group. A highlight on chosen headline words is a box from c
   size, in the hierarchy it sits in, Roboto 400 at 38px (2.375rem) / 1.3 on Medium, the h2's size. Like the other
   role classes, it sets no margin and trims its text. It replaces `.element--light-intro` and `.element--bold-intro`,
   which keep their own styles: see Deprecated.
-- `llms.txt` and `typography.md`, UIDS's typography as plain text for readers that can't run the docs
-  site, such as a web chat: the hierarchy each format takes, each hierarchy's styles in px and pt with
-  their classes, its gaps, and one Google Fonts link for the faces. They're kept by hand in `llms/`, and
-  Storybook serves them at its root.
 - A Storybook page, Tokens › Applying typography: each hierarchy's formats, body size and roles with
   their classes and tokens, the gaps and where each goes, the document outline with a sample, and the rules for
   rich text, body text and weights.
@@ -160,7 +157,7 @@ that leads a details group. A highlight on chosen headline words is a box from c
 
 #### Typography tokens
 
-`typography.body` is now the Body role: its family, weight, line height and letter spacing, and the three body
+`typography.body` is now the Body role: its family, weight, line height and letter spacing, and the five body
 sizes. The paragraph style it held, once a composite, is now five tokens under `typography.paragraph`, and UIDS's
 `p` and `$content-font-size` read them there, so paragraphs render as before. Code outside UIDS that reads the
 old names changes:
