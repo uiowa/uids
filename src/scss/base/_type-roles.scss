@@ -75,7 +75,8 @@
 
   // A strong or b keeps the emphasis weight, as inside .type-subhead-2, unless another role's class is on the heading.
   > :where(h3, h4, h5, h6):where(:not(.type-eyebrow, .type-headline, .type-headline-6x, .type-headline-8x,
-    .type-subhead, .type-body, .type-small-print, .type-label--large, .type-label--medium, .type-label--small)) {
+    .type-subhead, .type-intro, .type-body, .type-small-print, .type-label--large, .type-label--medium,
+    .type-label--small)) {
     :where(strong, b) {
       font-weight: var(--uiowa-typography-subhead-2-font-weight-emphasis);
     }
@@ -99,8 +100,9 @@
 
   // A headline sets the gap below itself, so it follows the headline's own size; the next block drops its top margin.
   // An h1 is a headline unless another role's class is on it.
-  > :is(h1:where(:not(.type-eyebrow, .type-subhead, .type-subhead-2, .type-body, .type-small-print, .type-label--large,
-    .type-label--medium, .type-label--small)), .type-headline, .type-headline-6x, .type-headline-8x) {
+  > :is(h1:where(:not(.type-eyebrow, .type-subhead, .type-subhead-2, .type-intro, .type-body, .type-small-print,
+    .type-label--large, .type-label--medium, .type-label--small)), .type-headline, .type-headline-6x,
+    .type-headline-8x) {
     &:not(:last-child) {
       margin-block-end: calc(1em * var(--uiowa-typography-scale-under-headline));
     }
@@ -188,6 +190,15 @@
   font-weight: var(--uiowa-typography-subhead-2-font-weight-emphasis);
 }
 
+// The intro under a page's title: Subhead 2 at its regular weight, at the Subhead's size.
+.type-intro {
+  font-family: var(--uiowa-typography-subhead-2-font-family);
+  font-weight: var(--uiowa-typography-subhead-2-font-weight);
+  font-size: calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-multiple));
+  line-height: var(--uiowa-type-subhead-2-line-height);
+  letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
+}
+
 // The roles and rich text trim their text to the cap height and the baseline, so a gap measures from one line's
 // baseline to the next line's cap height. The Labels keep their whole line height.
 .type-rich-text > :where(h1, h2, h3, h4, h5, h6, p, ul, ol),
@@ -198,7 +209,8 @@
 .type-headline-8x,
 .type-eyebrow,
 .type-subhead,
-.type-subhead-2 {
+.type-subhead-2,
+.type-intro {
   text-box: trim-both cap alphabetic;
 }
 

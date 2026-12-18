@@ -60,8 +60,7 @@ The typography roles are Headline, Eyebrow, Subhead, Subhead 2, Body and Small P
 Small, Medium and Large, with the Headline also at 6× and 8× (`headline-6x`, `headline-8x`,
 leading 0.9), and Label in Large, Medium and Small: 27 styles. Eyebrow, the label above a title, is Special Gothic
 Condensed in uppercase, which `.type-eyebrow` sets. They sit beside today's heading, intro and size tokens, and
-`typography.body` is now the Body role. No component uses them yet, and of today's classes only the two intro
-classes take them: see Changed for both. UIDS's CSS does not load Special Gothic
+`typography.body` is now the Body role: see Changed. No component uses them yet. UIDS's CSS does not load Special Gothic
 Condensed: it is Google's Special Gothic at width 75, weight 600, which Storybook loads with
 `https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap`. Body Small, Medium and Large are the three body sizes, 16px, 19px and 24px (12,
 14.25 and 18pt), and each names a hierarchy that every design chooses from:
@@ -99,9 +98,10 @@ that leads a details group. A highlight on chosen headline words is a box from c
   above a heading that starts a section. The role classes, the Labels aside, and rich text's headings,
   paragraphs and lists trim their text to the cap height and the baseline (`text-box: trim-both cap
   alphabetic`), so a gap measures from one line's baseline to the next line's cap height.
-- `.element--intro`, the intro under a page's title: Subhead 2 at its regular weight at the Subhead's size, in the
-  hierarchy it sits in, Roboto 400 at 38px (2.375rem) / 1.3 on Medium, the h2's size. It replaces
-  `.element--light-intro` and `.element--bold-intro`, which set the same style: see Deprecated.
+- `.type-intro`, the role class for the intro under a page's title: Subhead 2 at its regular weight at the Subhead's
+  size, in the hierarchy it sits in, Roboto 400 at 38px (2.375rem) / 1.3 on Medium, the h2's size. Like the other
+  role classes, it sets no margin and trims its text. It replaces `.element--light-intro` and `.element--bold-intro`,
+  which keep their own styles: see Deprecated.
 - `llms.txt` and `typography.md`, UIDS's typography as plain text for readers that can't run the docs
   site, such as a web chat: the hierarchy each format takes, each hierarchy's styles in px and pt with
   their classes, its gaps, and one Google Fonts link for the faces. They're kept by hand in `llms/`, and
@@ -157,11 +157,6 @@ that leads a details group. A highlight on chosen headline words is a box from c
 - Node 26 is the minimum supported version.
 - The `vue` dependency requires 3.5.42 or later, which fixes an XSS in server-side
   rendering.
-- `.element--light-intro` and `.element--bold-intro`, the intro under a page's title, both set Subhead 2 at its
-  regular weight at the Subhead's size, in the hierarchy they sit in: on Medium, Roboto 400 at 38px (2.375rem) / 1.3,
-  the h2's size. `.element--light-intro` was Roboto 300 at 25.6px to 33.6px / 1.4, and `.element--bold-intro` Zilla
-  Slab 600 at 25.6px to 35.2px / 1.3, each growing between 600 and 1310px wide. The `typography.intro-light` and
-  `intro-bold` tokens are unchanged, and the classes no longer read them.
 
 #### Typography tokens
 
@@ -178,8 +173,8 @@ old names changes:
 
 ### Deprecated
 
-- `.element--light-intro` and `.element--bold-intro`. Use `.element--intro`, which sets the same style. Both still
-  work, and will be removed in a future major release.
+- `.element--light-intro` and `.element--bold-intro`, and the `typography.intro-light` and `intro-bold` tokens they
+  read. Use `.type-intro`. The two classes keep their styles until they're removed in a future major release.
 
 ### Removed
 

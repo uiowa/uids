@@ -170,9 +170,9 @@ classes and rich text trim their text to the cap height and the baseline (`text-
 a gap measures from one line's baseline to the next line's cap height. The Labels, which aren't trimmed, are
 `.type-label--large`, `--medium` and `--small`. Subhead 2's emphasis weight is `.type-subhead-2--emphasis`, on the
 element or on a span for part of a line; a `strong` or `b` inside `.type-subhead-2` takes it too. The intro under a
-page's title is `.element--intro`: Subhead 2 at its regular weight, at the Subhead's size, so the intro is the h2's
-size in every hierarchy. `.element--light-intro` and `.element--bold-intro` are deprecated names for it. A banner's or
-poster's lead-in is the Subhead. Rich text, where an author picks only a heading level, goes inside `.type-rich-text`: see Document outline.
+page's title is `.type-intro`: Subhead 2 at its regular weight, at the Subhead's size, so the intro is the h2's
+size in every hierarchy. It replaces `.element--light-intro` and `.element--bold-intro`, which are deprecated and keep
+their own styles. A banner's or poster's lead-in is the Subhead. Rich text, where an author picks only a heading level, goes inside `.type-rich-text`: see Document outline.
 
 `typography.paragraph` is the style UIDS's base styles set on paragraphs.
 
