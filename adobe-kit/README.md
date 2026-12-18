@@ -6,14 +6,17 @@ UIDS is the source of every value here. The kit is a copy kept by hand: nothing 
 
 ## Where the values stand
 
-Last checked: 2026-12-15.
+Last checked: colors 2026-12-16; type and the gap sizes 2026-12-18.
 
 | Part | Matches |
 | --- | --- |
 | Colors | The color tokens in pull request [#1122](https://github.com/uiowa/uids/pull/1122) |
-| Type | `llms/typography.md` in pull request [#1099](https://github.com/uiowa/uids/pull/1099) |
+| Type | `src/tokens/semantic/typography.json` and `src/tokens/primitives/typography.json` in pull request [#1099](https://github.com/uiowa/uids/pull/1099), as of commit `e3397293e1` |
+| Space between paragraphs | The Spacing section of the Type hierarchy page in Foundations, with the gap sizes worked out from `typography.scale` in the same two files |
 
 Neither pull request has merged. Until #1122 does, the `next` branch has other values for 10 of the 38 colors: Success, Danger, and Data 04, 05 and 07 to 12.
+
+The space settings were added to the script on 2026-12-16 and have not been run in InDesign yet. The first person who runs it should check the gaps on a specimen page.
 
 ## What's here
 
@@ -31,7 +34,7 @@ Neither pull request has merged. Until #1122 does, the `next` branch has other v
 | --- | --- |
 | Digital swatch file | `src/tokens/primitives/colors.json` and `src/tokens/semantic/colors.json` |
 | Print swatch file | `print-values.csv` |
-| InDesign script | The tables in `llms/typography.md` |
+| InDesign script | The type tokens in `src/tokens/semantic/typography.json` and `src/tokens/primitives/typography.json`. Intro has no token: it follows `.type-intro` in `src/scss/base/_type-roles.scss`. |
 | `print-values.csv` | The design team's print builds. Each row names its source. |
 
 Paths are from the top of the repository.
@@ -117,22 +120,60 @@ The Status colors have no official print builds, so they are in the Digital file
 
 The script holds one line for each style, in the `DATA` table at its top. X-Small, Small, Medium, Large and X-Large are UIDS's five hierarchies. The kit and the Figma library call them modes.
 
-| Styles | Section of `llms/typography.md` |
+| Styles | Body size token |
 | --- | --- |
-| X-Small · … | `### X-Small` |
-| Small · … | `## Small hierarchy` |
-| Medium · … | `## Medium hierarchy` |
-| Large · … | `## Large hierarchy` |
-| X-Large · … | `### X-Large` |
-| Label Large, Label Medium, Label Small | `## Label` |
+| X-Small · … | `typography.body.x-small` |
+| Small · … | `typography.body.small` |
+| Medium · … | `typography.body.medium` |
+| Large · … | `typography.body.large` |
+| X-Large · … | `typography.body.x-large` |
+| Label Large, Label Medium, Label Small | None: `typography.label.large`, `.medium` and `.small` are plain sizes, one set for every mode |
 
-Each mode has ten styles, largest first: Headline 8×, Headline 6×, Headline, Eyebrow, Subhead, Subhead 2, Subhead 2 (emphasis), Intro, Body and Small print. With the three Labels that makes 53. Sizes are print points, the pt values in `llms/typography.md` (1 px = 0.75 pt).
+Each mode has ten styles, largest first: Headline 8×, Headline 6×, Headline, Eyebrow, Subhead, Subhead 2, Subhead 2 (emphasis), Intro, Body and Small print. With the three Labels that makes 53. A style's size is its mode's body size times its role's multiple. Sizes are print points: the tokens are in rem, and 1 rem is 16 px, or 12 pt. [UPDATING.md](UPDATING.md#reading-the-type-tokens) has the steps.
 
-The script sets three things the tables don't list:
+The script sets three things the tokens don't list:
 
 - Eyebrow is all caps. Type its text in sentence case.
 - Hyphenation is off for the three Headlines, Eyebrow and Subhead, and on for the rest.
-- Space before and space after are 0 in every style. The gaps between text are on the "Space between text" line under each table in `llms/typography.md`. Set them by hand.
+- Each style has a space after, the gap under it. See [Space between paragraphs](#space-between-paragraphs), below.
+
+#### Space between paragraphs
+
+Each style carries the gap under it as its space after. Space before is 0 in every style, so two gaps never add together.
+
+| Style | Space after |
+| --- | --- |
+| Headline, Headline 6×, Headline 8× | Half the headline's size |
+| Eyebrow, Subhead, Subhead 2, Subhead 2 (emphasis), Intro | Related: 1.5 × the body size |
+| Body, before another Body paragraph | Related |
+| Body, before any other style | Break: 2 × the body size |
+| Small print, Labels | 0 |
+
+In points:
+
+| Mode | Compact | Related | Break | Under Headline | Under Headline 6× | Under Headline 8× |
+| --- | --- | --- | --- | --- | --- | --- |
+| X-Small | 9.5 | 14.25 | 19 | 19 | 28.5 | 38 |
+| Small | 12 | 18 | 24 | 24 | 36 | 48 |
+| Medium | 14.25 | 21.38 | 28.5 | 28.5 | 42.75 | 57 |
+| Large | 18 | 27 | 36 | 36 | 54 | 72 |
+| X-Large | 27 | 40.5 | 54 | 54 | 81 | 108 |
+
+Where the gaps come from:
+
+- Compact, Related and Break are the mode's body size times `typography.scale.compact`, `.related` and `.break`: 1, 1.5 and 2.
+- The gap under a headline is half the headline's size, worked out from the sizes in the script: `typography.scale.under-headline` is 0.5. The rule is also in the Spacing section of the Type hierarchy page in Foundations.
+- That page gives no gap for Intro, Small print or Labels. The kit gives Intro the Related gap and the other two none.
+
+Body's two gaps use InDesign's Space Between Paragraphs Using Same Style, which arrived in InDesign CC 2019. In an older version every Body paragraph gets the Break gap, and the script says so when it finishes.
+
+A paragraph style can't hold a gap that depends on the layout. No style uses Compact, so set these by hand:
+
+- **Compact under a Subhead or Subhead 2.** For a layout with several short groups of text.
+- **Compact between a paragraph and the list it introduces.** The kit has no list style.
+- **Break between two groups of Body text.** InDesign sees one run of the same style.
+
+InDesign adds a gap to the line height, the way the web's margins do. The figure on the Type hierarchy page measures from one line's baseline to the next line's cap height, so its gaps look smaller than the same number in InDesign.
 
 ## Load the swatches
 
@@ -154,5 +195,5 @@ The styles sit in a folder for each mode and are named mode first: `Medium · He
 ## Not in the kit
 
 - **Print builds for the Status colors.** They need official builds from the design team.
-- **Space before and after in the paragraph styles.** Which style carries which gap in print is not decided.
+- **Gaps that depend on the layout.** Compact spacing, a break between two groups of body text, and the gap before a list are set by hand. See [Space between paragraphs](#space-between-paragraphs).
 - **Role colors** such as `color.text.default`. An Adobe swatch can't point at another swatch, so the kit holds the colors they point to.
