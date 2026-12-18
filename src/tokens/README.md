@@ -211,9 +211,12 @@ classes:
 ```
 
 `.type-rich-text` styles only its own children, so components inside it keep their own styles, and a role class on a
-heading still wins. Between blocks the gap is Related, and Compact between a paragraph and the list it introduces;
-below the h1 it is half the h1, and above a heading that starts a section, Break. Rich text takes the hierarchy it
-sits in: Medium, unless a hierarchy class on it or around it sets another.
+heading still wins. A heading with a component class, such as `.headline--serif`, still takes its level's role, with
+the class's styles on top: it keeps its serif face at the level's size. Between blocks the gap is Related, and Compact
+between a paragraph and the list it introduces; below the h1 it is half the h1, and above a heading that starts a
+section, Break. Rich text takes the hierarchy it sits in: Medium, unless a hierarchy class on it or around it sets
+another. Keep `.type-rich-text` out of UIDS components for now: their padding allows for untrimmed text, so trimmed
+text sits tight against their edges.
 
 Outside rich text, put each level's role class on it: `type-headline` on the h1, `type-subhead` on the h2, and
 `type-subhead-2 type-subhead-2--emphasis` on h3 to h6.
