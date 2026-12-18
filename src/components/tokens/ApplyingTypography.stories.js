@@ -144,6 +144,7 @@ const css = `
   .at__sample { padding: var(--uiowa-space-200); border: 1px solid var(--uiowa-color-border-default); }
   .at__roles { display: grid; gap: var(--uiowa-space-100); }
   .at__roles summary { cursor: pointer; font-weight: var(--uiowa-typography-font-weight-medium); }
+  .at__roles summary + div { margin-block-start: var(--uiowa-type-space-compact); }
   .at__size { white-space: nowrap; }
   .at__class { display: block; white-space: nowrap; }
 `;
@@ -208,7 +209,11 @@ export const ApplyingTypography = {
         <pre class="at__code"><code>{{ fontsLink }}</code></pre>
 
         <h2>Space</h2>
-        <p>The hierarchy class also sets three gaps, each a multiple of its body size:</p>
+        <p>
+          The hierarchy class also sets three gaps, each a multiple of its body size. The role classes and rich text
+          trim their text to the cap height and the baseline, so a gap runs from one line's baseline to the next line's
+          cap height:
+        </p>
         <div class="at__scroll" tabindex="0" role="region" aria-label="Gaps">
         <table class="type-small-print">
           <thead>

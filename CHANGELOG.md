@@ -181,7 +181,9 @@ that leads a details group. A highlight on chosen headline words is a box from c
   h1 is the Headline, the h2 the Subhead, and h3 to h6 Subhead 2 at its emphasis weight, all in the hierarchy
   the rich text sits in, Medium by default; paragraphs and lists are Body; and the gaps between blocks are
   Related, with Compact between a paragraph and the list it introduces, half the h1 below the h1, and Break
-  above a heading that starts a section.
+  above a heading that starts a section. The role classes, the Labels aside, and rich text's headings,
+  paragraphs and lists trim their text to the cap height and the baseline (`text-box: trim-both cap
+  alphabetic`), so a gap measures from one line's baseline to the next line's cap height.
 - `.element--intro`, the intro under a page's title: Subhead 2 at its regular weight at the Subhead's size, in the
   hierarchy it sits in, Roboto 400 at 38px (2.375rem) / 1.3 on Medium, the h2's size. It replaces
   `.element--light-intro` and `.element--bold-intro`, which set the same style: see Deprecated.
