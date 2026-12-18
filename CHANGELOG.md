@@ -48,7 +48,7 @@ system built from UIDS should be able to catch up using this file alone.
 | Breakpoints | `breakpoint.xxsm` (400), `xsm` (600), `sm` (768), `md` (980), `lg` (1200), `standard` (1350), written to Sass as `$uiowa-breakpoint-xxsm` and so on |
 | Brand bar | `brand-bar.background`; `brand-bar.site-name.color`, `font-family`, `font-weight`, `font-size`, `line-height` |
 | Logo | `logo.text.color`, `logo.subtext.color`, `logo.background` |
-| Brand footer | `brand-footer.background`, `font-size`, `line-height`; `brand-footer.text.color`, `font-weight`; `brand-footer.link.color`, `font-weight`; `brand-footer.site-name.color`, `font-weight`, `font-size`, `line-height` |
+| Brand footer | `brand-footer.background`, `color`, `font-size`, `line-height`; `brand-footer.text.color`, `font-weight`; `brand-footer.link.color`, `font-weight`; `brand-footer.site-name.color`, `font-weight`, `font-size`, `line-height` |
 | Color | `color.text.inverse-subtle` (`color.neutral.175`), secondary text on black surfaces, used by `brand-footer.text.color`; `color.link.inverse-gold` (`color.brand.gold`), gold links on black surfaces, used by `brand-footer.link.color` |
 | Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the brand bar site name keeps its line height of 1; `typography.line-height.150` (1.5), used by `brand-footer.line-height` so footer text keeps its line height of 1.5 |
 
@@ -136,6 +136,9 @@ system built from UIDS should be able to catch up using this file alone.
   inherit. It only shows in content that doesn't set its own size, such as a bare `<div>`
   or `<span>`; paragraphs, menus, and bottom slot content look the same. Set sizes on
   containers, not links; links follow their container.
+- The footer sets its default text color on `.footer`: `color.text.inverse`, white (was
+  the page's text color, which was unreadable on the black footer). Text outside
+  paragraphs and links, such as the copyright line in the bottom slot, is white.
 - The footer's column classes are renamed, since they no longer style links:
   `.footer__links` is now `.footer__column`, and `.footer__links--contact`, the column
   with the logo, site name, and default slot, is now `.footer__column--main`. Markup
