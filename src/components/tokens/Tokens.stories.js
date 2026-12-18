@@ -1,9 +1,13 @@
 import { computed, ref, onMounted } from 'vue';
 import breakpointTokens from '../../tokens/primitives/breakpoints.json';
 import semanticBreakpointTokens from '../../tokens/semantic/breakpoint.json';
+import { ApplyingTypography as applyingTypography } from './applyingTypography.js';
 import { CHANNEL_PROPERTY, TYPOGRAPHY_CHANNELS, computedValue, primitiveOf } from './tokenDisplay.js';
 
 const TYPOGRAPHY_CHANNEL_PATTERN = new RegExp(`-(${TYPOGRAPHY_CHANNELS.map(({ name }) => name).join('|')})$`);
+// Most of the typography roles' tokens aren't styles with every channel: a role's size is the body size times its
+// multiple. Applying typography shows them.
+const TYPOGRAPHY_ROLE_PATTERN = /^--uiowa-typography-(body|eyebrow|headline|label|small-print|subhead)-/;
 
 /**
  * These stories read the --uiowa-* custom properties out of the loaded stylesheets and
@@ -159,6 +163,7 @@ export const Typography = {
             .map(({ name }) => name)
             .filter((name) => name.startsWith('--uiowa-typography-') && !name.startsWith('--uiowa-typography-size-'))
             .filter((name) => TYPOGRAPHY_CHANNEL_PATTERN.test(name))
+            .filter((name) => !TYPOGRAPHY_ROLE_PATTERN.test(name))
             .map((name) => name.replace(TYPOGRAPHY_CHANNEL_PATTERN, '')),
         );
         return [...names].sort().map((base) => ({
@@ -198,6 +203,7 @@ export const Typography = {
 
         <h2>Semantic</h2>
         <p class="tk__note">Each style sets its channels together. Use a style wherever one exists.</p>
+        <p class="tk__note">The typography roles and their tokens are on the next page, Applying typography.</p>
         <table>
           <thead><tr><th>Style</th><th>Channels</th><th>Specimen</th></tr></thead>
           <tbody>
@@ -229,6 +235,9 @@ export const Typography = {
     `,
   }),
 };
+
+// Applying typography lives in applyingTypography.js; exporting it here puts it right after Typography.
+export const ApplyingTypography = { ...applyingTypography, name: 'Applying typography' };
 
 export const SpaceAndLayout = {
   name: 'Space and layout',
