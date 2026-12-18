@@ -11,7 +11,7 @@ Last checked: colors 2026-12-16; type and the gap sizes 2026-12-18.
 | Part | Matches |
 | --- | --- |
 | Colors | The color tokens in pull request [#1122](https://github.com/uiowa/uids/pull/1122) |
-| Type | `src/tokens/semantic/typography.json` and `src/tokens/primitives/typography.json` in pull request [#1099](https://github.com/uiowa/uids/pull/1099), as of commit `e3397293e1` |
+| Type | `src/tokens/semantic/typography.json` and `src/tokens/primitives/typography.json` in pull request [#1099](https://github.com/uiowa/uids/pull/1099), as of commit `edf5fec9cf` |
 | Space between paragraphs | The Spacing section of the Type hierarchy page in Foundations, with the gap sizes worked out from `typography.scale` in the same two files |
 
 Neither pull request has merged. Until #1122 does, the `next` branch has other values for 10 of the 38 colors: Success, Danger, and Data 04, 05 and 07 to 12.
@@ -196,4 +196,5 @@ The styles sit in a folder for each mode and are named mode first: `Medium · He
 
 - **Print builds for the Status colors.** They need official builds from the design team.
 - **Gaps that depend on the layout.** Compact spacing, a break between two groups of body text, and the gap before a list are set by hand. See [Space between paragraphs](#space-between-paragraphs).
+- **Highlighted and all-caps headlines.** The tokens give a headline in all caps its own line height, and a line that carries a highlight another (`typography.headline.uppercase` and `typography.highlight.headline`). The kit has no style for either. A headline set in all caps with the kit's styles keeps the Headline's line height.
 - **Role colors** such as `color.text.default`. An Adobe swatch can't point at another swatch, so the kit holds the colors they point to.

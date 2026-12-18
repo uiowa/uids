@@ -8,8 +8,8 @@
 (function () {
   var DATA = [
   {group:"X-Small",styles:[
-    {n:"X-Small \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:76,lead:68.4,track:0,caps:false,hyph:false,after:38,note:""},
-    {n:"X-Small \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:57,lead:51.3,track:0,caps:false,hyph:false,after:28.5,note:""},
+    {n:"X-Small \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:76,lead:76,track:0,caps:false,hyph:false,after:38,note:""},
+    {n:"X-Small \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:57,lead:57,track:0,caps:false,hyph:false,after:28.5,note:""},
     {n:"X-Small \u00B7 Headline",role:"Headline",font:"Special Gothic Condensed",style:"SemiBold",size:38,lead:38,track:0,caps:false,hyph:false,after:19,note:""},
     {n:"X-Small \u00B7 Eyebrow",role:"Eyebrow",font:"Special Gothic Condensed",style:"SemiBold",size:14.25,lead:17.1,track:0,caps:true,hyph:false,after:14.25,note:""},
     {n:"X-Small \u00B7 Subhead",role:"Subhead",font:"Zilla Slab",style:"SemiBold",size:19,lead:23.75,track:0,caps:false,hyph:false,after:14.25,note:""},
@@ -19,8 +19,8 @@
     {n:"X-Small \u00B7 Body",role:"Body",font:"Roboto",style:"Regular",size:9.5,lead:14.25,track:0,caps:false,hyph:true,after:19,same:14.25,note:""},
     {n:"X-Small \u00B7 Small print",role:"Small print",font:"Roboto",style:"Regular",size:7.13,lead:10.69,track:0,caps:false,hyph:true,after:0,note:""}]},
   {group:"Small",styles:[
-    {n:"Small \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:96,lead:86.4,track:0,caps:false,hyph:false,after:48,note:""},
-    {n:"Small \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:72,lead:64.8,track:0,caps:false,hyph:false,after:36,note:""},
+    {n:"Small \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:96,lead:96,track:0,caps:false,hyph:false,after:48,note:""},
+    {n:"Small \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:72,lead:72,track:0,caps:false,hyph:false,after:36,note:""},
     {n:"Small \u00B7 Headline",role:"Headline",font:"Special Gothic Condensed",style:"SemiBold",size:48,lead:48,track:0,caps:false,hyph:false,after:24,note:""},
     {n:"Small \u00B7 Eyebrow",role:"Eyebrow",font:"Special Gothic Condensed",style:"SemiBold",size:18,lead:21.6,track:0,caps:true,hyph:false,after:18,note:""},
     {n:"Small \u00B7 Subhead",role:"Subhead",font:"Zilla Slab",style:"SemiBold",size:24,lead:30,track:0,caps:false,hyph:false,after:18,note:""},
@@ -30,8 +30,8 @@
     {n:"Small \u00B7 Body",role:"Body",font:"Roboto",style:"Regular",size:12,lead:18,track:0,caps:false,hyph:true,after:24,same:18,note:""},
     {n:"Small \u00B7 Small print",role:"Small print",font:"Roboto",style:"Regular",size:9,lead:13.5,track:0,caps:false,hyph:true,after:0,note:""}]},
   {group:"Medium",styles:[
-    {n:"Medium \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:114,lead:102.6,track:0,caps:false,hyph:false,after:57,note:""},
-    {n:"Medium \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:85.5,lead:76.95,track:0,caps:false,hyph:false,after:42.75,note:""},
+    {n:"Medium \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:114,lead:114,track:0,caps:false,hyph:false,after:57,note:""},
+    {n:"Medium \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:85.5,lead:85.5,track:0,caps:false,hyph:false,after:42.75,note:""},
     {n:"Medium \u00B7 Headline",role:"Headline",font:"Special Gothic Condensed",style:"SemiBold",size:57,lead:57,track:0,caps:false,hyph:false,after:28.5,note:""},
     {n:"Medium \u00B7 Eyebrow",role:"Eyebrow",font:"Special Gothic Condensed",style:"SemiBold",size:21.38,lead:25.65,track:0,caps:true,hyph:false,after:21.38,note:""},
     {n:"Medium \u00B7 Subhead",role:"Subhead",font:"Zilla Slab",style:"SemiBold",size:28.5,lead:31.35,track:0,caps:false,hyph:false,after:21.38,note:""},
@@ -41,8 +41,8 @@
     {n:"Medium \u00B7 Body",role:"Body",font:"Roboto",style:"Regular",size:14.25,lead:21.38,track:0,caps:false,hyph:true,after:28.5,same:21.38,note:""},
     {n:"Medium \u00B7 Small print",role:"Small print",font:"Roboto",style:"Regular",size:10.69,lead:16.03,track:0,caps:false,hyph:true,after:0,note:""}]},
   {group:"Large",styles:[
-    {n:"Large \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:144,lead:129.6,track:0,caps:false,hyph:false,after:72,note:""},
-    {n:"Large \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:108,lead:97.2,track:0,caps:false,hyph:false,after:54,note:""},
+    {n:"Large \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:144,lead:144,track:0,caps:false,hyph:false,after:72,note:""},
+    {n:"Large \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:108,lead:108,track:0,caps:false,hyph:false,after:54,note:""},
     {n:"Large \u00B7 Headline",role:"Headline",font:"Special Gothic Condensed",style:"SemiBold",size:72,lead:72,track:0,caps:false,hyph:false,after:36,note:""},
     {n:"Large \u00B7 Eyebrow",role:"Eyebrow",font:"Special Gothic Condensed",style:"SemiBold",size:27,lead:32.4,track:0,caps:true,hyph:false,after:27,note:""},
     {n:"Large \u00B7 Subhead",role:"Subhead",font:"Zilla Slab",style:"SemiBold",size:36,lead:39.6,track:0,caps:false,hyph:false,after:27,note:""},
@@ -52,8 +52,8 @@
     {n:"Large \u00B7 Body",role:"Body",font:"Roboto",style:"Regular",size:18,lead:27,track:0,caps:false,hyph:true,after:36,same:27,note:""},
     {n:"Large \u00B7 Small print",role:"Small print",font:"Roboto",style:"Regular",size:13.5,lead:20.25,track:0,caps:false,hyph:true,after:0,note:""}]},
   {group:"X-Large",styles:[
-    {n:"X-Large \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:216,lead:194.4,track:0,caps:false,hyph:false,after:108,note:""},
-    {n:"X-Large \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:162,lead:145.8,track:0,caps:false,hyph:false,after:81,note:""},
+    {n:"X-Large \u00B7 Headline 8\u00D7",role:"Headline 8\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:216,lead:216,track:0,caps:false,hyph:false,after:108,note:""},
+    {n:"X-Large \u00B7 Headline 6\u00D7",role:"Headline 6\u00D7",font:"Special Gothic Condensed",style:"SemiBold",size:162,lead:162,track:0,caps:false,hyph:false,after:81,note:""},
     {n:"X-Large \u00B7 Headline",role:"Headline",font:"Special Gothic Condensed",style:"SemiBold",size:108,lead:108,track:0,caps:false,hyph:false,after:54,note:""},
     {n:"X-Large \u00B7 Eyebrow",role:"Eyebrow",font:"Special Gothic Condensed",style:"SemiBold",size:40.5,lead:48.6,track:0,caps:true,hyph:false,after:40.5,note:""},
     {n:"X-Large \u00B7 Subhead",role:"Subhead",font:"Zilla Slab",style:"SemiBold",size:54,lead:59.4,track:0,caps:false,hyph:false,after:40.5,note:""},
