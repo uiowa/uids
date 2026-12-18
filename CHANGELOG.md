@@ -33,7 +33,9 @@ writes them to Sass, in rem.
   gains form heights, the logo minimum, and the breakpoints.
 - Tabs component, `UidsTabs`, with a Storybook page (Components › Tabs): the existing tab styles
   and script as a Vue component, with a tab and a panel per item and `selected` for the tab that
-  opens first.
+  opens first. A panel takes its item's `content` as HTML, or its `panel-<index>` slot
+  (`panel-0` for the first) for markup and components. The script loads once the tabs are on
+  the page, so a page rendered without a browser can hold them.
 
 ### Changed
 
@@ -232,6 +234,10 @@ the table.
 
 ### Fixed
 
+- Tabs show keyboard focus. Focus sits on the selected tab, and its focus bar was the same
+  gold as its selected bar, so a focused tab looked unfocused. A focused tab now has a ring
+  (`outline`): was `0`, now `var(--uiowa-stroke-width-focused)` (2px) solid in the tab's text
+  color, 2px outside the tab.
 - Horizontal stats on a gold background, 980 to 1350px wide: the rule above the content
   was gold on gold. It now shows in black.
 - Background patterns in the compiled CSS (`dist/uids.css`) pointed at

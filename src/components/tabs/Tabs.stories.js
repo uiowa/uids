@@ -48,3 +48,31 @@ export const Default = {
     items: items,
   },
 };
+
+// The second panel comes from its slot, `panel-1`, so it can hold markup and components.
+// The others still take their item's `content`.
+export const PanelSlot = {
+  args: {
+    id: 'tabs-slot-example',
+    aria_label: 'Additional building information',
+    items: [items[0], { title: 'Departments' }, items[2]],
+  },
+  render: (args) => ({
+    setup() {
+      return { args };
+    },
+    components: { UidsTabs },
+    template: `
+    <uids-tabs v-bind="args">
+      <template #panel-1>
+        <p>This building houses three units:</p>
+        <ul>
+          <li>University College</li>
+          <li>Distance and Online Education</li>
+          <li><a href="#">Division of Continuing Education</a></li>
+        </ul>
+      </template>
+    </uids-tabs>
+  `,
+  }),
+};
