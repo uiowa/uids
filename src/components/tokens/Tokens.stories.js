@@ -6,8 +6,8 @@ import { CHANNEL_PROPERTY, TYPOGRAPHY_CHANNELS, computedValue, primitiveOf } fro
 
 const TYPOGRAPHY_CHANNEL_PATTERN = new RegExp(`-(${TYPOGRAPHY_CHANNELS.map(({ name }) => name).join('|')})$`);
 // Most of the typography roles' tokens aren't styles with every channel: a role's size is the body size times its
-// multiple. Applying typography shows them.
-const TYPOGRAPHY_ROLE_PATTERN = /^--uiowa-typography-(body|eyebrow|headline|label|small-print|subhead)-/;
+// multiple. Applying typography shows them. The highlight's two line heights aren't styles either.
+const TYPOGRAPHY_ROLE_PATTERN = /^--uiowa-typography-(body|eyebrow|headline|highlight|label|small-print|subhead)-/;
 
 /**
  * These stories read the --uiowa-* custom properties out of the loaded stylesheets and
