@@ -78,16 +78,16 @@ const OUTLINE_ROWS = [['h1', 'Headline'], ['h2', 'Subhead'], ['h3 to h6', 'Subhe
 
 // One panel per hierarchy. Each panel's table is HTML, set with v-html.
 const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const codes = (list) => list.map((text) => `<code class="at__class">${escapeHtml(text)}</code>`).join(' ');
+const codes = (list) => list.map((text) => `<code>${escapeHtml(text)}</code>`).join(' ');
 const rolesPanel = (size) => {
   const name = SIZE_NAMES[size];
   const hierarchyClass = size === 'medium'
     ? '<code>type-scale--medium</code>, the default, which a design doesn’t need'
     : `<code>type-scale--${size}</code> on the design`;
   const rows = roleGroups(size).map((group) => [
-    `<tr class="at__group"><th colspan="5" scope="colgroup">${escapeHtml(group.name)}</th></tr>`,
+    `<tr><th colspan="5" scope="colgroup">${escapeHtml(group.name)}</th></tr>`,
     ...group.rows.map((row) => `<tr><th scope="row">${escapeHtml(row.name)}</th><td>${codes(row.classes)}</td>`
-      + `<td>${codes(row.tokens)}</td><td>${escapeHtml(row.face)}</td><td class="at__size">${escapeHtml(row.size)}</td></tr>`),
+      + `<td>${codes(row.tokens)}</td><td>${escapeHtml(row.face)}</td><td>${escapeHtml(row.size)}</td></tr>`),
   ].join('')).join('');
   return `<p>${name}: ${hierarchyClass}, and a body size of ${round(roleSpec('body', size).px)}px, `
     + `<code>typography.body.${size}.fontSize</code>. Each role's size is that body size times its multiple; the Labels are the same `
@@ -132,33 +132,17 @@ const HIERARCHY_CODE = `<section class="type-scale--large">
 </section>`;
 const FONTS_LINK = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Special+Gothic:wdth,wght@75,600&family=Zilla+Slab:wght@600&display=swap';
 
-// Core UIDS styles the rest of the page. These rules have no core equivalent and are commented out for now.
-const css = `
-  /* .at > p { max-width: 72ch; } */
-  /* .at :where(table) { margin: 0; } */
-  /* .at th, .at td { vertical-align: top; } */
-  /* .at th { font-weight: var(--uiowa-typography-font-weight-medium); } */
-  /* .at .at__group th { background: var(--uiowa-color-background-gray); } */
-  /* .at .table-responsive table { min-width: 40rem; } */
-  /* .at code { font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.85em; } */
-  /* .at pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; line-height: 1.5; } */
-  /* .at__sample { border: 1px solid var(--uiowa-color-border-default); } */
-  /* .at__size { white-space: nowrap; } */
-  /* .at__class { display: block; white-space: nowrap; } */
-`;
-
 export const ApplyingTypography = {
   name: 'Applying typography',
   render: () => ({
     setup() {
       return {
-        css, hierarchies: HIERARCHY_ROWS, rolePanels: ROLE_PANELS, gapRows: GAP_ROWS, underHeadline: UNDER_HEADLINE,
+        hierarchies: HIERARCHY_ROWS, rolePanels: ROLE_PANELS, gapRows: GAP_ROWS, underHeadline: UNDER_HEADLINE,
         outlineRows: OUTLINE_ROWS, richTextCode: RICH_TEXT_CODE, hierarchyCode: HIERARCHY_CODE, fontsLink: FONTS_LINK,
       };
     },
     template: `
-      <component is="style">{{ css }}</component>
-      <div class="at type-rich-text page__container element--padding__top--minimal element--padding__bottom--minimal">
+      <div class="type-rich-text page__container element--padding__top--minimal element--padding__bottom--minimal">
         <div class="type-eyebrow">Typography</div>
         <h1>Applying typography</h1>
         <p>
@@ -215,17 +199,17 @@ export const ApplyingTypography = {
         <table class="type-small-print">
           <thead>
             <tr>
-              <th scope="col">Gap</th><th scope="col">Custom property</th><th scope="col">Token</th><th scope="col" class="at__size">Body ×</th>
-              <th v-for="h in hierarchies" :key="h.size" scope="col" class="at__size">{{ h.name }}</th>
+              <th scope="col">Gap</th><th scope="col">Custom property</th><th scope="col">Token</th><th scope="col">Body ×</th>
+              <th v-for="h in hierarchies" :key="h.size" scope="col">{{ h.name }}</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="g in gapRows" :key="g.token">
               <th scope="row">{{ g.name }}</th>
-              <td><code class="at__class">{{ g.property }}</code></td>
-              <td><code class="at__class">{{ g.token }}</code></td>
+              <td><code>{{ g.property }}</code></td>
+              <td><code>{{ g.token }}</code></td>
               <td>{{ g.multiple }}×</td>
-              <td v-for="s in g.sizes" :key="s.size" class="at__size">{{ s.px }}px</td>
+              <td v-for="s in g.sizes" :key="s.size">{{ s.px }}px</td>
             </tr>
           </tbody>
         </table>
@@ -260,9 +244,9 @@ export const ApplyingTypography = {
             <tr v-for="o in outlineRows" :key="o.level">
               <th scope="row">{{ o.level }}</th>
               <td>{{ o.name }}</td>
-              <td><code v-for="c in o.classes" :key="c" class="at__class">{{ c }}</code></td>
+              <td><code>{{ o.classes.join(' ') }}</code></td>
               <td>{{ o.face }}</td>
-              <td class="at__size">{{ o.size }}</td>
+              <td>{{ o.size }}</td>
             </tr>
           </tbody>
         </table>
@@ -276,7 +260,7 @@ export const ApplyingTypography = {
           that way, on Medium:
         </p>
         <div
-          class="at__sample type-rich-text element--padding__all--sm"
+          class="type-rich-text element--padding__all--sm"
           role="img"
           aria-label="Sample: h1 to h4 set in type-rich-text, each naming its level and role"
         >
@@ -297,12 +281,6 @@ export const ApplyingTypography = {
           document outline, and its paragraphs and lists Body, with no classes. This page is set that way.
         </p>
         <pre class="bg--gray"><code>{{ richTextCode }}</code></pre>
-        <p>
-          Rich text takes the hierarchy it sits in: Medium, unless a hierarchy class on it or around it sets another. The
-          class styles only its own children: components inside rich text keep their own styles, and a role class on a heading, such as
-          <code>type-headline</code>, still wins. Between blocks the gap is Related, and Compact between a paragraph and
-          the list it introduces; below the h1 it's half the h1, and above a heading that starts a section, Break.
-        </p>
 
         <h2>Body text</h2>
         <p>
@@ -316,8 +294,9 @@ export const ApplyingTypography = {
 
         <h2>Weights and emphasis</h2>
         <p>
-          Each role carries its weight, so use the classes rather than setting weights: 600 for the Eyebrow, the
-          Headlines and the Subhead; 400 for Body, Small print and Subhead 2; 500 for the Labels.
+          Each role class sets its own font weight, so use the class instead of setting a weight yourself.
+          The Headline at every size, the Subhead and the Eyebrow are 600; Subhead 2, Body and Small print are 400;
+          the Labels are 500.
         </p>
         <p>
           Subhead 2 has one emphasis, 500: a heading set in Subhead 2, and the line that leads a details group, such as
@@ -328,9 +307,7 @@ export const ApplyingTypography = {
         <h2>Visual hierarchy</h2>
         <p>
           Hierarchy comes from the steps between roles, each a multiple of the body: Headline 4×, Subhead 2×, Subhead 2
-          and Eyebrow 1.5×, Body 1×, Small print 0.75×. The faces add to it: Special Gothic Condensed for the Headline and
-          Eyebrow, Zilla Slab for the Subhead, Roboto for the rest. Within a design the body size stays put. For a bigger
-          statement, step the Headline to 6× or 8×; for density, drop roles rather than shrink the text.
+          and Eyebrow 1.5×, Body 1×, Small print 0.75×.
         </p>
       </div>
     `,
