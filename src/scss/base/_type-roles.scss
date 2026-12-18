@@ -42,8 +42,10 @@
     letter-spacing: var(--uiowa-typography-body-letter-spacing);
   }
 
-  // The base list rule gives list items their own line height.
-  > :where(ul, ol) li {
+  // Inside a list, nested lists, list items and paragraphs inherit the list's Body, which the base rules would replace
+  // with their own size and line height.
+  > :where(ul, ol) :where(ul, ol, li, p) {
+    font-size: inherit;
     line-height: inherit;
   }
 
@@ -71,8 +73,18 @@
     letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
   }
 
-  // The gaps: Related between blocks, Break below the h1 and above a heading that starts a section. The heading
-  // selectors outweigh the base h2:not(:first-child) margins.
+  // A strong or b keeps the emphasis weight, as inside .type-subhead-2, unless another role's class is on the heading.
+  > :where(h3, h4, h5, h6):where(:not(.type-eyebrow, .type-headline, .type-headline-6x, .type-headline-8x,
+    .type-subhead, .type-intro, .type-body, .type-small-print, .type-label--large, .type-label--medium,
+    .type-label--small)) {
+    :where(strong, b) {
+      font-weight: var(--uiowa-typography-subhead-2-font-weight-emphasis);
+    }
+  }
+
+  // The gaps: Related between blocks, Compact between a paragraph and the list it introduces, half a headline's own
+  // size below the headline, and Break above a heading that starts a section. The heading selectors outweigh the base
+  // h2:not(:first-child) margins.
   > * {
     margin-block: 0;
   }
@@ -82,7 +94,24 @@
     margin-block-start: var(--uiowa-type-space-related);
   }
 
-  > h1 + *,
+  > p + :is(ul, ol) {
+    margin-block-start: var(--uiowa-type-space-compact);
+  }
+
+  // A headline sets the gap below itself, so it follows the headline's own size; the next block drops its top margin.
+  // An h1 is a headline unless another role's class is on it.
+  > :is(h1:where(:not(.type-eyebrow, .type-subhead, .type-subhead-2, .type-intro, .type-body, .type-small-print,
+    .type-label--large, .type-label--medium, .type-label--small)), .type-headline, .type-headline-6x,
+    .type-headline-8x) {
+    &:not(:last-child) {
+      margin-block-end: calc(1em * var(--uiowa-typography-scale-under-headline));
+    }
+
+    + * {
+      margin-block-start: 0;
+    }
+  }
+
   > :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
     margin-block-start: var(--uiowa-type-space-break);
   }
@@ -161,13 +190,38 @@
   font-weight: var(--uiowa-typography-subhead-2-font-weight-emphasis);
 }
 
-// The Labels are one set for every hierarchy.
+// The intro under a page's title: Subhead 2 at its regular weight, at the Subhead's size.
+.type-intro {
+  font-family: var(--uiowa-typography-subhead-2-font-family);
+  font-weight: var(--uiowa-typography-subhead-2-font-weight);
+  font-size: calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-multiple));
+  line-height: var(--uiowa-type-subhead-2-line-height);
+  letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
+}
+
+// The roles and rich text trim their text to the cap height and the baseline, so a gap measures from one line's
+// baseline to the next line's cap height. The Labels keep their whole line height.
+.type-rich-text > :where(h1, h2, h3, h4, h5, h6, p, ul, ol),
+.type-body,
+.type-small-print,
+.type-headline,
+.type-headline-6x,
+.type-headline-8x,
+.type-eyebrow,
+.type-subhead,
+.type-subhead-2,
+.type-intro {
+  text-box: trim-both cap alphabetic;
+}
+
+// The Labels are one set for every hierarchy, and keep their whole line height inside rich text too.
 .type-label--large {
   font-family: var(--uiowa-typography-label-large-font-family);
   font-weight: var(--uiowa-typography-label-large-font-weight);
   font-size: var(--uiowa-typography-label-large-font-size);
   line-height: var(--uiowa-typography-label-large-line-height);
   letter-spacing: var(--uiowa-typography-label-large-letter-spacing);
+  text-box: normal;
 }
 
 .type-label--medium {
@@ -176,6 +230,7 @@
   font-size: var(--uiowa-typography-label-medium-font-size);
   line-height: var(--uiowa-typography-label-medium-line-height);
   letter-spacing: var(--uiowa-typography-label-medium-letter-spacing);
+  text-box: normal;
 }
 
 .type-label--small {
@@ -184,4 +239,5 @@
   font-size: var(--uiowa-typography-label-small-font-size);
   line-height: var(--uiowa-typography-label-small-line-height);
   letter-spacing: var(--uiowa-typography-label-small-letter-spacing);
+  text-box: normal;
 }

@@ -15,8 +15,8 @@
           "edu.uiowa.fluid": {
             "strategy": "exponential",
             "exponent": 1.34,
-            "minViewport": { "value": 600, "unit": "px" },
-            "maxViewport": { "value": 1310, "unit": "px" }
+            "minViewport": "{breakpoint.xsm}",
+            "maxViewport": "{layout.container.max.standard}"
           }
         }
       },
@@ -33,8 +33,8 @@
           "edu.uiowa.fluid": {
             "strategy": "exponential",
             "exponent": 1.34,
-            "minViewport": { "value": 600, "unit": "px" },
-            "maxViewport": { "value": 1310, "unit": "px" }
+            "minViewport": "{breakpoint.xsm}",
+            "maxViewport": "{layout.container.max.standard}"
           }
         }
       },
@@ -51,8 +51,8 @@
           "edu.uiowa.fluid": {
             "strategy": "exponential",
             "exponent": 1.34,
-            "minViewport": { "value": 600, "unit": "px" },
-            "maxViewport": { "value": 1310, "unit": "px" }
+            "minViewport": "{breakpoint.xsm}",
+            "maxViewport": "{layout.container.max.standard}"
           }
         }
       },
@@ -69,8 +69,8 @@
           "edu.uiowa.fluid": {
             "strategy": "exponential",
             "exponent": 1.34,
-            "minViewport": { "value": 600, "unit": "px" },
-            "maxViewport": { "value": 1310, "unit": "px" }
+            "minViewport": "{breakpoint.xsm}",
+            "maxViewport": "{layout.container.max.standard}"
           }
         }
       },
@@ -87,8 +87,8 @@
           "edu.uiowa.fluid": {
             "strategy": "exponential",
             "exponent": 1.34,
-            "minViewport": { "value": 600, "unit": "px" },
-            "maxViewport": { "value": 1310, "unit": "px" }
+            "minViewport": "{breakpoint.xsm}",
+            "maxViewport": "{layout.container.max.standard}"
           }
         }
       },
@@ -105,8 +105,8 @@
           "edu.uiowa.fluid": {
             "strategy": "exponential",
             "exponent": 1.34,
-            "minViewport": { "value": 600, "unit": "px" },
-            "maxViewport": { "value": 1310, "unit": "px" }
+            "minViewport": "{breakpoint.xsm}",
+            "maxViewport": "{layout.container.max.standard}"
           }
         }
       }
@@ -122,8 +122,8 @@
       },
       "$extensions": {
         "edu.uiowa.fluid": {
-          "minViewport": { "value": 600, "unit": "px" },
-          "maxViewport": { "value": 1310, "unit": "px" },
+          "minViewport": "{breakpoint.xsm}",
+          "maxViewport": "{layout.container.max.standard}",
           "max": "{typography.font-size.220}"
         }
       }
@@ -139,8 +139,8 @@
       },
       "$extensions": {
         "edu.uiowa.fluid": {
-          "minViewport": { "value": 600, "unit": "px" },
-          "maxViewport": { "value": 1310, "unit": "px" },
+          "minViewport": "{breakpoint.xsm}",
+          "maxViewport": "{layout.container.max.standard}",
           "max": "{typography.font-size.210}"
         }
       }
@@ -154,11 +154,15 @@
       "lineHeight": { "$type": "number", "$value": "{typography.line-height.170}" }
     },
     "body": {
-      "$description": "Body text, and the three body sizes. Each body size names a hierarchy: in it, each role with a multiple is the body size times that multiple, and a hierarchy group inside a role holds the values that differ in that hierarchy.",
+      "$description": "Body text, and the five body sizes. Each body size names a hierarchy: in it, each role with a multiple is the body size times that multiple, and a hierarchy group inside a role holds the values that differ in that hierarchy. Small, Medium and Large have classes; X-Small and X-Large, for print and slides only, have none.",
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.normal}" },
       "lineHeight": { "$type": "number", "$value": "{typography.line-height.150}" },
       "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "x-small": {
+        "$description": "The X-Small hierarchy's body size, for print only: programs, program flyers, mini flyers, brochures and Word documents. It has no class, and its line heights are Small's.",
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.79}" }
+      },
       "small": {
         "$description": "The Small hierarchy's body size: dense application screens and data tools, and letters, forms and covers.",
         "fontSize": { "$type": "dimension", "$value": "{typography.font-size.100}" }
@@ -170,6 +174,10 @@
       "large": {
         "$description": "The Large hierarchy's body size: the digital ad, web banner, digital signs and 11 × 17 poster.",
         "fontSize": { "$type": "dimension", "$value": "{typography.font-size.150}" }
+      },
+      "x-large": {
+        "$description": "The X-Large hierarchy's body size, for print and slides only: slides, the research poster and the directional poster, read at a distance. It has no class, and its line heights are Large's.",
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.225}" }
       }
     },
     "small-print": {
@@ -195,18 +203,22 @@
     },
     "scale": {
       "$type": "number",
-      "$description": "Multipliers of the body size for the space between text: in each hierarchy, a gap is the body size times one of these.",
-      "compact": { "$value": 1, "$description": "Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule. A Headline, Subhead or Subhead 2 can take it." },
+      "$description": "Multipliers for the space between text: compact, related and break multiply the hierarchy's body size, and under-headline the headline's own size.",
+      "compact": { "$value": 1, "$description": "Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule; a Headline, Subhead or Subhead 2 can take it. Also between a paragraph and the list it introduces." },
       "related": { "$value": 1.5, "$description": "Between closely related elements, such as a heading and its text." },
-      "break": { "$value": 2, "$description": "Below display type, and between distinct sections or content groups." }
+      "break": { "$value": 2, "$description": "Between distinct sections or content groups." },
+      "under-headline": { "$value": 0.5, "$description": "The gap under a headline: half its own size, so the gap grows with Headline 6× and 8×. Under the Headline it equals Break." }
     },
     "highlight": {
       "$type": "number",
-      "$description": "The highlight behind chosen headline words, and the band under a subhead. Each value is a multiple of the role's own font size: em in CSS.",
+      "$description": "The highlight behind chosen headline words, and the band under a subhead. Each value is a multiple of the role's own font size: em in CSS, or a line height.",
       "headline": {
         "$description": "A gold box with black text, or a black box with white text, behind the chosen words of a headline, Special Gothic Condensed only. The box runs from cap height to baseline; descenders hang below it.",
         "padding": { "$value": 0.1, "$description": "Added on all four sides of the box, and at the top and bottom of a highlighted headline, so the gaps above and below measure from the box." },
-        "leading": { "$value": 0.05, "$description": "Added to the line height of every line of a highlighted headline." }
+        "lineHeight": { "$value": "{typography.line-height.120}", "$description": "The line height of a line that carries the highlight; the headline's other lines keep their own. A highlighted line then sits 1.1 from a plain one, so g and y clear a box below by as much as they clear h and l with no highlight." },
+        "uppercase": {
+          "lineHeight": { "$value": "{typography.line-height.100}", "$description": "The same in an all-caps headline." }
+        }
       },
       "subhead": {
         "$description": "A band across the lower part of every line of a subhead, Zilla Slab only: gold on white, white on gold, not used on black. It adds no space.",
@@ -221,14 +233,18 @@
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
       "lineHeight": { "$type": "number", "$value": "{typography.line-height.100}" },
-      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "uppercase": {
+        "$description": "A headline in all caps, with any modifier. Capitals have no descenders, so its lines can sit closer.",
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.090}" }
+      }
     },
     "headline-6x": {
       "$description": "The headline for a bigger statement: 6× its hierarchy's body size.",
       "multiple": { "$type": "number", "$value": 6 },
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
-      "lineHeight": { "$type": "number", "$value": "{typography.line-height.090}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.headline.lineHeight}" },
       "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
     },
     "headline-8x": {
@@ -236,11 +252,11 @@
       "multiple": { "$type": "number", "$value": 8 },
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
-      "lineHeight": { "$type": "number", "$value": "{typography.line-height.090}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.headline.lineHeight}" },
       "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
     },
     "eyebrow": {
-      "$description": "The label above a title: it names the composition (a series, a unit, an event type); the component sets it in uppercase. The Banner pre-title is an eyebrow; the Card pre-title, a contextual tag, is a Label.",
+      "$description": "The label above a title: it names the composition (a series, a unit, an event type), in uppercase, which `.type-eyebrow` sets. The Banner pre-title is an eyebrow; the Card pre-title, a contextual tag, is a Label.",
       "multiple": { "$type": "number", "$value": 1.5 },
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
@@ -254,6 +270,9 @@
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
       "lineHeight": { "$type": "number", "$value": "{typography.line-height.110}" },
       "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "x-small": {
+        "lineHeight": { "$type": "number", "$value": "{typography.subhead.small.lineHeight}" }
+      },
       "small": {
         "lineHeight": { "$type": "number", "$value": "{typography.line-height.125}" }
       }
@@ -268,6 +287,9 @@
       "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
       "large": {
         "lineHeight": { "$type": "number", "$value": "{typography.line-height.120}" }
+      },
+      "x-large": {
+        "lineHeight": { "$type": "number", "$value": "{typography.subhead-2.large.lineHeight}" }
       }
     },
     "label": {
