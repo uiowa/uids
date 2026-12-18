@@ -1090,7 +1090,8 @@ h6:not(:first-child), .h6:not(:first-child) {
   letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
 }
 .type-rich-text > :where(h3, h4, h5, h6):where(:not(.type-eyebrow, .type-headline, .type-headline-6x, .type-headline-8x,
-.type-subhead, .type-body, .type-small-print, .type-label--large, .type-label--medium, .type-label--small)) :where(strong, b) {
+.type-subhead, .type-intro, .type-body, .type-small-print, .type-label--large, .type-label--medium,
+.type-label--small)) :where(strong, b) {
   font-weight: var(--uiowa-typography-subhead-2-font-weight-emphasis);
 }
 .type-rich-text > * {
@@ -1103,14 +1104,16 @@ h6:not(:first-child), .h6:not(:first-child) {
 .type-rich-text > p + :is(ul, ol) {
   margin-block-start: var(--uiowa-type-space-compact);
 }
-.type-rich-text > :is(h1:where(:not(.type-eyebrow, .type-subhead, .type-subhead-2, .type-body, .type-small-print, .type-label--large,
-.type-label--medium, .type-label--small)),
-.type-headline, .type-headline-6x, .type-headline-8x):not(:last-child) {
+.type-rich-text > :is(h1:where(:not(.type-eyebrow, .type-subhead, .type-subhead-2, .type-intro, .type-body, .type-small-print,
+.type-label--large, .type-label--medium, .type-label--small)),
+.type-headline, .type-headline-6x,
+.type-headline-8x):not(:last-child) {
   margin-block-end: calc(1em * var(--uiowa-typography-scale-under-headline));
 }
-.type-rich-text > :is(h1:where(:not(.type-eyebrow, .type-subhead, .type-subhead-2, .type-body, .type-small-print, .type-label--large,
-.type-label--medium, .type-label--small)),
-.type-headline, .type-headline-6x, .type-headline-8x) + * {
+.type-rich-text > :is(h1:where(:not(.type-eyebrow, .type-subhead, .type-subhead-2, .type-intro, .type-body, .type-small-print,
+.type-label--large, .type-label--medium, .type-label--small)),
+.type-headline, .type-headline-6x,
+.type-headline-8x) + * {
   margin-block-start: 0;
 }
 .type-rich-text > :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
@@ -1190,6 +1193,14 @@ h6:not(:first-child), .h6:not(:first-child) {
   font-weight: var(--uiowa-typography-subhead-2-font-weight-emphasis);
 }
 
+.type-intro {
+  font-family: var(--uiowa-typography-subhead-2-font-family);
+  font-weight: var(--uiowa-typography-subhead-2-font-weight);
+  font-size: calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-multiple));
+  line-height: var(--uiowa-type-subhead-2-line-height);
+  letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
+}
+
 .type-rich-text > :where(h1, h2, h3, h4, h5, h6, p, ul, ol),
 .type-body,
 .type-small-print,
@@ -1198,7 +1209,8 @@ h6:not(:first-child), .h6:not(:first-child) {
 .type-headline-8x,
 .type-eyebrow,
 .type-subhead,
-.type-subhead-2 {
+.type-subhead-2,
+.type-intro {
   text-box: trim-both cap alphabetic;
 }
 
@@ -1548,14 +1560,19 @@ hr {
   background: var(--uiowa-color-background-white);
 }
 
-.element--intro,
-.element--bold-intro,
+.element--bold-intro {
+  font-family: var(--uiowa-typography-intro-bold-font-family);
+  font-weight: var(--uiowa-typography-intro-bold-font-weight);
+  font-size: var(--uiowa-typography-intro-bold-font-size);
+  line-height: var(--uiowa-typography-intro-bold-line-height);
+  margin-top: 0;
+}
+
 .element--light-intro {
-  font-family: var(--uiowa-typography-subhead-2-font-family);
-  font-weight: var(--uiowa-typography-subhead-2-font-weight);
-  font-size: calc(var(--uiowa-type-base) * var(--uiowa-typography-subhead-multiple));
-  line-height: var(--uiowa-type-subhead-2-line-height);
-  letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
+  font-family: var(--uiowa-typography-intro-light-font-family);
+  font-weight: var(--uiowa-typography-intro-light-font-weight);
+  font-size: var(--uiowa-typography-intro-light-font-size);
+  line-height: var(--uiowa-typography-intro-light-line-height);
   margin-top: 0;
 }
 
