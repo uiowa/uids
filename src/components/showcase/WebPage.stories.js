@@ -11,6 +11,7 @@ import ExampleImage from '../media/ExampleImage.vue';
 import UidsBanner from '../banner/Banner.vue';
 import UidsBlockquote from '../blockquote/Blockquote.vue';
 import UidsIowaFooter from '../brand-footer/BrandFooter.vue';
+import FooterSocketExample from './FooterSocketExample.js';
 import UidsButton from '../button/Button.vue';
 import UidsCard from '../card/Card.vue';
 import UidsGrid from '../grid/Grid.vue';
@@ -70,6 +71,7 @@ const Template = {
     components: {
       BrandBar, ExampleImage, UidsBanner, UidsBlockquote, UidsButton, UidsCard,
       UidsGrid, UidsGridItem, UidsIowaFooter, UidsMenu, UidsStat, UidsTable,
+      FooterSocketExample,
     },
     setup() {
       return { args, menuItems, programs };
@@ -183,17 +185,19 @@ const Template = {
           </div>
         </div>
 
-        <uids-iowa-footer :healthcare="false">
-          <div class="site-name">College of Liberal Arts and Sciences</div>
-          <div class="footer__links footer__links--icon">
+        <uids-iowa-footer :healthcare="false" site_name="College of Liberal Arts and Sciences">
+          <div>
             <p>
               000 Building Name<br>
               Iowa City, Iowa 52242<br>
               <a href="tel:319-000-0000">
-                <span class="fa-phone fas" role="presentation"></span> 319-000-0000
+                <span class="fa-phone fas fa-sm fa-fw" aria-hidden="true"></span> 319-000-0000
               </a>
             </p>
           </div>
+          <template #bottom>
+            <footer-socket-example />
+          </template>
         </uids-iowa-footer>
       </main>
     `,

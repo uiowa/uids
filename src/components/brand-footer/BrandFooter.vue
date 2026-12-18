@@ -1,72 +1,52 @@
-<script lang="ts">
-import { computed } from "vue";
+<script setup lang="ts">
 import '../../scss/components/brand-footer.scss';
 import UidsLogo, { logoUrl } from '../logo/Logo.vue';
 
-export default {
-  name: 'uids-iowa-footer',
-  components: { UidsLogo },
-  props: {
-    parent_site_title: {
-      type: String,
-      default: '',
-    },
-    contact_info: {
-      type: String,
-      default: '',
-    },
-    healthcare: {
-      type: Boolean,
-      default: false,
-    },
+defineOptions({ name: 'uids-iowa-footer' });
 
+defineProps({
+  /**
+   * The site name, shown below the logo.
+   */
+  site_name: {
+    type: String,
+    default: '',
   },
-  setup(props, context) {
-    /**
-     * Get computed classes based on properties of the component.
-     */
-    const getYear = new Date().getFullYear();
-
-    const getClasses = computed(() => {
-      let classes = ['footer'];
-      return classes;
-    });
-
-    return {
-      getClasses,
-      getYear,
-      logoUrl,
-    };
+  /**
+   * URL that the site name links to.
+   */
+  site_url: {
+    type: String,
+    default: '',
   },
-};
+  /**
+   * Determines whether to use the healthcare version of the IOWA Logo.
+   */
+  healthcare: {
+    type: Boolean,
+    default: false,
+  },
+});
 </script>
 
 <template>
-  <footer :class="getClasses">
+  <footer class="footer">
     <div class="footer__container footer__container--flex">
-      <div class="footer__links footer__links--contact">
+      <div class="footer__column footer__column--main">
         <uids-logo :healthcare="healthcare" :url="logoUrl(healthcare)" context="footer"></uids-logo>
-        <!-- @slot Default slot shows content next to the logo. -->
+        <div v-if="site_name" class="site-name">
+          <a v-if="site_url" :href="site_url">{{ site_name }}</a>
+          <template v-else>{{ site_name }}</template>
+        </div>
+        <!-- @slot Default slot shows content below the site name. -->
         <slot></slot>
-        <div v-if="parent_site_title">
-          <slot name="parent_site_title"></slot>
-        </div>
-          <slot name="contact_info"></slot>
-        <div class="socket">
-          <ul class="socket__menu">
-            <li>© {{ getYear }} The University of Iowa</li>
-            <li>
-              <a href="https://uiowa.edu/privacy">Privacy Notice</a>
-            </li>
-            <li>
-              <a href="https://policy.uiowa.edu/community-policies/nondiscrimination-statement">UI Nondiscrimination Statement</a>
-            </li>
-            <li>
-              <a href="https://accessibility.uiowa.edu/">Accessibility</a>
-            </li>
-          </ul>
-        </div>
       </div>
+      <!-- @slot Right slot shows content beside the main column, such as footer menus. -->
+      <slot name="right"></slot>
+    </div>
+    <div v-if="$slots.bottom" class="footer__container footer__bottom">
+      <!-- @slot Bottom slot shows content below the rest of the footer, such as copyright and policy links. -->
+      <slot name="bottom"></slot>
     </div>
   </footer>
 </template>
