@@ -145,21 +145,176 @@
         }
       }
     },
+    "paragraph": {
+      "$description": "The style UIDS's base styles set on paragraphs.",
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.font-family.roboto}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.normal}" },
+      "fontSize": { "$type": "dimension", "$value": "{typography.font-size.120}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.line-height.170}" }
+    },
     "body": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{typography.font-family.roboto}",
-        "fontWeight": "{typography.font-weight.normal}",
-        "fontSize": "{typography.font-size.120}",
-        "letterSpacing": "{typography.letter-spacing.normal}",
-        "lineHeight": "{typography.line-height.170}"
+      "$description": "Body text, and the five body sizes. Each body size names a hierarchy: in it, each role with a multiple is the body size times that multiple, and a hierarchy group inside a role holds the values that differ in that hierarchy. Small, Medium and Large have classes; X-Small and X-Large, for print and slides only, have none.",
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.normal}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.line-height.150}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "x-small": {
+        "$description": "The X-Small hierarchy's body size, for print only: programs, program flyers, mini flyers, brochures and Word documents. It has no class, and its line heights are Small's.",
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.79}" }
+      },
+      "small": {
+        "$description": "The Small hierarchy's body size: dense application screens and data tools, and letters, forms and covers.",
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.100}" }
+      },
+      "medium": {
+        "$description": "The Medium hierarchy's body size: web pages and applications, video, the letter-size flyer and poster.",
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.119}" }
+      },
+      "large": {
+        "$description": "The Large hierarchy's body size: the digital ad, web banner, digital signs and 11 × 17 poster.",
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.150}" }
+      },
+      "x-large": {
+        "$description": "The X-Large hierarchy's body size, for print and slides only: slides, the research poster and the directional poster, read at a distance. It has no class, and its line heights are Large's.",
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.225}" }
       }
+    },
+    "small-print": {
+      "$description": "Small print: credits, dates and fine print under body text.",
+      "multiple": { "$type": "number", "$value": 0.75 },
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.normal}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.line-height.150}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
     },
     "size": {
       "$type": "dimension",
       "$description": "Size modifiers on body text.",
       "small": { "$value": "{typography.font-size.80}" },
       "large": { "$value": "{typography.font-size.160}" }
+    },
+    "typeface": {
+      "$type": "fontFamily",
+      "$description": "The faces the type roles point at.",
+      "display": { "$value": "{typography.font-family.special-gothic-condensed}", "$description": "Foundations' display face." },
+      "slab": { "$value": "{typography.font-family.zilla-slab}", "$description": "Foundations' slab face." },
+      "sans": { "$value": "{typography.font-family.roboto}", "$description": "Foundations' sans face." }
+    },
+    "scale": {
+      "$type": "number",
+      "$description": "Multipliers for the space between text: compact, related and break multiply the hierarchy's body size, and under-headline the headline's own size.",
+      "compact": { "$value": 1, "$description": "Between a heading and its own text where a component sets them tight, such as the title of an item in a list, card or schedule; a Headline, Subhead or Subhead 2 can take it. Also between a paragraph and the list it introduces." },
+      "related": { "$value": 1.5, "$description": "Between closely related elements, such as a heading and its text." },
+      "break": { "$value": 2, "$description": "Between distinct sections or content groups." },
+      "under-headline": { "$value": 0.5, "$description": "The gap under a headline: half its own size, so the gap grows with Headline 6× and 8×. Under the Headline it equals Break." }
+    },
+    "highlight": {
+      "$type": "number",
+      "$description": "The highlight behind chosen headline words, and the band under a subhead. Each value is a multiple of the role's own font size: em in CSS, or a line height.",
+      "headline": {
+        "$description": "A gold box with black text, or a black box with white text, behind the chosen words of a headline, Special Gothic Condensed only. The box runs from cap height to baseline; descenders hang below it.",
+        "padding": { "$value": 0.1, "$description": "Added on all four sides of the box, and at the top and bottom of a highlighted headline, so the gaps above and below measure from the box." },
+        "lineHeight": { "$value": "{typography.line-height.120}", "$description": "The line height of a line that carries the highlight; the headline's other lines keep their own. A highlighted line then sits 1.1 from a plain one, so g and y clear a box below by as much as they clear h and l with no highlight." },
+        "uppercase": {
+          "lineHeight": { "$value": "{typography.line-height.100}", "$description": "The same in an all-caps headline." }
+        }
+      },
+      "subhead": {
+        "$description": "A band across the lower part of every line of a subhead, Zilla Slab only: gold on white, white on gold, not used on black. It adds no space.",
+        "above": { "$value": 0.32, "$description": "The band's top edge, above the baseline." },
+        "below": { "$value": 0.16, "$description": "The band's bottom edge, below the baseline." },
+        "bleed": { "$value": 0.08, "$description": "How far the band runs past the text at each end." }
+      }
+    },
+    "headline": {
+      "$description": "The title: page titles (h1), banners and posters, once per design.",
+      "multiple": { "$type": "number", "$value": 4 },
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.line-height.100}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "uppercase": {
+        "$description": "A headline in all caps, with any modifier. Capitals have no descenders, so its lines can sit closer.",
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.090}" }
+      }
+    },
+    "headline-6x": {
+      "$description": "The headline for a bigger statement: 6× its hierarchy's body size.",
+      "multiple": { "$type": "number", "$value": 6 },
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.headline.lineHeight}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+    },
+    "headline-8x": {
+      "$description": "The headline for a bigger statement: 8× its hierarchy's body size.",
+      "multiple": { "$type": "number", "$value": 8 },
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.headline.lineHeight}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+    },
+    "eyebrow": {
+      "$description": "The label above a title: it names the composition (a series, a unit, an event type), in uppercase, which `.type-eyebrow` sets. The Banner pre-title is an eyebrow; the Card pre-title, a contextual tag, is a Label.",
+      "multiple": { "$type": "number", "$value": 1.5 },
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.line-height.120}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+    },
+    "subhead": {
+      "$description": "The lead-in under a title, and section heads (h2).",
+      "multiple": { "$type": "number", "$value": 2 },
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.slab}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.line-height.110}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "x-small": {
+        "lineHeight": { "$type": "number", "$value": "{typography.subhead.small.lineHeight}" }
+      },
+      "small": {
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.125}" }
+      }
+    },
+    "subhead-2": {
+      "$description": "Details and short headings (h3 to h6): a date and place, a card's title.",
+      "multiple": { "$type": "number", "$value": 1.5 },
+      "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
+      "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.normal}" },
+      "fontWeightEmphasis": { "$type": "fontWeight", "$value": "{typography.font-weight.medium}", "$description": "Subhead 2's one emphasis: a heading set in Subhead 2, and the line that leads a details group, such as the date. Everything else in Subhead 2 stays at fontWeight." },
+      "lineHeight": { "$type": "number", "$value": "{typography.line-height.130}" },
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "large": {
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.120}" }
+      },
+      "x-large": {
+        "lineHeight": { "$type": "number", "$value": "{typography.subhead-2.large.lineHeight}" }
+      }
+    },
+    "label": {
+      "$description": "Controls and captions: buttons, form labels, badges, bylines. One set for every hierarchy, measured from Body Medium.",
+      "large": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium}" },
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.104}" },
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.140}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+      },
+      "medium": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium}" },
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.89}" },
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.140}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+      },
+      "small": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.sans}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium}" },
+        "fontSize": { "$type": "dimension", "$value": "{typography.font-size.74}" },
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.140}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+      }
     }
   }
 }

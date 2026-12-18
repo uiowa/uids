@@ -38,6 +38,10 @@ system built from UIDS should be able to catch up using this file alone.
 | Brand bar | `brand-bar.background`; `brand-bar.site-name.color`, `font-family`, `font-weight`, `font-size`, `line-height` |
 | Logo | `logo.text.color`, `logo.subtext.color`, `logo.background` |
 | Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the site name keeps its line height of 1 |
+| Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these; `typography.scale.under-headline` (0.5): the gap under a headline, half the headline's own size |
+| Highlight | `typography.highlight.headline.padding` (0.1), and `.lineHeight` (1.2) and `.uppercase.lineHeight` (1) for a line that carries the highlight; `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
+| Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small` and `x-small`, Subhead 2's in `large` and `x-large`), and the Headline's `uppercase.lineHeight` (0.9) for all caps with any modifier, which no class sets yet; `typography.body`, the Body role's values and the five body sizes `x-small`, `small`, `medium`, `large` and `x-large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
+| Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.79`, `.89`, `.104`, `.119`, `.150`, `.225`; `typography.line-height.090`, `.110`, `.120`, `.150` |
 
 - Token extensions for component authors: `edu.uiowa.variant` re-points a token under a
   variant's selector, `edu.uiowa.variants` maps a variant to a selector other than
@@ -51,6 +55,58 @@ system built from UIDS should be able to catch up using this file alone.
   uses the logo's) and `dist/components/logo.css`, and once in `dist/uids.css`. They are
   not in `dist/tokens.css` or `dist/uids-core.css`. To use a component's tokens, load
   its CSS alongside `uids-core.css`.
+
+The typography roles are Headline, Eyebrow, Subhead, Subhead 2, Body and Small Print in three hierarchies,
+Small, Medium and Large, with the Headline also at 6× and 8× (`headline-6x`, `headline-8x`), and Label in Large,
+Medium and Small: 27 styles. A headline's line height is 1 with any modifier, or 0.9 in all caps, which no class
+sets yet. Eyebrow, the label above a title, is Special Gothic
+Condensed in uppercase, which `.type-eyebrow` sets. They sit beside today's heading, intro and size tokens, and
+`typography.body` is now the Body role: see Changed. No component uses them yet. UIDS's CSS does not load Special Gothic
+Condensed: it is Google's Special Gothic at width 75, weight 600, which Storybook loads with
+`https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap`. Body Small, Medium and Large are 16px, 19px and 24px (12,
+14.25 and 18pt), and each names a hierarchy that every design chooses from:
+the Small, Medium or Large of every other family is a multiple of the body size
+of the same name, so a hierarchy's styles are used together and the math is done. Small is
+for dense application screens and data tools, and letters, forms and covers in print, Medium for web
+pages and applications, video, the letter-size flyer and poster, and Large for the digital ad, web banner,
+digital signs and 11 × 17 poster. Print and slides also use X-Small (a 9.5pt body) and X-Large (27pt),
+which have tokens, `typography.body.x-small` and `x-large`, but no classes: their styles are the same multiples of
+their body size, with Small's line heights for X-Small and Large's for X-Large. Headline 4×, Eyebrow 1.5×, Subhead 2×, Subhead 2 1.5× and Small Print 0.75×; the Labels are
+one set for every hierarchy, 0.875×, 0.75× and 0.625× of Body Medium. Headline is Special Gothic
+Condensed, Subhead Zilla Slab, and Subhead 2, Body, Small Print and Label Roboto. Each role is held once, as base + multiples: its own tokens and a multiple of the body size
+(`typography.headline.multiple` is 4), with a hierarchy group only where a value differs, so the 27 styles take
+60 tokens, Labels included. The Labels' sizes
+are written as plain sizes. Body text gets bigger or smaller only by picking
+another hierarchy. Text is spaced with the hierarchy's three gaps, its body size times `typography.scale.compact`, `.related` and `.break`, measured from baseline to cap height: Related between things that belong together, Break between groups, and Compact between a heading and its own text where a component sets them tight, and between a paragraph and the list it introduces. The gap
+under a title is half the title (`typography.scale.under-headline`); a heading is a Related step above its own text, or a Compact step where a
+component sets it tight, such as the title of an item in a list, card or schedule; and repeating
+sections are a Break apart. Subhead 2 is Regular by default (`fontWeight`); its
+`fontWeightEmphasis`, Medium, is an option for a line the designer wants to stand out, such as the date
+that leads a details group. A highlight on chosen headline words is a box from cap height to baseline plus 0.1× the headline size on all four sides, and a line that carries it is set at 1.2, or 1 in all caps, while the headline's other lines keep their own; the subhead's band runs from 0.32× the subhead size above the baseline to 0.16× below it, 0.08× past the text.
+
+- The typography roles as classes. A hierarchy class, `.type-scale--small`, `--medium` or `--large`, on a
+  design, a section or a component sets the body size, the gaps (`--uiowa-type-space-compact`,
+  `--uiowa-type-space-related` and `--uiowa-type-space-break`) and the values that hierarchy overrides;
+  Medium's also sit on `:root`, so Medium is the default and needs no class, and the nearest hierarchy class
+  wins. A role class, `.type-headline` through `.type-small-print`, is its role's family, weight, size, line
+  height and letter spacing, the size being the body size times the role's multiple. The Labels are
+  `.type-label--large`, `--medium` and `--small`. No role class sets a margin. The eyebrow class adds
+  uppercase. `.type-subhead-2--emphasis` sets Subhead 2's emphasis weight, and a `strong` or `b` inside
+  `.type-subhead-2` takes it too. The classes are written in `src/scss/base/_type-roles.scss`. Headings keep
+  their own styles, except inside `.type-rich-text`, the container for rich text: there, with no classes, the
+  h1 is the Headline, the h2 the Subhead, and h3 to h6 Subhead 2 at its emphasis weight, all in the hierarchy
+  the rich text sits in, Medium by default; paragraphs and lists are Body; and the gaps between blocks are
+  Related, with Compact between a paragraph and the list it introduces, half the h1 below the h1, and Break
+  above a heading that starts a section. The role classes, the Labels aside, and rich text's headings,
+  paragraphs and lists trim their text to the cap height and the baseline (`text-box: trim-both cap
+  alphabetic`), so a gap measures from one line's baseline to the next line's cap height.
+- `.type-intro`, the role class for the intro under a page's title: Subhead 2 at its regular weight at the Subhead's
+  size, in the hierarchy it sits in, Roboto 400 at 38px (2.375rem) / 1.3 on Medium, the h2's size. Like the other
+  role classes, it sets no margin and trims its text. It replaces `.element--light-intro` and `.element--bold-intro`,
+  which keep their own styles: see Deprecated.
+- A Storybook page, Tokens › Applying typography: each hierarchy's formats, body size and roles with
+  their classes and tokens, the gaps and where each goes, the document outline with a sample, and the rules for
+  rich text, body text and weights.
 
 ### Changed
 
@@ -76,7 +132,7 @@ system built from UIDS should be able to catch up using this file alone.
   in place of `aria-labelledby`, a `<title>`, and a visually hidden div.
 - Typography composite members reference the tokens they are built from instead of
   repeating their values. For example, `--uiowa-typography-body-font-family` is
-  `var(--uiowa-typography-font-family-roboto)` (was `Roboto, sans-serif`), and each
+  `var(--uiowa-typography-typeface-sans)` (was `Roboto, sans-serif`), and each
   `letter-spacing` member is `var(--uiowa-typography-letter-spacing-normal)` (was `0px`).
   Fluid font sizes keep their `clamp()` values. Computed values are unchanged.
 - The brand bar site name (`.site-name`) takes its sizes from the font-size scale
@@ -99,6 +155,24 @@ system built from UIDS should be able to catch up using this file alone.
 - Node 26 is the minimum supported version.
 - The `vue` dependency requires 3.5.42 or later, which fixes an XSS in server-side
   rendering.
+
+#### Typography tokens
+
+`typography.body` is now the Body role: its family, weight, line height and letter spacing, and the five body
+sizes. The paragraph style it held, once a composite, is now five tokens under `typography.paragraph`, and UIDS's
+`p` and `$content-font-size` read them there, so paragraphs render as before. Code outside UIDS that reads the
+old names changes:
+
+| Custom property | Was | Now |
+| --- | --- | --- |
+| `--uiowa-typography-body-font-size` | 1.2rem | Gone: the paragraph's is `--uiowa-typography-paragraph-font-size`; the body sizes are `--uiowa-typography-body-small-font-size`, `-medium-font-size` and `-large-font-size` |
+| `--uiowa-typography-body-line-height` | 1.7 | 1.5, the Body role's; the paragraph's 1.7 is `--uiowa-typography-paragraph-line-height` |
+| `--uiowa-typography-body-font-family`, `-font-weight`, `-letter-spacing` | Roboto, normal, normal | The same values, now the Body role's |
+
+### Deprecated
+
+- `.element--light-intro` and `.element--bold-intro`, and the `typography.intro-light` and `intro-bold` tokens they
+  read. Use `.type-intro`. The two classes keep their styles until they're removed in a future major release.
 
 ### Removed
 

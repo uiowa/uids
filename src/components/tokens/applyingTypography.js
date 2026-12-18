@@ -1,0 +1,355 @@
+import '../../scss/components/_background.scss';
+import '../../scss/components/accordion.scss';
+import '../../scss/components/badge.scss';
+import './tokenDisplay.scss';
+import primitives from '../../tokens/primitives/typography.json';
+import semantic from '../../tokens/semantic/typography.json';
+import { referencePath } from '../../tokens/resolve.js';
+
+// How to apply the type roles: the hierarchies and roles, the gaps, the document outline, and the rules for rich text,
+// body text and weights. Tokens.stories.js shows it after Typography. The page is set in type-rich-text, with UIDS's
+// accordion, badge and background styles. Its tables take the Tokens pages' style, since UIDS's table styles would
+// reach every Tokens page. Sizes come from the token files, and each hierarchy's formats from its body size's
+// description.
+const T = semantic.typography;
+const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
+const round = (n) => Math.round(n * 100) / 100;
+const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
+const afterColon = (text) => capitalize(text.split(': ')[1] ?? text);
+
+// A token's value with references followed, from the primitive and semantic typography files.
+const TREE = { typography: { ...primitives.typography, ...T } };
+const at = (path) => path.split('.').reduce((node, key) => node?.[key], TREE);
+const deref = (value) => {
+  const path = referencePath(value);
+  return path ? deref(at(path).$value) : value;
+};
+const tokenValue = (path) => deref(at(path).$value);
+const toPx = ({ value, unit }) => (unit === 'px' ? value : value * 16);
+
+// The hierarchies with a class, Small to Large; X-Small and X-Large are body sizes for print and slides only.
+const HIERARCHIES = ['small', 'medium', 'large'];
+
+// A style's face, weight, leading, multiple of the body size, and size in px.
+const roleSpec = (family, size) => {
+  const isLabel = family === 'label';
+  const own = (channel) => {
+    const path = `typography.${family}.${size}.${channel}`;
+    return tokenValue(at(path) ? path : `typography.${family}.${channel}`);
+  };
+  let by = 1;
+  let px = toPx(tokenValue(isLabel ? `typography.label.${size}.fontSize` : `typography.body.${size}.fontSize`));
+  if (isLabel) {
+    // A Label's size is its own; `by` is its share of Body Medium, for the captions.
+    by = px / toPx(tokenValue('typography.body.medium.fontSize'));
+  } else if (family !== 'body') {
+    by = tokenValue(`typography.${family}.multiple`);
+    px *= by;
+  }
+  return {
+    face: own('fontFamily')[0],
+    weight: own('fontWeight'),
+    leading: own('lineHeight'),
+    by,
+    px,
+  };
+};
+
+const HIERARCHY_ROWS = HIERARCHIES.map((size) => ({
+  size,
+  name: SIZE_NAMES[size],
+  body: `${round(roleSpec('body', size).px)}px`,
+  formats: afterColon(T.body[size].$description),
+}));
+
+const emphasisWeight = tokenValue('typography.subhead-2.fontWeightEmphasis');
+
+// A role's row in one hierarchy: its classes, the tokens it reads beyond the body size, and its face, weight, size and
+// leading there. A role's own token group holds its multiple; a hierarchy group inside it holds what differs there.
+const roleRow = (name, family, size) => {
+  const spec = roleSpec(family, size);
+  const tokens = [`typography.${family}`];
+  if (family === 'body') tokens.push(`typography.body.${size}.fontSize`);
+  else if (T[family][size]?.lineHeight) tokens.push(`typography.${family}.${size}.lineHeight`);
+  return { name, classes: [`type-${family}`], tokens, face: `${spec.face} ${spec.weight}`, size: `${spec.by}× · ${round(spec.px)}px / ${spec.leading}` };
+};
+const labelRow = (size) => {
+  const spec = roleSpec('label', size);
+  return { name: `Label ${SIZE_NAMES[size]}`, classes: [`type-label--${size}`], tokens: [`typography.label.${size}`], face: `${spec.face} ${spec.weight}`, size: `${round(spec.px)}px / ${spec.leading}` };
+};
+const roleGroups = (size) => {
+  const subhead2 = roleRow('Subhead 2', 'subhead-2', size);
+  return [
+    {
+      name: 'Titles and headings',
+      rows: [
+        roleRow('Eyebrow', 'eyebrow', size),
+        roleRow('Headline', 'headline', size),
+        roleRow('Headline 6×', 'headline-6x', size),
+        roleRow('Headline 8×', 'headline-8x', size),
+        roleRow('Subhead', 'subhead', size),
+        subhead2,
+        {
+          ...subhead2,
+          name: 'Subhead 2, emphasis',
+          classes: ['type-subhead-2', 'type-subhead-2--emphasis'],
+          tokens: ['typography.subhead-2.fontWeightEmphasis'],
+          face: `${roleSpec('subhead-2', size).face} ${emphasisWeight}`,
+        },
+      ],
+    },
+    {
+      name: 'Text',
+      rows: [
+        roleRow('Body', 'body', size),
+        roleRow('Small print', 'small-print', size),
+      ],
+    },
+    { name: 'Labels: one set for every hierarchy', rows: ['large', 'medium', 'small'].map(labelRow) },
+  ];
+};
+
+// The document outline on Medium: the role each heading level takes, as a row of the Medium table.
+const MEDIUM_ROWS = roleGroups('medium').flatMap((group) => group.rows);
+const OUTLINE_ROWS = [['h1', 'Headline'], ['h2', 'Subhead'], ['h3 to h6', 'Subhead 2, emphasis']]
+  .map(([level, name]) => ({ level, ...MEDIUM_ROWS.find((row) => row.name === name) }));
+
+// One panel per hierarchy: Medium first and open, the others closed under it.
+const ROLE_PANELS = ['medium', ...HIERARCHIES.filter((size) => size !== 'medium')].map((size) => ({
+  size,
+  name: SIZE_NAMES[size],
+  open: size === 'medium',
+  scaleNote: size === 'medium' ? ', the default, which a design doesn’t need' : ' on the design',
+  body: `${round(roleSpec('body', size).px)}px`,
+  groups: roleGroups(size),
+}));
+
+// The three gaps: each is a multiple of the body size, set by the hierarchy class as a custom property.
+const GAP_ROWS = ['compact', 'related', 'break'].map((gap) => ({
+  name: capitalize(gap),
+  property: `--uiowa-type-space-${gap}`,
+  token: `typography.scale.${gap}`,
+  multiple: T.scale[gap].$value,
+  sizes: HIERARCHIES.map((size) => ({ size, px: round(roleSpec('body', size).px * T.scale[gap].$value) })),
+}));
+// The gap under each headline on Medium: half the headline's own size.
+const UNDER_HEADLINE = ['headline', 'headline-6x', 'headline-8x']
+  .map((family) => `${round(roleSpec(family, 'medium').px * T.scale['under-headline'].$value)}px`);
+
+const RICH_TEXT_CODE = `<div class="type-rich-text">
+  <h2>Before you arrive</h2>
+  <p>Check the venue and parking before you plan your route.</p>
+  <h3>Parking</h3>
+  <ul>
+    <li>Visitor lots open at 9:00.</li>
+    <li>Accessible spaces are next to each entrance.</li>
+  </ul>
+  <h4>By bus</h4>
+  <p>Two routes stop outside the main doors.</p>
+</div>`;
+
+const HIERARCHY_CODE = `<section class="type-scale--large">
+  <h2 class="type-headline">…</h2>
+  <p class="type-body">…</p>
+</section>`;
+const FONTS_LINK = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Special+Gothic:wdth,wght@75,600&family=Zilla+Slab:wght@600&display=swap';
+
+export const ApplyingTypography = {
+  name: 'Applying typography',
+  render: () => ({
+    setup() {
+      return {
+        hierarchies: HIERARCHY_ROWS, rolePanels: ROLE_PANELS, gapRows: GAP_ROWS, underHeadline: UNDER_HEADLINE,
+        outlineRows: OUTLINE_ROWS, richTextCode: RICH_TEXT_CODE, hierarchyCode: HIERARCHY_CODE, fontsLink: FONTS_LINK,
+      };
+    },
+    template: `
+      <div class="type-rich-text tk-tables page__container element--padding__top--minimal element--padding__bottom--minimal">
+        <div class="type-eyebrow">Typography</div>
+        <h1>Applying typography</h1>
+        <p>
+          Pick a hierarchy for the design, then a role for each kind of text. This page covers the roles, how to set
+          them in code, the document outline, and the rules for rich text, body text and weights.
+        </p>
+
+        <h2>Hierarchies and roles</h2>
+        <p>
+          A design's format picks its hierarchy, and the hierarchy sets the body size. Every other role is a multiple of
+          the body, so use one hierarchy's roles together. In code, the hierarchy is a class on the design and each role
+          is a class on its text. Medium, for web pages and applications, is the default and needs no class.
+        </p>
+        <table class="type-small-print">
+          <thead><tr><th scope="col">Hierarchy</th><th scope="col">Class</th><th scope="col">Body</th><th scope="col">Formats</th></tr></thead>
+          <tbody>
+            <tr v-for="h in hierarchies" :key="h.size">
+              <th scope="row">{{ h.name }}</th>
+              <td>
+                <code>type-scale--{{ h.size }}</code> <span v-if="h.size === 'medium'"
+                  class="badge badge--cool-gray">default</span>
+              </td>
+              <td>{{ h.body }}</td>
+              <td>{{ h.formats }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>The roles in each hierarchy, with their classes and tokens:</p>
+        <div class="accordion">
+          <details v-for="panel in rolePanels" :key="panel.size" class="accordion__item" :open="panel.open">
+            <summary class="accordion__heading">
+              <h3><i aria-hidden="true" class="fas fa-chevron-up"></i>{{ panel.name }}</h3>
+            </summary>
+            <div class="accordion__content">
+              <p>
+                {{ panel.name }}: <code>type-scale--{{ panel.size }}</code>{{ panel.scaleNote }}, and a body size of
+                {{ panel.body }}, <code>typography.body.{{ panel.size }}.fontSize</code>. Each role's size is that body
+                size times its multiple; the Labels are the same in every hierarchy.
+              </p>
+              <table class="type-small-print">
+                <thead>
+                  <tr>
+                    <th scope="col">Style</th><th scope="col">Class</th><th scope="col">Tokens</th>
+                    <th scope="col">Face and weight</th><th scope="col">Size / leading</th>
+                  </tr>
+                </thead>
+                <tbody v-for="group in panel.groups" :key="group.name">
+                  <tr><th colspan="5" scope="rowgroup">{{ group.name }}</th></tr>
+                  <tr v-for="row in group.rows" :key="row.name">
+                    <th scope="row">{{ row.name }}</th>
+                    <td><code>{{ row.classes.join(' ') }}</code></td>
+                    <td><code>{{ row.tokens.join(' ') }}</code></td>
+                    <td>{{ row.face }}</td>
+                    <td>{{ row.size }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <p>A section or a component can take its own hierarchy. The nearest hierarchy class wins:</p>
+        <pre class="bg--gray"><code>{{ hierarchyCode }}</code></pre>
+        <p>
+          UIDS's stylesheets, uids.css and uids-core.css, have the classes but don't load the typefaces. Load Roboto,
+          Special Gothic Condensed and Zilla Slab from Google Fonts with this link, which has every weight the styles use:
+        </p>
+        <pre class="bg--gray"><code>{{ fontsLink }}</code></pre>
+
+        <h2>Space</h2>
+        <p>
+          The hierarchy class also sets three gaps, each a multiple of its body size. The role classes and rich text
+          trim their text to the cap height and the baseline, so a gap runs from one line's baseline to the next line's
+          cap height:
+        </p>
+        <table class="type-small-print">
+          <thead>
+            <tr>
+              <th scope="col">Gap</th><th scope="col">Custom property</th><th scope="col">Token</th><th scope="col">Body ×</th>
+              <th v-for="h in hierarchies" :key="h.size" scope="col">{{ h.name }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="g in gapRows" :key="g.token">
+              <th scope="row">{{ g.name }}</th>
+              <td><code>{{ g.property }}</code></td>
+              <td><code>{{ g.token }}</code></td>
+              <td>{{ g.multiple }}×</td>
+              <td v-for="s in g.sizes" :key="s.size">{{ s.px }}px</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Which gap goes where:</p>
+        <ul>
+          <li>Related between text that belongs together, such as related paragraphs or supporting details.</li>
+          <li>Break between sections or groups of content.</li>
+          <li>
+            Under a headline, half its own size, <code>typography.scale.under-headline</code>, so the gap grows with the
+            headline: on Medium, {{ underHeadline[0] }} under the Headline, the same as Break, {{ underHeadline[1] }}
+            under Headline 6× and {{ underHeadline[2] }} under 8×.
+          </li>
+          <li>
+            Related under a subhead. In a dense layout with several groups, Compact under each subhead keeps the groups
+            distinct.
+          </li>
+          <li>Compact between a paragraph and the list it introduces.</li>
+        </ul>
+
+        <h2>Document outline</h2>
+        <p>Where an author picks only a heading level, as in rich text, each level takes a role by default. On Medium:</p>
+        <table class="type-small-print">
+          <thead>
+            <tr>
+              <th scope="col">Level</th><th scope="col">Role</th><th scope="col">Class</th><th scope="col">Face and weight</th>
+              <th scope="col">Size / leading</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="o in outlineRows" :key="o.level">
+              <th scope="row">{{ o.level }}</th>
+              <td>{{ o.name }}</td>
+              <td><code>{{ o.classes.join(' ') }}</code></td>
+              <td>{{ o.face }}</td>
+              <td>{{ o.size }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          h3 to h6 share Subhead 2 at its emphasis weight, so they read as headings. The outline is only the default: a
+          design picks a role first, and components keep their own heading styles.
+        </p>
+        <p>
+          In rich text, <code>type-rich-text</code> adds the outline, so the headings need no classes. This sample is set
+          that way, on Medium:
+        </p>
+        <div
+          class="type-rich-text element--padding__all--sm"
+          role="img"
+          aria-label="Sample: h1 to h4 set in type-rich-text, each naming its level and role"
+        >
+          <h1>h1 · Headline</h1>
+          <p>The gap under the h1 is half its size.</p>
+          <h2>h2 · Subhead</h2>
+          <p>Break above the h2 starts a section, and Related sits under it.</p>
+          <h3>h3 · Subhead 2, emphasis</h3>
+          <p>h3 to h6 take Subhead 2 at its emphasis weight.</p>
+          <h4>h4 · Subhead 2, emphasis</h4>
+          <p>The h4 looks the same as the h3.</p>
+        </div>
+        <p>Elsewhere, put each level's class on it, such as <code>&lt;h2 class="type-subhead"&gt;</code>.</p>
+
+        <h2>Rich text</h2>
+        <p>
+          Put rich text, such as a WYSIWYG editor's, inside <code>type-rich-text</code>. Its headings then take the
+          document outline, and its paragraphs and lists Body, with no classes. This page is set that way.
+        </p>
+        <pre class="bg--gray"><code>{{ richTextCode }}</code></pre>
+
+        <h2>Body text</h2>
+        <p>
+          Body sets paragraphs and running text at the hierarchy's body size. Small print, three quarters of the body,
+          sets credits, dates and fine print under it.
+        </p>
+        <p>
+          Controls and captions take a Label: buttons, form labels, badges and bylines. The three Labels are one set for
+          every hierarchy.
+        </p>
+
+        <h2>Weights and emphasis</h2>
+        <p>
+          Each role class sets its own font weight, so use the class instead of setting a weight yourself.
+          The Headline at every size, the Subhead and the Eyebrow are 600; Subhead 2, Body and Small print are 400;
+          the Labels are 500.
+        </p>
+        <p>
+          Subhead 2 has one emphasis, 500: a heading set in Subhead 2, and the line that leads a details group, such as
+          the date. Set it with <code>type-subhead-2--emphasis</code>, on the element or on a span for part of a line. A
+          style is a class, not a tag: keep <code>strong</code> and <code>b</code> for real emphasis.
+        </p>
+
+        <h2>Visual hierarchy</h2>
+        <p>
+          Hierarchy comes from the steps between roles, each a multiple of the body: Headline 4×, Subhead 2×, Subhead 2
+          and Eyebrow 1.5×, Body 1×, Small print 0.75×.
+        </p>
+      </div>
+    `,
+  }),
+};
