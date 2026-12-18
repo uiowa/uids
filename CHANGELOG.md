@@ -38,6 +38,10 @@ system built from UIDS should be able to catch up using this file alone.
 | Brand bar | `brand-bar.background`; `brand-bar.site-name.color`, `font-family`, `font-weight`, `font-size`, `line-height` |
 | Logo | `logo.text.color`, `logo.subtext.color`, `logo.background` |
 | Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the site name keeps its line height of 1 |
+| Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these; `typography.scale.under-headline` (0.5): the gap under a headline, half the headline's own size |
+| Highlight | `typography.highlight.headline.padding` (0.1) and `.leading` (0.05); `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
+| Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small`, Subhead 2's in `large`); `typography.body`, the Body role's values and the three body sizes `small`, `medium` and `large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
+| Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.89`, `.104`, `.119`, `.150`; `typography.line-height.090`, `.110`, `.120`, `.150` |
 
 - Token extensions for component authors: `edu.uiowa.variant` re-points a token under a
   variant's selector, `edu.uiowa.variants` maps a variant to a selector other than
@@ -52,101 +56,12 @@ system built from UIDS should be able to catch up using this file alone.
   not in `dist/tokens.css` or `dist/uids-core.css`. To use a component's tokens, load
   its CSS alongside `uids-core.css`.
 
-### Changed
-
-- The brand bar's own background (`brand-bar.background`,
-  `--uiowa-brand-bar-background`) is gold at every width; below md it was black. The
-  bar looks the same: below md the black now comes from `.iowa-bar__logo`, and the site
-  name and slot content sit on the bar's gold with no background of their own.
-- The logo tab (`.logo--tab`) centers its logo with flexbox, and `.logo-icon` is
-  `display: block`. All tab padding is removed (was `25px 1.25rem`, `25px` at md, and
-  `23px 20px` at the page container; Health Care `20px 1.25rem`, then `23px 22px` at
-  md). Tab sizes are unchanged. The Health Care logo moves: below md, 1px up; at md,
-  3.7px right and, outside the brand bar, 3.5px down. Other logos move by half a pixel
-  or less. Styles that set padding on `.logo--tab` now shrink the area the logo centers
-  in.
-- The brand bar no longer sets padding on the logo tab, except `padding-top: 7px` at the
-  page container on the default bar (was `27px 20px 20px`), which keeps the logo 27px
-  from the top of the hanging tab. Removed: `padding-top: 27px` at md on the Health Care
-  bar and `padding: 15px` at md on the narrow (now small) bar.
-- The logo links only when given the new `url` prop; without it, the logo renders no
-  `<a>`. The brand bar and footer pass `https://uiowa.edu`, or `https://uihealthcare.org`
-  with `healthcare`, so they still link. The logo dims to 0.7 opacity on hover and focus
-  only when linked; focus was 0.5. The SVG takes its accessible name from `aria-label`
-  in place of `aria-labelledby`, a `<title>`, and a visually hidden div.
-- Typography composite members reference the tokens they are built from instead of
-  repeating their values. For example, `--uiowa-typography-body-font-family` is
-  `var(--uiowa-typography-font-family-roboto)` (was `Roboto, sans-serif`), and each
-  `letter-spacing` member is `var(--uiowa-typography-letter-spacing-normal)` (was `0px`).
-  Fluid font sizes keep their `clamp()` values. Computed values are unchanged.
-- The brand bar site name (`.site-name`) takes its sizes from the font-size scale
-  (`brand-bar.site-name.font-size`): 1.65rem below md (was 1.8rem), 1.95rem at md (was
-  2rem), and 2.2rem at the page container (unchanged).
-- On the small (formerly narrow) brand bar, the site name is 1.2rem at every width (was
-  1rem).
-- On the small (formerly narrow) Health Care brand bar, the logo below md is 32px tall
-  (was 33px). The narrow bar's own height is removed, so the logo takes the Health Care
-  logo's height.
-- The brand bar's site-name styles, and the `brand-bar.site-name.*` tokens, apply only
-  to `.iowa-bar .site-name`. Before, `brand-bar.css` styled every `.site-name` on the
-  page. A `.site-name` outside the brand bar no longer gets its flex layout, margins,
-  font family, size, weight, line height, or link color.
-- The footer site name (`.footer .site-name`) sets its own line height of 1. It looks
-  the same whether or not `brand-bar.css` is loaded. Without `brand-bar.css` its line
-  height was the body's 1.15.
-- The Storybook Tokens page lists the semantic breakpoints `breakpoint.xxsm` to
-  `breakpoint.standard` in place of `layout.breakpoint.standard`.
-- Node 26 is the minimum supported version.
-- The `vue` dependency requires 3.5.42 or later, which fixes an XSS in server-side
-  rendering.
-
-### Removed
-
-- The brand bar's second row: the `second_row_content` slot and `.iowa-bar__below`
-  styles. Filling the slot no longer applies `.iowa-bar--narrow`; pass `size="small"`
-  instead. Pass the site name with `site_name`. No replacement for a second row.
-- The brand bar's `narrow` prop and `.iowa-bar--narrow` class. Use `size="small"` and
-  `.iowa-bar--small`.
-- The logo's `id` prop, used only to label the SVG. No replacement.
-- The brand bar's `.parent-site-name` styles (light weight; a gold row below md;
-  inline after the logo at md and up). The footer keeps its own `.parent-site-name`
-  styles. No replacement in the brand bar.
-- `layout.breakpoint.standard` and its Sass variable `$uiowa-layout-breakpoint-standard`.
-  Use `breakpoint.standard` (`$uiowa-breakpoint-standard`), also 1350px.
-- The `logo.minWidth` token (`--uiowa-logo-min-width`, 85px) and its section on the
-  Storybook Tokens page. No UIDS style used it. No replacement.
-
-## [5.0.0-alpha.1](https://github.com/uiowa/uids/compare/v5.0.0-alpha.0...v5.0.0-alpha.1)
-
-
-### Added
-
-#### Design tokens
-
-| Group | Tokens |
-| --- | --- |
-| Stroke widths | `stroke.width.1`, `.2`, `.4`, `.5`, `.6`, `.8`; `stroke.width.default` (1px) and `stroke.width.focused` (2px) |
-| Radius | `radius.3`, `radius.full` |
-| Shadows | `shadow.inset` (form fields), `shadow.raised` (the toggle knob) |
-| Motion | `duration.150`, `.250`, `.400`; `motion.duration.fast`, `medium`, `slow`; `easing.standard`, `overshoot` |
-| Breakpoints | `breakpoint.400`, `.600`, `.768`, `.930`, `.980`, `.1200`, `.1350`; `layout.breakpoint.standard` (1350) |
-| Form heights | `form.height.medium` (48px), `form.height.large` (64px) |
-| Colors | `color.border.strong`, `color.border.strong-inverse`; `color.alpha.black-150`, `black-200`, `black-425`, `white-425`; `color.accent.blue` |
-| Data visualization | `color.data-visualization.categorical.1` to `.12`, assigned in numerical order, each pointing at a palette color; the palette gains `color.green-light`, `purple`, `cyan`, `olive`, `rose`, `gray-warm`, and `gray-cool` for them |
-| Logo | `logo.minWidth` (85px) |
-| Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these; `typography.scale.under-headline` (0.5): the gap under a headline, half the headline's own size |
-| Highlight | `typography.highlight.headline.padding` (0.1) and `.leading` (0.05); `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
-| Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small`, Subhead 2's in `large`); `typography.body`, the Body role's values and the three body sizes `small`, `medium` and `large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
-| Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.89`, `.104`, `.119`, `.150`; `typography.line-height.090`, `.100`, `.110`, `.120`, `.150` |
-
-Breakpoints have no custom properties, because a media query can't read one. The build
-writes them to Sass, in rem.
-
 The typography roles are Headline, Eyebrow, Subhead, Subhead 2, Body and Small Print in three hierarchies,
 Small, Medium and Large, with the Headline also at 6× and 8× (`headline-6x`, `headline-8x`,
 leading 0.9), and Label in Large, Medium and Small: 27 styles. Eyebrow, the label above a title, is Special Gothic
-Condensed, set in uppercase by the component. They sit beside today's heading, intro, body and size tokens, and no
-component uses them yet. Of today's classes, only the two intro classes take them: see Changed. UIDS's CSS does not load Special Gothic
+Condensed in uppercase, which `.type-eyebrow` sets. They sit beside today's heading, intro and size tokens, and
+`typography.body` is now the Body role. No component uses them yet, and of today's classes only the two intro
+classes take them: see Changed for both. UIDS's CSS does not load Special Gothic
 Condensed: it is Google's Special Gothic at width 75, weight 600, which Storybook loads with
 `https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap`. Body Small, Medium and Large are the three body sizes, 16px, 19px and 24px (12,
 14.25 and 18pt), and each names a hierarchy that every design chooses from:
@@ -194,16 +109,121 @@ that leads a details group. A highlight on chosen headline words is a box from c
 - A Storybook Tokens (typography) page, Applying typography: each hierarchy's formats, body size and roles with
   their classes and tokens, the gaps and where each goes, the document outline with a sample, and the rules for
   rich text, body text and weights.
-- Storybook Tokens pages for Borders and shapes, Shadows, and Motion. Space and layout
-  gains form heights, the logo minimum, and the breakpoints.
 
 ### Changed
 
+- The brand bar's own background (`brand-bar.background`,
+  `--uiowa-brand-bar-background`) is gold at every width; below md it was black. The
+  bar looks the same: below md the black now comes from `.iowa-bar__logo`, and the site
+  name and slot content sit on the bar's gold with no background of their own.
+- The logo tab (`.logo--tab`) centers its logo with flexbox, and `.logo-icon` is
+  `display: block`. All tab padding is removed (was `25px 1.25rem`, `25px` at md, and
+  `23px 20px` at the page container; Health Care `20px 1.25rem`, then `23px 22px` at
+  md). Tab sizes are unchanged. The Health Care logo moves: below md, 1px up; at md,
+  3.7px right and, outside the brand bar, 3.5px down. Other logos move by half a pixel
+  or less. Styles that set padding on `.logo--tab` now shrink the area the logo centers
+  in.
+- The brand bar no longer sets padding on the logo tab, except `padding-top: 7px` at the
+  page container on the default bar (was `27px 20px 20px`), which keeps the logo 27px
+  from the top of the hanging tab. Removed: `padding-top: 27px` at md on the Health Care
+  bar and `padding: 15px` at md on the narrow (now small) bar.
+- The logo links only when given the new `url` prop; without it, the logo renders no
+  `<a>`. The brand bar and footer pass `https://uiowa.edu`, or `https://uihealthcare.org`
+  with `healthcare`, so they still link. The logo dims to 0.7 opacity on hover and focus
+  only when linked; focus was 0.5. The SVG takes its accessible name from `aria-label`
+  in place of `aria-labelledby`, a `<title>`, and a visually hidden div.
+- Typography composite members reference the tokens they are built from instead of
+  repeating their values. For example, `--uiowa-typography-body-font-family` is
+  `var(--uiowa-typography-typeface-sans)` (was `Roboto, sans-serif`), and each
+  `letter-spacing` member is `var(--uiowa-typography-letter-spacing-normal)` (was `0px`).
+  Fluid font sizes keep their `clamp()` values. Computed values are unchanged.
+- The brand bar site name (`.site-name`) takes its sizes from the font-size scale
+  (`brand-bar.site-name.font-size`): 1.65rem below md (was 1.8rem), 1.95rem at md (was
+  2rem), and 2.2rem at the page container (unchanged).
+- On the small (formerly narrow) brand bar, the site name is 1.2rem at every width (was
+  1rem).
+- On the small (formerly narrow) Health Care brand bar, the logo below md is 32px tall
+  (was 33px). The narrow bar's own height is removed, so the logo takes the Health Care
+  logo's height.
+- The brand bar's site-name styles, and the `brand-bar.site-name.*` tokens, apply only
+  to `.iowa-bar .site-name`. Before, `brand-bar.css` styled every `.site-name` on the
+  page. A `.site-name` outside the brand bar no longer gets its flex layout, margins,
+  font family, size, weight, line height, or link color.
+- The footer site name (`.footer .site-name`) sets its own line height of 1. It looks
+  the same whether or not `brand-bar.css` is loaded. Without `brand-bar.css` its line
+  height was the body's 1.15.
+- The Storybook Tokens page lists the semantic breakpoints `breakpoint.xxsm` to
+  `breakpoint.standard` in place of `layout.breakpoint.standard`.
+- Node 26 is the minimum supported version.
+- The `vue` dependency requires 3.5.42 or later, which fixes an XSS in server-side
+  rendering.
 - `.element--light-intro` and `.element--bold-intro`, the intro under a page's title, both set Subhead 2 at its
   regular weight at the Subhead's size, in the hierarchy they sit in: on Medium, Roboto 400 at 38px (2.375rem) / 1.3,
   the h2's size. `.element--light-intro` was Roboto 300 at 25.6px to 33.6px / 1.4, and `.element--bold-intro` Zilla
   Slab 600 at 25.6px to 35.2px / 1.3, each growing between 600 and 1310px wide. The `typography.intro-light` and
   `intro-bold` tokens are unchanged, and the classes no longer read them.
+
+#### Typography tokens
+
+`typography.body` is now the Body role: its family, weight, line height and letter spacing, and the three body
+sizes. The paragraph style it held, once a composite, is now five tokens under `typography.paragraph`, and UIDS's
+`p` and `$content-font-size` read them there, so paragraphs render as before. Code outside UIDS that reads the
+old names changes:
+
+| Custom property | Was | Now |
+| --- | --- | --- |
+| `--uiowa-typography-body-font-size` | 1.2rem | Gone: the paragraph's is `--uiowa-typography-paragraph-font-size`; the body sizes are `--uiowa-typography-body-small-font-size`, `-medium-font-size` and `-large-font-size` |
+| `--uiowa-typography-body-line-height` | 1.7 | 1.5, the Body role's; the paragraph's 1.7 is `--uiowa-typography-paragraph-line-height` |
+| `--uiowa-typography-body-font-family`, `-font-weight`, `-letter-spacing` | Roboto, normal, normal | The same values, now the Body role's |
+
+### Deprecated
+
+- `.element--light-intro` and `.element--bold-intro`. Use `.element--intro`, which sets the same style. Both still
+  work, and will be removed in a future major release.
+
+### Removed
+
+- The brand bar's second row: the `second_row_content` slot and `.iowa-bar__below`
+  styles. Filling the slot no longer applies `.iowa-bar--narrow`; pass `size="small"`
+  instead. Pass the site name with `site_name`. No replacement for a second row.
+- The brand bar's `narrow` prop and `.iowa-bar--narrow` class. Use `size="small"` and
+  `.iowa-bar--small`.
+- The logo's `id` prop, used only to label the SVG. No replacement.
+- The brand bar's `.parent-site-name` styles (light weight; a gold row below md;
+  inline after the logo at md and up). The footer keeps its own `.parent-site-name`
+  styles. No replacement in the brand bar.
+- `layout.breakpoint.standard` and its Sass variable `$uiowa-layout-breakpoint-standard`.
+  Use `breakpoint.standard` (`$uiowa-breakpoint-standard`), also 1350px.
+- The `logo.minWidth` token (`--uiowa-logo-min-width`, 85px) and its section on the
+  Storybook Tokens page. No UIDS style used it. No replacement.
+
+## [5.0.0-alpha.1](https://github.com/uiowa/uids/compare/v5.0.0-alpha.0...v5.0.0-alpha.1)
+
+
+### Added
+
+#### Design tokens
+
+| Group | Tokens |
+| --- | --- |
+| Stroke widths | `stroke.width.1`, `.2`, `.4`, `.5`, `.6`, `.8`; `stroke.width.default` (1px) and `stroke.width.focused` (2px) |
+| Radius | `radius.3`, `radius.full` |
+| Shadows | `shadow.inset` (form fields), `shadow.raised` (the toggle knob) |
+| Motion | `duration.150`, `.250`, `.400`; `motion.duration.fast`, `medium`, `slow`; `easing.standard`, `overshoot` |
+| Breakpoints | `breakpoint.400`, `.600`, `.768`, `.930`, `.980`, `.1200`, `.1350`; `layout.breakpoint.standard` (1350) |
+| Form heights | `form.height.medium` (48px), `form.height.large` (64px) |
+| Colors | `color.border.strong`, `color.border.strong-inverse`; `color.alpha.black-150`, `black-200`, `black-425`, `white-425`; `color.accent.blue` |
+| Data visualization | `color.data-visualization.categorical.1` to `.12`, assigned in numerical order, each pointing at a palette color; the palette gains `color.green-light`, `purple`, `cyan`, `olive`, `rose`, `gray-warm`, and `gray-cool` for them |
+| Logo | `logo.minWidth` (85px) |
+
+Breakpoints have no custom properties, because a media query can't read one. The build
+writes them to Sass, in rem.
+
+- Storybook Tokens pages for Borders and shapes, Shadows, and Motion. Space and layout
+  gains form heights, the logo minimum, and the breakpoints.
+
+### Changed
+
 - Stat text inherits the nearest background’s text color. Titles on black change from
   gold to white; supporting text changes from gray to white on black and black on white.
   Nested stats follow the nearest background instead of matching an outer black ancestor.
@@ -319,24 +339,6 @@ Sass breakpoints are written from the breakpoint tokens, in rem. Nothing moves a
 16px browser default font size. Five breakpoints were in px; their media queries now
 move with the browser's default font size, while container queries use the fixed 16px
 `:root` size. `$break-page-container` was in em and behaves as before.
-
-#### Typography tokens
-
-`typography.body` is now the Body role: its family, weight, line height and letter spacing, and the three body
-sizes. The paragraph style it held, once a composite, is now five tokens under `typography.paragraph`, and UIDS's
-`p` and `$content-font-size` read them there, so paragraphs render as before. Code outside UIDS that reads the
-old names changes:
-
-| Custom property | Was | Now |
-| --- | --- | --- |
-| `--uiowa-typography-body-font-size` | 1.2rem | Gone: the paragraph's is `--uiowa-typography-paragraph-font-size`; the body sizes are `--uiowa-typography-body-small-font-size`, `-medium-font-size` and `-large-font-size` |
-| `--uiowa-typography-body-line-height` | 1.7 | 1.5, the Body role's; the paragraph's 1.7 is `--uiowa-typography-paragraph-line-height` |
-| `--uiowa-typography-body-font-family`, `-font-weight`, `-letter-spacing` | Roboto, normal, normal | The same values, now the Body role's |
-
-### Deprecated
-
-- `.element--light-intro` and `.element--bold-intro`. Use `.element--intro`, which sets the same style. Both still
-  work, and will be removed in a future major release.
 
 ### Removed
 

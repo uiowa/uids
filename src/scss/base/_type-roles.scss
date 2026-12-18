@@ -42,8 +42,10 @@
     letter-spacing: var(--uiowa-typography-body-letter-spacing);
   }
 
-  // The base list rule gives list items their own line height.
-  > :where(ul, ol) li {
+  // Inside a list, nested lists, list items and paragraphs inherit the list's Body, which the base rules would replace
+  // with their own size and line height.
+  > :where(ul, ol) :where(ul, ol, li, p) {
+    font-size: inherit;
     line-height: inherit;
   }
 
