@@ -1,6 +1,7 @@
 import { computed, ref, onMounted } from 'vue';
 import breakpointTokens from '../../tokens/primitives/breakpoints.json';
 import semanticBreakpointTokens from '../../tokens/semantic/breakpoint.json';
+import { ApplyingTypography as applyingTypography } from './applyingTypography.js';
 import { CHANNEL_PROPERTY, TYPOGRAPHY_CHANNELS, computedValue, primitiveOf } from './tokenDisplay.js';
 
 const TYPOGRAPHY_CHANNEL_PATTERN = new RegExp(`-(${TYPOGRAPHY_CHANNELS.map(({ name }) => name).join('|')})$`);
@@ -202,7 +203,7 @@ export const Typography = {
 
         <h2>Semantic</h2>
         <p class="tk__note">Each style sets its channels together. Use a style wherever one exists.</p>
-        <p class="tk__note">The typography roles and their tokens are on Tokens (typography) › Applying typography.</p>
+        <p class="tk__note">The typography roles and their tokens are on the next page, Applying typography.</p>
         <table>
           <thead><tr><th>Style</th><th>Channels</th><th>Specimen</th></tr></thead>
           <tbody>
@@ -234,6 +235,9 @@ export const Typography = {
     `,
   }),
 };
+
+// Applying typography lives in applyingTypography.js; exporting it here puts it right after Typography.
+export const ApplyingTypography = { ...applyingTypography, name: 'Applying typography' };
 
 export const SpaceAndLayout = {
   name: 'Space and layout',

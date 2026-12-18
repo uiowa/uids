@@ -1,15 +1,20 @@
+import '../../scss/components/_background.scss';
+import '../../scss/components/accordion.scss';
+import '../../scss/components/badge.scss';
+import '../../scss/components/tables.scss';
 import primitives from '../../tokens/primitives/typography.json';
 import semantic from '../../tokens/semantic/typography.json';
 import { HIERARCHIES, roleSpec } from './roleStyle';
 
 // How to apply the type roles: the hierarchies and roles, the gaps, the document outline, and the rules for rich text,
-// body text and weights. The page itself is set in type-rich-text. Sizes come from the token files, and each
-// hierarchy's formats from its body size's description.
+// body text and weights. Tokens.stories.js shows it after Typography. The page is set in type-rich-text, with UIDS's
+// table, accordion, badge and background styles. Sizes come from the token files, and each hierarchy's formats from
+// its body size's description.
 const T = semantic.typography;
 const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 const round = (n) => Math.round(n * 100) / 100;
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
-const afterColon = (text) => capitalize(text.split(': ')[1]);
+const afterColon = (text) => capitalize(text.split(': ')[1] ?? text);
 const weightOf = (reference) => primitives.typography['font-weight'][reference.slice(1, -1).split('.').pop()].$value;
 
 const HIERARCHY_ROWS = HIERARCHIES.map((size) => ({
@@ -73,7 +78,7 @@ const OUTLINE_ROWS = [['h1', 'Headline'], ['h2', 'Subhead'], ['h3 to h6', 'Subhe
 
 // One panel per hierarchy. Each panel's table is HTML, set with v-html.
 const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const codes = (list) => list.map((text) => `<code class="at__class">${escapeHtml(text)}</code>`).join('');
+const codes = (list) => list.map((text) => `<code class="at__class">${escapeHtml(text)}</code>`).join(' ');
 const rolesPanel = (size) => {
   const name = SIZE_NAMES[size];
   const hierarchyClass = size === 'medium'
@@ -84,13 +89,14 @@ const rolesPanel = (size) => {
     ...group.rows.map((row) => `<tr><th scope="row">${escapeHtml(row.name)}</th><td>${codes(row.classes)}</td>`
       + `<td>${codes(row.tokens)}</td><td>${escapeHtml(row.face)}</td><td class="at__size">${escapeHtml(row.size)}</td></tr>`),
   ].join('')).join('');
-  return `<div class="type-rich-text"><p>${name}: ${hierarchyClass}, and a body size of ${round(roleSpec('body', size).px)}px, `
+  return `<p>${name}: ${hierarchyClass}, and a body size of ${round(roleSpec('body', size).px)}px, `
     + `<code>typography.body.${size}.fontSize</code>. Each role's size is that body size times its multiple; the Labels are the same `
     + 'in every hierarchy.</p>'
-    + `<div class="at__scroll" tabindex="0" role="region" aria-label="Roles on ${name}"><table class="type-small-print">`
+    + `<div class="table-responsive" tabindex="0" role="region" aria-label="Roles on ${name}">`
+    + '<table class="type-small-print">'
     + '<thead><tr><th scope="col">Style</th><th scope="col">Class</th><th scope="col">Tokens</th><th scope="col">Face and weight</th>'
     + '<th scope="col">Size / leading</th></tr></thead>'
-    + `<tbody>${rows}</tbody></table></div></div>`;
+    + `<tbody>${rows}</tbody></table></div>`;
 };
 // Medium first and open, the others closed under it.
 const ROLE_PANELS = ['medium', ...HIERARCHIES.filter((size) => size !== 'medium')]
@@ -126,34 +132,20 @@ const HIERARCHY_CODE = `<section class="type-scale--large">
 </section>`;
 const FONTS_LINK = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Special+Gothic:wdth,wght@75,600&family=Zilla+Slab:wght@600&display=swap';
 
+// Core UIDS styles the rest of the page. These rules have no core equivalent and are commented out for now.
 const css = `
-  .at { padding: var(--uiowa-space-300); max-width: 76rem; color: var(--uiowa-color-text-default); }
-  /* type-rich-text sets the page's type and the gaps between its blocks; these are the boxes inside them. */
-  .at :where(table) { margin: 0; }
-  .at > p { max-width: 72ch; }
-  .at code { font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.85em; }
-  .at table { width: 100%; border-collapse: collapse; }
-  /* Below the tables' width they scroll in their own box, not the page. */
-  .at__scroll { overflow-x: auto; }
-  .at__scroll table { min-width: 40rem; }
-  .at th, .at td { text-align: left; padding: var(--uiowa-space-50) var(--uiowa-space-100); border-bottom: 1px solid var(--uiowa-color-border-default); vertical-align: top; }
-  .at th { font-weight: var(--uiowa-typography-font-weight-medium); }
-  .at .at__group th { background: var(--uiowa-color-background-gray); }
-  .at__tag { margin-left: 0.5em; color: var(--uiowa-color-neutral-500); }
-  .at.at pre.at__code { padding: var(--uiowa-space-100) var(--uiowa-space-200); background: var(--uiowa-color-background-gray); white-space: pre-wrap; overflow-wrap: anywhere; font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.8125rem; line-height: 1.5; }
-  .at__sample { padding: var(--uiowa-space-200); border: 1px solid var(--uiowa-color-border-default); }
-  .at__roles { display: grid; gap: var(--uiowa-space-100); }
-  .at__roles summary { cursor: pointer; font-weight: var(--uiowa-typography-font-weight-medium); }
-  .at__roles summary + div { margin-block-start: var(--uiowa-type-space-compact); }
-  .at__size { white-space: nowrap; }
-  .at__class { display: block; white-space: nowrap; }
+  /* .at > p { max-width: 72ch; } */
+  /* .at :where(table) { margin: 0; } */
+  /* .at th, .at td { vertical-align: top; } */
+  /* .at th { font-weight: var(--uiowa-typography-font-weight-medium); } */
+  /* .at .at__group th { background: var(--uiowa-color-background-gray); } */
+  /* .at .table-responsive table { min-width: 40rem; } */
+  /* .at code { font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.85em; } */
+  /* .at pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; line-height: 1.5; } */
+  /* .at__sample { border: 1px solid var(--uiowa-color-border-default); } */
+  /* .at__size { white-space: nowrap; } */
+  /* .at__class { display: block; white-space: nowrap; } */
 `;
-
-export default {
-  title: 'Tokens (typography)',
-  tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', docs: { source: { code: null } } },
-};
 
 export const ApplyingTypography = {
   name: 'Applying typography',
@@ -166,7 +158,7 @@ export const ApplyingTypography = {
     },
     template: `
       <component is="style">{{ css }}</component>
-      <div class="at type-rich-text">
+      <div class="at type-rich-text page__container element--padding__top--minimal element--padding__bottom--minimal">
         <div class="type-eyebrow">Typography</div>
         <h1>Applying typography</h1>
         <p>
@@ -180,13 +172,16 @@ export const ApplyingTypography = {
           the body, so use one hierarchy's roles together. In code, the hierarchy is a class on the design and each role
           is a class on its text. Medium, for web pages and applications, is the default and needs no class.
         </p>
-        <div class="at__scroll" tabindex="0" role="region" aria-label="Hierarchies">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Hierarchies">
         <table class="type-small-print">
           <thead><tr><th scope="col">Hierarchy</th><th scope="col">Class</th><th scope="col">Body</th><th scope="col">Formats</th></tr></thead>
           <tbody>
             <tr v-for="h in hierarchies" :key="h.size">
               <th scope="row">{{ h.name }}</th>
-              <td><code>type-scale--{{ h.size }}</code><span v-if="h.size === 'medium'" class="at__tag">default</span></td>
+              <td>
+                <code>type-scale--{{ h.size }}</code> <span v-if="h.size === 'medium'"
+                  class="badge badge--cool-gray">default</span>
+              </td>
               <td>{{ h.body }}</td>
               <td>{{ h.formats }}</td>
             </tr>
@@ -194,19 +189,21 @@ export const ApplyingTypography = {
         </table>
         </div>
         <p>The roles in each hierarchy, with their classes and tokens:</p>
-        <div class="at__roles">
-          <details v-for="panel in rolePanels" :key="panel.title" :open="panel.open">
-            <summary>{{ panel.title }}</summary>
-            <div v-html="panel.content"></div>
+        <div class="accordion">
+          <details v-for="panel in rolePanels" :key="panel.title" class="accordion__item" :open="panel.open">
+            <summary class="accordion__heading">
+              <h3><i aria-hidden="true" class="fas fa-chevron-up"></i>{{ panel.title }}</h3>
+            </summary>
+            <div class="accordion__content" v-html="panel.content"></div>
           </details>
         </div>
         <p>A section or a component can take its own hierarchy. The nearest hierarchy class wins:</p>
-        <pre class="at__code"><code>{{ hierarchyCode }}</code></pre>
+        <pre class="bg--gray"><code>{{ hierarchyCode }}</code></pre>
         <p>
           UIDS's stylesheets, uids.css and uids-core.css, have the classes but don't load the typefaces. Load Roboto,
           Special Gothic Condensed and Zilla Slab from Google Fonts with this link, which has every weight the styles use:
         </p>
-        <pre class="at__code"><code>{{ fontsLink }}</code></pre>
+        <pre class="bg--gray"><code>{{ fontsLink }}</code></pre>
 
         <h2>Space</h2>
         <p>
@@ -214,7 +211,7 @@ export const ApplyingTypography = {
           trim their text to the cap height and the baseline, so a gap runs from one line's baseline to the next line's
           cap height:
         </p>
-        <div class="at__scroll" tabindex="0" role="region" aria-label="Gaps">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Gaps">
         <table class="type-small-print">
           <thead>
             <tr>
@@ -251,7 +248,7 @@ export const ApplyingTypography = {
 
         <h2>Document outline</h2>
         <p>Where an author picks only a heading level, as in rich text, each level takes a role by default. On Medium:</p>
-        <div class="at__scroll" tabindex="0" role="region" aria-label="Document outline">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Document outline">
         <table class="type-small-print">
           <thead>
             <tr>
@@ -278,7 +275,11 @@ export const ApplyingTypography = {
           In rich text, <code>type-rich-text</code> adds the outline, so the headings need no classes. This sample is set
           that way, on Medium:
         </p>
-        <div class="at__sample type-rich-text" role="img" aria-label="Sample: h1 to h4 set in type-rich-text, each naming its level and role">
+        <div
+          class="at__sample type-rich-text element--padding__all--sm"
+          role="img"
+          aria-label="Sample: h1 to h4 set in type-rich-text, each naming its level and role"
+        >
           <h1>h1 · Headline</h1>
           <p>The gap under the h1 is half its size.</p>
           <h2>h2 · Subhead</h2>
@@ -295,7 +296,7 @@ export const ApplyingTypography = {
           Put rich text, such as a WYSIWYG editor's, inside <code>type-rich-text</code>. Its headings then take the
           document outline, and its paragraphs and lists Body, with no classes. This page is set that way.
         </p>
-        <pre class="at__code"><code>{{ richTextCode }}</code></pre>
+        <pre class="bg--gray"><code>{{ richTextCode }}</code></pre>
         <p>
           Rich text takes the hierarchy it sits in: Medium, unless a hierarchy class on it or around it sets another. The
           class styles only its own children: components inside rich text keep their own styles, and a role class on a heading, such as
