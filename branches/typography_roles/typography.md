@@ -1,6 +1,6 @@
 # UIDS typography
 
-The type styles of UIDS, the University of Iowa Design System, with every size worked out. Written from the design tokens of UIDS 5.0.0-alpha.1.
+The type styles of UIDS, the University of Iowa Design System, with every size worked out. Written from the design tokens of UIDS 5.0.0-alpha.2.
 
 ## How to use it
 
@@ -30,7 +30,7 @@ Special Gothic Condensed is Google's Special Gothic at width 75, weight 600.
 
 ## What each style is for
 
-- Eyebrow: The label above a title: it names the composition (a series, a unit, an event type); the component sets it in uppercase. The Banner pre-title is an eyebrow; the Card pre-title, a contextual tag, is a Label.
+- Eyebrow: The label above a title: it names the composition (a series, a unit, an event type), in uppercase, which `.type-eyebrow` sets. The Banner pre-title is an eyebrow; the Card pre-title, a contextual tag, is a Label.
 - Headline: The title: page titles (h1), banners and posters, once per design.
 - Headline 6×: The headline for a bigger statement: 6× its hierarchy's body size.
 - Headline 8×: The headline for a bigger statement: 8× its hierarchy's body size.
