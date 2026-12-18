@@ -2,8 +2,9 @@ import '../../scss/components/_background.scss';
 import '../../scss/components/accordion.scss';
 import '../../scss/components/badge.scss';
 import './tokenDisplay.scss';
+import primitives from '../../tokens/primitives/typography.json';
 import semantic from '../../tokens/semantic/typography.json';
-import { HIERARCHIES, roleSpec, tokenValue } from './roleStyle';
+import { referencePath } from '../../tokens/resolve.js';
 
 // How to apply the type roles: the hierarchies and roles, the gaps, the document outline, and the rules for rich text,
 // body text and weights. Tokens.stories.js shows it after Typography. The page is set in type-rich-text, with UIDS's
@@ -15,6 +16,44 @@ const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 const round = (n) => Math.round(n * 100) / 100;
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
 const afterColon = (text) => capitalize(text.split(': ')[1] ?? text);
+
+// A token's value with references followed, from the primitive and semantic typography files.
+const TREE = { typography: { ...primitives.typography, ...T } };
+const at = (path) => path.split('.').reduce((node, key) => node?.[key], TREE);
+const deref = (value) => {
+  const path = referencePath(value);
+  return path ? deref(at(path).$value) : value;
+};
+const tokenValue = (path) => deref(at(path).$value);
+const toPx = ({ value, unit }) => (unit === 'px' ? value : value * 16);
+
+// The hierarchies, Small to Large: the keys under typography.body that hold a body size.
+const HIERARCHIES = Object.keys(T.body).filter((key) => T.body[key]?.fontSize);
+
+// A style's face, weight, leading, multiple of the body size, and size in px.
+const roleSpec = (family, size) => {
+  const isLabel = family === 'label';
+  const own = (channel) => {
+    const path = `typography.${family}.${size}.${channel}`;
+    return tokenValue(at(path) ? path : `typography.${family}.${channel}`);
+  };
+  let by = 1;
+  let px = toPx(tokenValue(isLabel ? `typography.label.${size}.fontSize` : `typography.body.${size}.fontSize`));
+  if (isLabel) {
+    // A Label's size is its own; `by` is its share of Body Medium, for the captions.
+    by = px / toPx(tokenValue('typography.body.medium.fontSize'));
+  } else if (family !== 'body') {
+    by = tokenValue(`typography.${family}.multiple`);
+    px *= by;
+  }
+  return {
+    face: own('fontFamily')[0],
+    weight: own('fontWeight'),
+    leading: own('lineHeight'),
+    by,
+    px,
+  };
+};
 
 const HIERARCHY_ROWS = HIERARCHIES.map((size) => ({
   size,
