@@ -44,6 +44,14 @@ export default {
         category: 'Display options',
       },
     },
+    headline_level: {
+      name: 'Title heading level',
+      options: ['h2', 'h3', 'h4', 'h5', 'h6'],
+      control: { type: 'select' },
+      table: {
+        category: 'Display options',
+      },
+    },
     url: {
       name: 'URL',
       table: {
@@ -192,6 +200,7 @@ const Template = (args) => ({
             :link_indicator="args.link_indicator"
             :button_align_bottom="args.button_align_bottom"
             :headline_style="args.headline_style"
+            :headline_level="args.headline_level"
             :borderless="args.borderless"
             :background="args.background"
             :orientation="args.orientation"
@@ -229,6 +238,7 @@ Default.args = {
   link_indicator: true,
   button_align_bottom: false,
   headline_style: 'serif',
+  headline_level: 'h2',
   borderless: false,
   background: '',
   centered: false,
@@ -355,6 +365,7 @@ const GridTemplate = (args) => ({
             :link_indicator="args.link_indicator"
             :button_align_bottom="args.button_align_bottom"
             :headline_style="args.headline_style"
+            :headline_level="args.headline_level"
             :borderless="args.borderless"
             :background="args.background"
             :orientation="args.orientation"
