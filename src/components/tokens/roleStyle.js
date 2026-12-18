@@ -9,6 +9,7 @@ const at = (path) => path.split('.').reduce((node, key) => node?.[key], TREE);
 const deref = (value) => (typeof value === 'string' && value.startsWith('{') ? deref(at(value.slice(1, -1)).$value) : value);
 const CHANNELS = ['font-family', 'font-weight', 'font-size', 'line-height', 'letter-spacing'];
 const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
+const toPx = ({ value, unit }) => (unit === 'px' ? value : value * 16);
 
 /** A token's value, with references followed: 'typography.subhead-2.fontWeightEmphasis' is 500. */
 export const tokenValue = (path) => deref(at(path).$value);
@@ -27,20 +28,20 @@ export function roleSpec(family, size) {
   const own = (channel) => at(`typography.${family}.${size}.${channel}`) ?? at(`typography.${family}.${channel}`);
   const sizeToken = at(isLabel ? `typography.label.${size}.fontSize` : `typography.body.${size}.fontSize`);
   let by = 1;
-  let rem = deref(sizeToken.$value).value;
+  let px = toPx(deref(sizeToken.$value));
   if (isLabel) {
     // A Label's size is its own; `by` is its share of Body Medium, for the captions.
-    by = rem / deref(at('typography.body.medium.fontSize').$value).value;
+    by = px / toPx(deref(at('typography.body.medium.fontSize').$value));
   } else if (family !== 'body') {
     by = deref(at(`typography.${family}.multiple`).$value);
-    rem *= by;
+    px *= by;
   }
   return {
     face: deref(own('fontFamily').$value)[0],
     weight: deref(own('fontWeight').$value),
     leading: deref(own('lineHeight').$value),
     by,
-    px: rem * 16,
+    px,
     classes: isLabel ? `type-label--${size}` : `type-scale--${size} type-${family}`,
   };
 }

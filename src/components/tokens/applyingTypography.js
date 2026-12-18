@@ -2,9 +2,8 @@ import '../../scss/components/_background.scss';
 import '../../scss/components/accordion.scss';
 import '../../scss/components/badge.scss';
 import './tokenDisplay.scss';
-import primitives from '../../tokens/primitives/typography.json';
 import semantic from '../../tokens/semantic/typography.json';
-import { HIERARCHIES, roleSpec } from './roleStyle';
+import { HIERARCHIES, roleSpec, tokenValue } from './roleStyle';
 
 // How to apply the type roles: the hierarchies and roles, the gaps, the document outline, and the rules for rich text,
 // body text and weights. Tokens.stories.js shows it after Typography. The page is set in type-rich-text, with UIDS's
@@ -16,7 +15,6 @@ const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 const round = (n) => Math.round(n * 100) / 100;
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
 const afterColon = (text) => capitalize(text.split(': ')[1] ?? text);
-const weightOf = (reference) => primitives.typography['font-weight'][reference.slice(1, -1).split('.').pop()].$value;
 
 const HIERARCHY_ROWS = HIERARCHIES.map((size) => ({
   size,
@@ -25,7 +23,7 @@ const HIERARCHY_ROWS = HIERARCHIES.map((size) => ({
   formats: afterColon(T.body[size].$description),
 }));
 
-const emphasisWeight = weightOf(T['subhead-2'].fontWeightEmphasis.$value);
+const emphasisWeight = tokenValue('typography.subhead-2.fontWeightEmphasis');
 
 // A role's row in one hierarchy: its classes, the tokens it reads beyond the body size, and its face, weight, size and
 // leading there. A role's own token group holds its multiple; a hierarchy group inside it holds what differs there.
