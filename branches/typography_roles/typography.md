@@ -139,7 +139,7 @@ Space between text: compact 27pt (36px); related 40.5pt (54px); break 54pt (72px
 
 ## Label
 
-Controls and captions: buttons, form labels, badges, bylines. One set for every hierarchy, measured from Body Medium.
+Controls and captions: buttons, form labels, badges, bylines. One set for every hierarchy, measured from Body Medium. UIDS components keep their own type for now: on a component such as a `bttn`, its own styles win over a Label class.
 
 | Style | Class | Font | Weight | Size | Line height | Letter spacing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ Controls and captions: buttons, form labels, badges, bylines. One set for every 
 
 ## Rich text
 
-Inside `type-rich-text`, each heading level takes a role with no class, all in one hierarchy: the hierarchy the rich text sits in, Medium unless a hierarchy class sets another. Its paragraphs and lists are Body. A role class on a heading inside it still wins, and components inside it keep their own styles. On Medium:
+Inside `type-rich-text`, each heading level takes a role with no class, all in one hierarchy: the hierarchy the rich text sits in, Medium unless a hierarchy class sets another. Its paragraphs and lists are Body. A role class on a heading inside it still wins, and components inside it keep their own styles. Keep `type-rich-text` out of UIDS components for now: their padding allows for untrimmed text, so trimmed text sits tight against their edges. A heading with a component class, such as `headline--serif`, still takes its level's role, with the class's styles on top: it keeps its serif face at the level's size. On Medium:
 
 | Level | Style | Font | Weight | Size | Line height | Letter spacing |
 | --- | --- | --- | --- | --- | --- | --- |

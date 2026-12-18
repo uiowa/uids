@@ -1076,6 +1076,9 @@ h6:not(:first-child), .h6:not(:first-child) {
   line-height: var(--uiowa-type-subhead-2-line-height);
   letter-spacing: var(--uiowa-typography-subhead-2-letter-spacing);
 }
+.type-rich-text > :where(h3, h4, h5, h6) :where(strong, b) {
+  font-weight: var(--uiowa-typography-subhead-2-font-weight-emphasis);
+}
 .type-rich-text > * {
   margin-block: 0;
 }
@@ -1086,14 +1089,11 @@ h6:not(:first-child), .h6:not(:first-child) {
 .type-rich-text > p + :is(ul, ol) {
   margin-block-start: var(--uiowa-type-space-compact);
 }
-.type-rich-text > h1 + * {
-  margin-block-start: calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-multiple) * var(--uiowa-typography-scale-under-headline));
+.type-rich-text > :is(h1, .type-headline, .type-headline-6x, .type-headline-8x):not(:last-child) {
+  margin-block-end: calc(1em * var(--uiowa-typography-scale-under-headline));
 }
-.type-rich-text > h1.type-headline-6x + * {
-  margin-block-start: calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-6x-multiple) * var(--uiowa-typography-scale-under-headline));
-}
-.type-rich-text > h1.type-headline-8x + * {
-  margin-block-start: calc(var(--uiowa-type-base) * var(--uiowa-typography-headline-8x-multiple) * var(--uiowa-typography-scale-under-headline));
+.type-rich-text > :is(h1, .type-headline, .type-headline-6x, .type-headline-8x) + * {
+  margin-block-start: 0;
 }
 .type-rich-text > :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
   margin-block-start: var(--uiowa-type-space-break);
@@ -1190,6 +1190,7 @@ h6:not(:first-child), .h6:not(:first-child) {
   font-size: var(--uiowa-typography-label-large-font-size);
   line-height: var(--uiowa-typography-label-large-line-height);
   letter-spacing: var(--uiowa-typography-label-large-letter-spacing);
+  text-box: normal;
 }
 
 .type-label--medium {
@@ -1198,6 +1199,7 @@ h6:not(:first-child), .h6:not(:first-child) {
   font-size: var(--uiowa-typography-label-medium-font-size);
   line-height: var(--uiowa-typography-label-medium-line-height);
   letter-spacing: var(--uiowa-typography-label-medium-letter-spacing);
+  text-box: normal;
 }
 
 .type-label--small {
@@ -1206,6 +1208,7 @@ h6:not(:first-child), .h6:not(:first-child) {
   font-size: var(--uiowa-typography-label-small-font-size);
   line-height: var(--uiowa-typography-label-small-line-height);
   letter-spacing: var(--uiowa-typography-label-small-letter-spacing);
+  text-box: normal;
 }
 
 ol {
