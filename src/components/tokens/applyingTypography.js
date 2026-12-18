@@ -1,15 +1,16 @@
 import '../../scss/components/_background.scss';
 import '../../scss/components/accordion.scss';
 import '../../scss/components/badge.scss';
-import '../../scss/components/tables.scss';
+import './tokenDisplay.scss';
 import primitives from '../../tokens/primitives/typography.json';
 import semantic from '../../tokens/semantic/typography.json';
 import { HIERARCHIES, roleSpec } from './roleStyle';
 
 // How to apply the type roles: the hierarchies and roles, the gaps, the document outline, and the rules for rich text,
 // body text and weights. Tokens.stories.js shows it after Typography. The page is set in type-rich-text, with UIDS's
-// table, accordion, badge and background styles. Sizes come from the token files, and each hierarchy's formats from
-// its body size's description.
+// accordion, badge and background styles. Its tables take the Tokens pages' style, since UIDS's table styles would
+// reach every Tokens page. Sizes come from the token files, and each hierarchy's formats from its body size's
+// description.
 const T = semantic.typography;
 const SIZE_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 const round = (n) => Math.round(n * 100) / 100;
@@ -76,31 +77,15 @@ const MEDIUM_ROWS = roleGroups('medium').flatMap((group) => group.rows);
 const OUTLINE_ROWS = [['h1', 'Headline'], ['h2', 'Subhead'], ['h3 to h6', 'Subhead 2, emphasis']]
   .map(([level, name]) => ({ level, ...MEDIUM_ROWS.find((row) => row.name === name) }));
 
-// One panel per hierarchy. Each panel's table is HTML, set with v-html.
-const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const codes = (list) => list.map((text) => `<code>${escapeHtml(text)}</code>`).join(' ');
-const rolesPanel = (size) => {
-  const name = SIZE_NAMES[size];
-  const hierarchyClass = size === 'medium'
-    ? '<code>type-scale--medium</code>, the default, which a design doesn’t need'
-    : `<code>type-scale--${size}</code> on the design`;
-  const rows = roleGroups(size).map((group) => [
-    `<tr><th colspan="5" scope="colgroup">${escapeHtml(group.name)}</th></tr>`,
-    ...group.rows.map((row) => `<tr><th scope="row">${escapeHtml(row.name)}</th><td>${codes(row.classes)}</td>`
-      + `<td>${codes(row.tokens)}</td><td>${escapeHtml(row.face)}</td><td>${escapeHtml(row.size)}</td></tr>`),
-  ].join('')).join('');
-  return `<p>${name}: ${hierarchyClass}, and a body size of ${round(roleSpec('body', size).px)}px, `
-    + `<code>typography.body.${size}.fontSize</code>. Each role's size is that body size times its multiple; the Labels are the same `
-    + 'in every hierarchy.</p>'
-    + `<div class="table-responsive" tabindex="0" role="region" aria-label="Roles on ${name}">`
-    + '<table class="type-small-print">'
-    + '<thead><tr><th scope="col">Style</th><th scope="col">Class</th><th scope="col">Tokens</th><th scope="col">Face and weight</th>'
-    + '<th scope="col">Size / leading</th></tr></thead>'
-    + `<tbody>${rows}</tbody></table></div>`;
-};
-// Medium first and open, the others closed under it.
-const ROLE_PANELS = ['medium', ...HIERARCHIES.filter((size) => size !== 'medium')]
-  .map((size) => ({ title: SIZE_NAMES[size], open: size === 'medium', content: rolesPanel(size) }));
+// One panel per hierarchy: Medium first and open, the others closed under it.
+const ROLE_PANELS = ['medium', ...HIERARCHIES.filter((size) => size !== 'medium')].map((size) => ({
+  size,
+  name: SIZE_NAMES[size],
+  open: size === 'medium',
+  scaleNote: size === 'medium' ? ', the default, which a design doesn’t need' : ' on the design',
+  body: `${round(roleSpec('body', size).px)}px`,
+  groups: roleGroups(size),
+}));
 
 // The three gaps: each is a multiple of the body size, set by the hierarchy class as a custom property.
 const GAP_ROWS = ['compact', 'related', 'break'].map((gap) => ({
@@ -142,7 +127,7 @@ export const ApplyingTypography = {
       };
     },
     template: `
-      <div class="type-rich-text page__container element--padding__top--minimal element--padding__bottom--minimal">
+      <div class="type-rich-text tk-tables page__container element--padding__top--minimal element--padding__bottom--minimal">
         <div class="type-eyebrow">Typography</div>
         <h1>Applying typography</h1>
         <p>
@@ -156,7 +141,6 @@ export const ApplyingTypography = {
           the body, so use one hierarchy's roles together. In code, the hierarchy is a class on the design and each role
           is a class on its text. Medium, for web pages and applications, is the default and needs no class.
         </p>
-        <div class="table-responsive" tabindex="0" role="region" aria-label="Hierarchies">
         <table class="type-small-print">
           <thead><tr><th scope="col">Hierarchy</th><th scope="col">Class</th><th scope="col">Body</th><th scope="col">Formats</th></tr></thead>
           <tbody>
@@ -171,14 +155,37 @@ export const ApplyingTypography = {
             </tr>
           </tbody>
         </table>
-        </div>
         <p>The roles in each hierarchy, with their classes and tokens:</p>
         <div class="accordion">
-          <details v-for="panel in rolePanels" :key="panel.title" class="accordion__item" :open="panel.open">
+          <details v-for="panel in rolePanels" :key="panel.size" class="accordion__item" :open="panel.open">
             <summary class="accordion__heading">
-              <h3><i aria-hidden="true" class="fas fa-chevron-up"></i>{{ panel.title }}</h3>
+              <h3><i aria-hidden="true" class="fas fa-chevron-up"></i>{{ panel.name }}</h3>
             </summary>
-            <div class="accordion__content" v-html="panel.content"></div>
+            <div class="accordion__content">
+              <p>
+                {{ panel.name }}: <code>type-scale--{{ panel.size }}</code>{{ panel.scaleNote }}, and a body size of
+                {{ panel.body }}, <code>typography.body.{{ panel.size }}.fontSize</code>. Each role's size is that body
+                size times its multiple; the Labels are the same in every hierarchy.
+              </p>
+              <table class="type-small-print">
+                <thead>
+                  <tr>
+                    <th scope="col">Style</th><th scope="col">Class</th><th scope="col">Tokens</th>
+                    <th scope="col">Face and weight</th><th scope="col">Size / leading</th>
+                  </tr>
+                </thead>
+                <tbody v-for="group in panel.groups" :key="group.name">
+                  <tr><th colspan="5" scope="rowgroup">{{ group.name }}</th></tr>
+                  <tr v-for="row in group.rows" :key="row.name">
+                    <th scope="row">{{ row.name }}</th>
+                    <td><code>{{ row.classes.join(' ') }}</code></td>
+                    <td><code>{{ row.tokens.join(' ') }}</code></td>
+                    <td>{{ row.face }}</td>
+                    <td>{{ row.size }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </details>
         </div>
         <p>A section or a component can take its own hierarchy. The nearest hierarchy class wins:</p>
@@ -195,7 +202,6 @@ export const ApplyingTypography = {
           trim their text to the cap height and the baseline, so a gap runs from one line's baseline to the next line's
           cap height:
         </p>
-        <div class="table-responsive" tabindex="0" role="region" aria-label="Gaps">
         <table class="type-small-print">
           <thead>
             <tr>
@@ -213,7 +219,6 @@ export const ApplyingTypography = {
             </tr>
           </tbody>
         </table>
-        </div>
         <p>Which gap goes where:</p>
         <ul>
           <li>Related between text that belongs together, such as related paragraphs or supporting details.</li>
@@ -232,7 +237,6 @@ export const ApplyingTypography = {
 
         <h2>Document outline</h2>
         <p>Where an author picks only a heading level, as in rich text, each level takes a role by default. On Medium:</p>
-        <div class="table-responsive" tabindex="0" role="region" aria-label="Document outline">
         <table class="type-small-print">
           <thead>
             <tr>
@@ -250,7 +254,6 @@ export const ApplyingTypography = {
             </tr>
           </tbody>
         </table>
-        </div>
         <p>
           h3 to h6 share Subhead 2 at its emphasis weight, so they read as headings. The outline is only the default: a
           design picks a role first, and components keep their own heading styles.
