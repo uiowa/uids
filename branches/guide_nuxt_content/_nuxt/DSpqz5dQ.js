@@ -1,1 +1,0 @@
-import{$ as e,R as t,W as n,bt as r,lt as i,q as a,rt as o,yt as s}from"#entry";import{t as c}from"./DShRcsl7.js";var l=Object.assign(n({__name:`ProseH2`,props:{id:{}},setup(n){let l=a(`docs-flow`,!0);return(a,u)=>(e(),t(c,{id:n.id,tag:`h2`,class:r({"ty-h":s(l)})},{default:i(()=>[o(a.$slots,`default`)]),_:3},8,[`id`,`class`]))}}),{__name:`ProseH2`});export{l as default};
