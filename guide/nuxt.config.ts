@@ -20,6 +20,8 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      // The pages' language, for screen readers and translation tools. The layer sets none.
+      htmlAttrs: { lang: 'en' },
       link: [
         // The faces the shell uses but does not ship (the layer's README, "Fonts"), with the
         // weights and italics the Fonts page shows.
