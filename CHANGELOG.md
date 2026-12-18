@@ -39,8 +39,8 @@ system built from UIDS should be able to catch up using this file alone.
 | Logo | `logo.text.color`, `logo.subtext.color`, `logo.background` |
 | Line height | `typography.line-height.100` (1), used by `brand-bar.site-name.line-height` so the site name keeps its line height of 1 |
 | Type scale | `typography.scale.compact` (1), `related` (1.5) and `break` (2): in each hierarchy, a gap is the body size times one of these; `typography.scale.under-headline` (0.5): the gap under a headline, half the headline's own size |
-| Highlight | `typography.highlight.headline.padding` (0.1) and `.leading` (0.05); `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
-| Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small` and `x-small`, Subhead 2's in `large` and `x-large`); `typography.body`, the Body role's values and the five body sizes `x-small`, `small`, `medium`, `large` and `x-large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
+| Highlight | `typography.highlight.headline.padding` (0.1), and `.lineHeight` (1.2) and `.uppercase.lineHeight` (1) for a line that carries the highlight; `typography.highlight.subhead.above` (0.32), `.below` (0.16) and `.bleed` (0.08): multiples of the role's own font size |
+| Typography roles | `typography.headline`, `headline-6x`, `headline-8x`, `eyebrow`, `subhead`, `subhead-2` and `small-print`, each once: a `multiple` of the body size with `fontFamily`, `fontWeight`, `lineHeight` and `letterSpacing`, and a hierarchy group only where a value differs (Subhead's `lineHeight` in `small` and `x-small`, Subhead 2's in `large` and `x-large`), and the Headline's `uppercase.lineHeight` (0.9) for all caps with any modifier, which no class sets yet; `typography.body`, the Body role's values and the five body sizes `x-small`, `small`, `medium`, `large` and `x-large`; `typography.label` `large`, `medium` and `small`, each with its own `fontSize` from Body Medium. Subhead 2 also carries `fontWeightEmphasis`, Medium; faces through `typography.typeface.display`, `slab` and `sans` |
 | Typography primitives | `typography.font-family.special-gothic-condensed`; `typography.font-size.74`, `.79`, `.89`, `.104`, `.119`, `.150`, `.225`; `typography.line-height.090`, `.110`, `.120`, `.150` |
 
 - Token extensions for component authors: `edu.uiowa.variant` re-points a token under a
@@ -57,8 +57,9 @@ system built from UIDS should be able to catch up using this file alone.
   its CSS alongside `uids-core.css`.
 
 The typography roles are Headline, Eyebrow, Subhead, Subhead 2, Body and Small Print in three hierarchies,
-Small, Medium and Large, with the Headline also at 6× and 8× (`headline-6x`, `headline-8x`,
-leading 0.9), and Label in Large, Medium and Small: 27 styles. Eyebrow, the label above a title, is Special Gothic
+Small, Medium and Large, with the Headline also at 6× and 8× (`headline-6x`, `headline-8x`), and Label in Large,
+Medium and Small: 27 styles. A headline's line height is 1 with any modifier, or 0.9 in all caps, which no class
+sets yet. Eyebrow, the label above a title, is Special Gothic
 Condensed in uppercase, which `.type-eyebrow` sets. They sit beside today's heading, intro and size tokens, and
 `typography.body` is now the Body role: see Changed. No component uses them yet. UIDS's CSS does not load Special Gothic
 Condensed: it is Google's Special Gothic at width 75, weight 600, which Storybook loads with
@@ -81,7 +82,7 @@ under a title is half the title (`typography.scale.under-headline`); a heading i
 component sets it tight, such as the title of an item in a list, card or schedule; and repeating
 sections are a Break apart. Subhead 2 is Regular by default (`fontWeight`); its
 `fontWeightEmphasis`, Medium, is an option for a line the designer wants to stand out, such as the date
-that leads a details group. A highlight on chosen headline words is a box from cap height to baseline plus 0.1× the headline size on all four sides, with 0.05× more leading per line; the subhead's band runs from 0.32× the subhead size above the baseline to 0.16× below it, 0.08× past the text.
+that leads a details group. A highlight on chosen headline words is a box from cap height to baseline plus 0.1× the headline size on all four sides, and a line that carries it is set at 1.2, or 1 in all caps, while the headline's other lines keep their own; the subhead's band runs from 0.32× the subhead size above the baseline to 0.16× below it, 0.08× past the text.
 
 - The typography roles as classes. A hierarchy class, `.type-scale--small`, `--medium` or `--large`, on a
   design, a section or a component sets the body size, the gaps (`--uiowa-type-space-compact`,

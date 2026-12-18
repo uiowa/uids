@@ -211,11 +211,14 @@
     },
     "highlight": {
       "$type": "number",
-      "$description": "The highlight behind chosen headline words, and the band under a subhead. Each value is a multiple of the role's own font size: em in CSS.",
+      "$description": "The highlight behind chosen headline words, and the band under a subhead. Each value is a multiple of the role's own font size: em in CSS, or a line height.",
       "headline": {
         "$description": "A gold box with black text, or a black box with white text, behind the chosen words of a headline, Special Gothic Condensed only. The box runs from cap height to baseline; descenders hang below it.",
         "padding": { "$value": 0.1, "$description": "Added on all four sides of the box, and at the top and bottom of a highlighted headline, so the gaps above and below measure from the box." },
-        "leading": { "$value": 0.05, "$description": "Added to the line height of every line of a highlighted headline." }
+        "lineHeight": { "$value": "{typography.line-height.120}", "$description": "The line height of a line that carries the highlight; the headline's other lines keep their own. A highlighted line then sits 1.1 from a plain one, so g and y clear a box below by as much as they clear h and l with no highlight." },
+        "uppercase": {
+          "lineHeight": { "$value": "{typography.line-height.100}", "$description": "The same in an all-caps headline." }
+        }
       },
       "subhead": {
         "$description": "A band across the lower part of every line of a subhead, Zilla Slab only: gold on white, white on gold, not used on black. It adds no space.",
@@ -230,14 +233,18 @@
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
       "lineHeight": { "$type": "number", "$value": "{typography.line-height.100}" },
-      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
+      "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" },
+      "uppercase": {
+        "$description": "A headline in all caps, with any modifier. Capitals have no descenders, so its lines can sit closer.",
+        "lineHeight": { "$type": "number", "$value": "{typography.line-height.090}" }
+      }
     },
     "headline-6x": {
       "$description": "The headline for a bigger statement: 6× its hierarchy's body size.",
       "multiple": { "$type": "number", "$value": 6 },
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
-      "lineHeight": { "$type": "number", "$value": "{typography.line-height.090}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.headline.lineHeight}" },
       "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
     },
     "headline-8x": {
@@ -245,7 +252,7 @@
       "multiple": { "$type": "number", "$value": 8 },
       "fontFamily": { "$type": "fontFamily", "$value": "{typography.typeface.display}" },
       "fontWeight": { "$type": "fontWeight", "$value": "{typography.font-weight.medium-bold}" },
-      "lineHeight": { "$type": "number", "$value": "{typography.line-height.090}" },
+      "lineHeight": { "$type": "number", "$value": "{typography.headline.lineHeight}" },
       "letterSpacing": { "$type": "dimension", "$value": "{typography.letter-spacing.normal}" }
     },
     "eyebrow": {

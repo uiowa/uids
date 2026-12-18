@@ -151,9 +151,10 @@ spacing, and a `multiple`, so a role's size in a hierarchy is that hierarchy's b
 hierarchy group inside a role holds only what differs in that hierarchy. The gaps are the body size times
 `typography.scale.compact`, `.related` and `.break`; under a headline, the gap is half the headline's own size,
 `typography.scale.under-headline`. Use one hierarchy's styles together. Each body size's description lists
-its formats. `typography.headline-6x` and `headline-8x` are bigger steps of the Headline. The Labels are one set
-for every hierarchy, `large`, `medium` and `small`, measured from Body Medium and written as plain sizes, so they
-don't follow it if it changes.
+its formats. `typography.headline-6x` and `headline-8x` are bigger steps of the Headline, at its line height. A
+headline in all caps, with any modifier, takes `typography.headline.uppercase.lineHeight`, 0.9: capitals have no
+descenders. No class sets it yet. The Labels are one set for every hierarchy, `large`, `medium` and `small`,
+measured from Body Medium and written as plain sizes, so they don't follow it if it changes.
 
 The classes that apply the roles are in `src/scss/base/_type-roles.scss`. A hierarchy class on a design, a section or a
 component sets the body size every role inside it multiplies. Medium is the default, so a web page needs none:
@@ -177,9 +178,10 @@ their own styles. A banner's or poster's lead-in is the Subhead. Rich text, wher
 
 `typography.paragraph` is the style UIDS's base styles set on paragraphs.
 
-The highlight tokens are multiples of the role's own font size, em in CSS. A highlight on chosen
+The highlight tokens are multiples of the role's own font size: em in CSS, or a line height. A highlight on chosen
 headline words is a box from cap height to baseline plus `typography.highlight.headline.padding` on all four
-sides, and the headline takes `.leading` more leading per line; the subhead's band runs from
+sides. A line that carries it takes `typography.highlight.headline.lineHeight`, 1.2, or `.uppercase.lineHeight`,
+1, in all caps; the headline's other lines keep their own. The subhead's band runs from
 `typography.highlight.subhead.above` above the baseline to `.below` below it, and `.bleed` past the text at each
 end.
 
