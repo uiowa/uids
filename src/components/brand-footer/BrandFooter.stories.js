@@ -5,7 +5,6 @@ import FooterMenusExample from '../showcase/FooterMenusExample.js';
 import BrandFooterDocs from './BrandFooterDocs.mdx';
 import brandFooterTokens from '../../tokens/components/brand-footer.json';
 import { componentTokensStory } from '../tokens/componentTokens.js';
-import './BrandFooter.stories.scss';
 
 // Example parent site name, then the contact information, for the default slot.
 const FooterParentSiteNameExample = {
@@ -21,10 +20,6 @@ export default {
   title: 'Branding/Brand Footer',
   component: UidsIowaFooter,
   tags: ['autodocs'],
-  // Story-only wrapper that scopes BrandFooter.stories.scss to these stories.
-  decorators: [
-    () => ({ template: '<div class="sb-brand-footer-stories"><story /></div>' }),
-  ],
   argTypes: {
     site_name: {
       control: { type: 'text' },
@@ -74,10 +69,6 @@ export default {
     },
   },
   parameters: {
-    // Keep the story-only wrapper out of the HTML tab.
-    html: {
-      root: '.sb-brand-footer-stories',
-    },
     docs: {
       source: {
         code: null,
