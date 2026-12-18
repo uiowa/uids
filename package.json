@@ -44,10 +44,10 @@
     "storybook": "yarn build:tokens && storybook dev -p 6006",
     "build-storybook": "yarn build:tokens && storybook build",
     "guide:tokens": "yarn build:tokens && sass --no-source-map src/scss/tokens.scss guide/app/assets/css/uids-tokens.css",
-    "guide:install": "cd guide && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack pnpm install --frozen-lockfile",
-    "guide:build": "yarn guide:tokens && yarn guide:install && cd guide && NUXT_APP_BASE_URL=${BASE_URL:-/} corepack pnpm generate",
+    "guide:install": "cd guide && yarn install --immutable",
+    "guide:build": "yarn guide:tokens && yarn guide:install && cd guide && NUXT_APP_BASE_URL=${BASE_URL:-/} yarn generate",
     "guide:css": "sass src/scss:www/dist/css && node scripts/copy-images.js www/dist/css",
-    "guide": "yarn guide:tokens && yarn guide:css && yarn guide:install && cd guide && corepack pnpm dev"
+    "guide": "yarn guide:tokens && yarn guide:css && yarn guide:install && cd guide && yarn dev"
   },
   "dependencies": {
     "vue": "^3.5.42"

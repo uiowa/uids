@@ -17,8 +17,9 @@ yarn guide
 ```
 
 This builds UIDS's tokens and CSS, installs the guide's packages and starts a dev server at
-<http://localhost:5051>. The guide has its own packages and lockfile (pnpm, through Corepack).
-The rest of the repository stays on Yarn.
+<http://localhost:5051>. The guide uses Yarn like the rest of the repository, but it is its own
+Yarn project, with its own packages and `yarn.lock`. `.yarnrc.yml` says where the AIS layer's
+package comes from.
 
 The CSS goes to `www/dist/css/`, and the dev server serves it from there. It is built once, at
 the start. After a change to UIDS's SCSS, run `yarn guide:css` and reload the page.
@@ -85,7 +86,7 @@ loads UIDS's stylesheet on that page.
 ## Update the layer
 
 1. Change the version of `@ais-public/ais-nuxt-docs` in `package.json`.
-2. Run `corepack pnpm install` in this folder and commit the new `pnpm-lock.yaml`.
+2. Run `yarn install` in this folder and commit the new `yarn.lock`.
 3. Read `guide.css`. Each block names something the layer did not do yet. Remove a block when
    the layer does it.
 4. Run `yarn production` and check each page at desktop width and at 375px.
