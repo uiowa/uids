@@ -10,7 +10,7 @@ The type styles of UIDS, the University of Iowa Design System, with every size w
 4. In CSS, use UIDS's classes rather than the numbers: the hierarchy's class on the design, and each style's class, from the Class column, on its text. Medium is the default, so its designs need no hierarchy class. A Large design, for example, is `class="type-scale--large"` and its headline `class="type-headline"`. X-Small and X-Large have no classes: they're for print and slides, set from the numbers under Print and slides. Subhead 2's emphasis weight is the class `type-subhead-2--emphasis`, on the element or on a span for part of a line; a `strong` or `b` inside Subhead 2 takes it too. UIDS's stylesheets uids.css and uids-core.css have the classes.
 5. In rich text, where an author picks only a heading level, put the content inside `class="type-rich-text"`. Its h1 to h6 then take the styles under Rich text, below, and its paragraphs and lists take Body, with no classes.
 
-Sizes are in px, at a 16px root, and in pt (1pt = 4/3px). A line height is a multiple of the font size; the px and pt after it are the same height.
+Sizes are in px, at a 16px root, and in pt (1pt = 4/3px). A line height is a multiple of the font size; the px and pt after it are the same height. Space between text measures from one line's baseline to the next line's cap height: in CSS, the style classes, the Labels aside, and `type-rich-text` trim their text to those edges with `text-box: trim-both cap alphabetic`.
 
 ## Fonts
 
