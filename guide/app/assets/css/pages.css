@@ -190,4 +190,24 @@
 
 /* Use in your work: the page as Markdown, wrapped, in a box that scrolls */
 .ds-doc pre.ty-md { max-height: 32rem; overflow: auto; white-space: pre-wrap; }
+
+/* ---- Dark mode ------------------------------------------------------------------ */
+/* The shell's dark mode turns its text white, its links light blue, its panels and lines dark
+   gray and its focus ring gold. UIDS has no dark mode yet, so these light surfaces stay light,
+   and the shell's colors go back to its light ones on them: the alphabet bands, the accordions
+   and "Use in your work". The values are the light shell's, from uids-bridge.css and site.css. */
+.ds-doc :is(.spX-alpha, .ty-ex .accordion, .ty-use) {
+  --c-fg: var(--uiowa-color-text-default);
+  --c-fg-2: color-mix(in srgb, var(--uiowa-color-text-default) 68%, transparent);
+  --c-fg-3: color-mix(in srgb, var(--uiowa-color-text-default) 55%, transparent);
+  --c-link: var(--uiowa-color-link-default);
+  --c-panel: var(--uiowa-color-background-white);
+  --c-line: var(--uiowa-color-border-default);
+  --c-focus: var(--uiowa-color-neutral-500);
+  color: var(--c-fg);
+  color-scheme: light;
+}
+/* UIDS sets a card title's link in black, which a dark page hides. It takes the page's text
+   color, which is the same black in light mode. */
+.ds-doc .ty-roles .headline a { color: var(--c-fg); }
 }
